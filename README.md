@@ -1,7 +1,6 @@
 # Team 29
 
 ![image](/assets/resources/images/brand-images/team-29-bw.png)
-![Textual Analysis](/assets/cw1Assets/Context_Analysis.png)
 ## Project Contributors
 
 - [Jia Chau (Git Lead)](/)
