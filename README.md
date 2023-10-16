@@ -1,5 +1,5 @@
 # Team 29
-![alt text](/assets/images/brand-images/)
+![Image](/assets/resources/images/images/brand-images/team-29-gray-text.png)
 
 ## Project Contributors
 
