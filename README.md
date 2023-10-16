@@ -14,9 +14,10 @@
 
 # Activities
 |       | Activity      | Description      | Date      |
-|:--------:| -------------:|-------------:|-------------:|
+|:--------| -------------:|-------------:|-------------:|
 | [M1](/docs/meetings/M1.md)     | Meeting          | Notes : Agenda         | Mon 09/10/23  |
 | [Pitch Video Production]()     | Filming | ROOM-B8+ ARTS-MUSIC          |			 |
-| [WorkShop 1](/docs/workshops/)| Practice          | Sequence Diagram and Activity diagrams         |			 |
+| [WorkShop 1](/docs/workshops/workshop1.md)| --          | EOI Roation 2 + CV Submit        |	16/10/23		 |
+| [WorkShop 2](/docs/workshops/workshop2.md)| --          | EOI Roation 3 + Aggregation         |	17/10/23		 |
 | [report-template](/docs/reports/report-template.md)     | --          | -- |			--/--/23 |
 | []()     | --          | -- |			--/--/23 |
