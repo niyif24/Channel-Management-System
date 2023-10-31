@@ -12,6 +12,7 @@
 - [Qikai YANG (--)](/)
 - [ Hilman Hazizi (--)](/)
 
+---
 # Activities
 |       | Activity      | Description      | Date      |
 |:--------| -------------:|-------------:|-------------:|
@@ -21,3 +22,8 @@
 | [WorkShop 2](/docs/workshops/workshop2.md)| --          | EOI Roation 3 + Aggregation         |	17/10/23		 |
 | [report-template](/docs/reports/report-template.md)     | --          | -- |			--/--/23 |
 | []()     | --          | -- |			--/--/23 |
+
+# Useful Resources
+|       | Type      | Complusory      | Date Contributed      |
+|:--------| -------------:|-------------:|-------------:|
+| [Git Commit Message Convension](/docs/guidelines/git-commit-message-convention/git-commit-message-convention.md)     | Guide          | Y         | Tue 31/10/23  |

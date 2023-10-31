@@ -1,4 +1,8 @@
 ## Index
+
+
+#### <a name="Introduction"></a>Introduction
+
 ##### [[#Introduction]]
 ##### [[#Commit Message Structure]]
 [[#Type]]
