@@ -26,4 +26,4 @@
 # Useful Resources
 |       | Type      | Complusory      | Date Contributed      |
 |:--------| -------------:|-------------:|-------------:|
-| [Git Commit Message Convension](/docs/guidelines/git-commit-message-convention/git-commit-message-convention.md)     | Guide          | Y         | Tue 31/10/23  |
+| [Git Commit Message Convension](/docs/guidelines/git-commit-convention.md)     | Guide          | Y         | Tue 31/10/23  |
