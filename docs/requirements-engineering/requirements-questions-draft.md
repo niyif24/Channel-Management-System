@@ -1,10 +1,10 @@
 Initial meeting questions
 
-1. You mentioned levels of
 
-2. Are you free to nmeet weekly, if so which day suites best?
 
-3. outline expectation first 4 weeks will be documentation. ( rough plan - confer with team )
+2. Are you free to meet weekly, if so which day suites best?
+
+3. Outline expectation first 8 weeks will be documentation. ( rough plan - confer with team )
    - 2 week - clarify requirements / use cases - produce documenet of use cases and personas - get validation at week 2
    - 4 week - deliver finaly requirements + Low fidelity prototypes
    - 6 week - Development Phase plans produced - class diagram, tests, test driven approach - validate
@@ -12,13 +12,13 @@ Initial meeting questions
 
     10 week + development begins
 
-4. who is the application for, so we can research?
+4. Who is the application for, so we can research?
 
 5. Do they have brand guidlines to adhere to?
     - Do they have any specifications for IT security and implemenetation?
-    - Do they have brand guidlines
+    - Do they have brand guidlines?
 
-6. could you provide us with a mood-board for inspiration?
+6. Could you provide us with a mood-board for inspiration?
     - a collection of images and website which you really like - any features from those sites you think are particuarly clever/useful?
 
 7. You mentioned reports and dashboards are crucial for monitoring purposes
