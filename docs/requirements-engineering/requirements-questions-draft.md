@@ -3,6 +3,7 @@ Initial meeting questions
 
 
 2. Are you free to meet weekly, if so which day suites best?
+    - No need to meet weekly according to Stefan
 
 3. Outline expectation first 8 weeks will be documentation. ( rough plan - confer with team )
    - 2 week - clarify requirements / use cases - produce documenet of use cases and personas - get validation at week 2
