@@ -62,6 +62,7 @@ Front end Team
     - both
     - something else
 The implementation idea is shown on the Room Availability page on the story board
+21. What is the expected response time for a video message on Loom?
 
 
 
