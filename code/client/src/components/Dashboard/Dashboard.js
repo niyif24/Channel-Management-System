@@ -1,23 +1,39 @@
 import {Layout} from "../Layout";
 import '../../styles/dashboard.css'
 import React from 'react';
-import {Box, FormControl, MenuItem, Select, Tab, Tabs} from '@mui/material';
+import {Box, FormControl, Grid, MenuItem, Paper, Select, styled, Tab, Tabs} from '@mui/material';
 import {useNavigate} from "react-router-dom";
-
-export function General({children}) {
-    return (
-        <div className="section-body-item">
-            <DropDown/>
-        </div>
-    )
-}
 
 export function Table({children}) {
     return (
         <p> Table </p>
     )
 }
-
+const Item = styled(Paper)(({ theme }) => ({
+    backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
+    ...theme.typography.body2,
+    padding: theme.spacing(2),
+    textAlign: 'center',
+    color: theme.palette.text.secondary,
+}));
+export function Charts() {
+    return (
+        <Grid container rowSpacing={1} columnSpacing={{ xs: 1, sm: 2, md: 3 }}>
+            <Grid item xs={6}>
+                <Item>Chart 1 Here</Item>
+            </Grid>
+            <Grid item xs={6}>
+                <Item>Chart 2 Here</Item>
+            </Grid>
+            <Grid item xs={6}>
+                <Item>Chart 3 Here</Item>
+            </Grid>
+            <Grid item xs={6}>
+                <Item>Chart 4 Here</Item>
+            </Grid>
+        </Grid>
+    )
+}
 export  function HTabs() {
     const [value, setValue] = React.useState(0);
 
