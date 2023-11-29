@@ -1,0 +1,54 @@
+.App {
+    text-align: center;
+    background-color: #e8e8e8; /* Light grey background */
+    height: 100vh; /* Make the app fill the whole viewport height */
+}
+.Head {
+    background-color: #e8e8e8;
+    min-height: 30px;
+
+    color: black; /* Changed to black for visibility on light grey background */
+    font-family: Arial, sans-serif; /* Use Arial font for the header text */
+}
+.HeadBar {
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+}
+
+.headbar-item {
+    margin: 8px 20px 5px 20px;
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+}
+
+.Body {
+    display: flex;
+    flex: 1; /* Fill the available space */
+    padding: 10px; /* Add padding around the content for aesthetics */
+    height: calc(100vh - 60px); /* Take up remaining height minus the header */
+}
+
+.Sidebar {
+    width: 12%; /* Make sidebar narrower */
+    background-color: white;
+    border-radius: 15px;
+    margin-right: 10px;
+    margin-down: 15px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Spreads out the list items */
+}
+
+.MainContent {
+    flex: 1; /* Fill the remaining space */
+    background-color: white;
+    border-radius: 15px;
+    margin-down: 15px;
+    overflow: hidden;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}

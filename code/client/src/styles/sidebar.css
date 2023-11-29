@@ -1,0 +1,13 @@
+.listitem {
+    color: #000;
+
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.tab {
+    width: 100%;
+}
