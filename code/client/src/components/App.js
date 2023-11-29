@@ -1,5 +1,5 @@
 import {BrowserRouter, Route, Routes} from "react-router-dom";
-import {Dashboard} from "./Dashboard";
+import {Dashboard} from "./Dashboard/Dashboard";
 import {Calendar} from "./Calendar"
 import {Booking} from "./Booking";
 import {Room} from "./Room";
