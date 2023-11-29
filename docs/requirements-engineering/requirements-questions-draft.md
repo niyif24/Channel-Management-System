@@ -53,6 +53,17 @@ Initial meeting questions
 20. Final steps, integrating application with client - again discover what existing solutions are
 
 
+Revised Questions
+
+Front end Team
+- Would you prefer to have the rooms filtered by 
+    - the room type
+    - name of the room
+    - both
+    - something else
+The implementation idea is shown on the Room Availability page on the story board
+21. What is the expected response time for a video message on Loom?
+
 
 
 
