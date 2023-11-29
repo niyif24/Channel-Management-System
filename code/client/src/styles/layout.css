@@ -31,22 +31,22 @@
 }
 
 .Sidebar {
-    width: 12%; /* Make sidebar narrower */
+    width: 150px; /* Set width - all content is displayed */
     background-color: white;
     border-radius: 15px;
     margin-right: 10px;
-    margin-down: 15px;
+    margin-bottom: 15px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    justify-content: space-between; /* Spreads out the list items */
+    justify-content: space-between;
 }
 
 .MainContent {
     flex: 1; /* Fill the remaining space */
     background-color: white;
     border-radius: 15px;
-    margin-down: 15px;
+    margin-bottom: 15px;
     overflow: hidden;
     padding: 20px;
     display: flex;
