@@ -18,7 +18,7 @@ const corsOptions = {
 
 app.use(cors(corsOptions))
 // Setup api
-// app.use('/' , router)
+app.use('/' , router)
 
 
 
