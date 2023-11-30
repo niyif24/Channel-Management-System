@@ -8,7 +8,7 @@ import {FeedbackList} from "./FeedbackList";
 import {Profitability} from "./Profitability";
 import {FeedbackMetrics} from "./FeedbackMetrics";
 
-export function Table({children}) {
+export function Table() {
     return (
         <p> Table </p>
     )
@@ -52,6 +52,26 @@ export function HTabs() {
         navigate(`/dashboard?section=${param}`);
     };
 
+    useEffect(() => {
+        const params = new URLSearchParams(location.search);
+        const section = params.get('section');
+        switch (section) {
+            case 'general':
+                setValue(0);
+                break;
+            case 'profitability':
+                setValue(1);
+                break;
+            case 'feedback-list':
+                setValue(2);
+                break;
+            case 'feedback-metrics':
+                setValue(3);
+                break;
+            default:
+                setValue(0);
+        }
+    }, [location]);
 
     return (
         <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
