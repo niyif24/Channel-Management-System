@@ -1,9 +1,11 @@
 import React from "react";
 
-export function Profitability({children}) {
+export function Profitability() {
     return (
-        <div className="section-body-item">
-            Test
+        <div>
+            <div className="section-body-item">
+                Hello from Profitability
+            </div>
         </div>
     )
 }

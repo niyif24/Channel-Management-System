@@ -10,7 +10,9 @@ export function Layout({children}) {
                     <img src={logo} className="App-logo" alt="logo"/>
                 </div>
                 <div className="headbar-item">
-                    Hotel Management System
+                    <div className="title">
+                        Hotel Management System
+                    </div>
                 </div>
             </div>
             <div className="Body">

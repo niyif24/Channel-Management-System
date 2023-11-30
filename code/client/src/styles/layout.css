@@ -16,8 +16,14 @@
     justify-content: start;
 }
 
+.title {
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    margin: auto;
+}
+
 .headbar-item {
-    margin: 8px 20px 5px 20px;
+    margin: 8px 20px 5px 18px;
     display: flex;
     flex-direction: row;
     justify-content: start;

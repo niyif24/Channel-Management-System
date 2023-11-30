@@ -1,22 +1,26 @@
 import {Layout} from "../Layout";
 import '../../styles/dashboard.css'
-import React from 'react';
+import React, {useEffect} from 'react';
 import {Box, FormControl, Grid, MenuItem, Paper, Select, styled, Tab, Tabs} from '@mui/material';
-import {useNavigate} from "react-router-dom";
+import {useLocation, useNavigate} from "react-router-dom";
+import {General} from "./General";
+import {FeedbackList} from "./FeedbackList";
+import {Profitability} from "./Profitability";
+import {FeedbackMetrics} from "./FeedbackMetrics";
 
 export function Table({children}) {
     return (
         <p> Table </p>
     )
 }
-const Item = styled(Paper)(({ theme }) => ({
-    backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
-    ...theme.typography.body2,
-    padding: theme.spacing(2),
-    textAlign: 'center',
-    color: theme.palette.text.secondary,
-}));
 export function Charts() {
+    const Item = styled(Paper)(({ theme }) => ({
+        backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
+        ...theme.typography.body2,
+        padding: theme.spacing(2),
+        textAlign: 'center',
+        color: theme.palette.text.secondary,
+    }));
     return (
         <Grid container rowSpacing={1} columnSpacing={{ xs: 1, sm: 2, md: 3 }}>
             <Grid item xs={6}>
@@ -34,27 +38,28 @@ export function Charts() {
         </Grid>
     )
 }
-export  function HTabs() {
+export function HTabs() {
     const [value, setValue] = React.useState(0);
 
     const handleChange = (event, newValue) => {
         setValue(newValue);
     };
 
-    let navigate = useNavigate();
+    const navigate = useNavigate();
+    const location = useLocation();
 
-    const handleNavigation = (path) => {
-        navigate(path);
+    const handleNavigation = (param) => {
+        navigate(`/dashboard?section=${param}`);
     };
 
 
     return (
         <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
             <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
-                <Tab label="General" onClick={() => handleNavigation('/dashboard/general')}/>
-                <Tab label="Profitability" onClick={() => handleNavigation('/dashboard/profitability')}/>
-                <Tab label="Feedback List" onClick={() => handleNavigation('/dashboard/feedbacklist')}/>
-                <Tab label="Feedback Metrics" onClick={() => handleNavigation('/')}/>
+                <Tab label="General" onClick={() => handleNavigation('general')}/>
+                <Tab label="Profitability" onClick={() => handleNavigation('profitability')}/>
+                <Tab label="Feedback List" onClick={() => handleNavigation('feedback-list')}/>
+                <Tab label="Feedback Metrics" onClick={() => handleNavigation('feedback-metrics')}/>
             </Tabs>
         </Box>
     );
@@ -81,7 +86,26 @@ export function DropDown() {
         </FormControl>
     );
 }
-export function Dashboard({children}) {
+export function Dashboard() {
+    const location = useLocation();
+    const queryParams = new URLSearchParams(location.search);
+    const section = queryParams.get('section');
+
+    const renderSection = () => {
+        switch (section) {
+            case 'general':
+                return <General />;
+            case 'profitability':
+                return <Profitability />;
+            case 'feedback-list':
+                return <FeedbackList />;
+            case 'feedback-metrics':
+                return <FeedbackMetrics />
+            default:
+                return <General />;
+        }
+    };
+
     return (
         <Layout>
             <div className="section-title">
@@ -89,10 +113,10 @@ export function Dashboard({children}) {
             </div>
             <div className="section-body">
                 <div className="section-body-header">
-                    <HTabs />
+                    <HTabs/>
                 </div>
                 <div className="section-body-items">
-                    {children}
+                    {renderSection()}
                 </div>
             </div>
         </Layout>

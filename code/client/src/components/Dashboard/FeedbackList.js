@@ -1,10 +1,13 @@
 import React from "react";
 import {Table} from "./Dashboard";
 
-export function FeedbackList({children}) {
+export function FeedbackList() {
     return (
-        <div className="section-body-item">
-            <Table />
+        <div>
+            <div className="section-body-item">
+                Hello From Feedback List.
+                <Table />
+            </div>
         </div>
     )
 }
