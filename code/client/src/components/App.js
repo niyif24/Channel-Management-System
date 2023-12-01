@@ -1,22 +1,20 @@
-import {BrowserRouter, Route, Routes} from "react-router-dom";
-import {Dashboard} from "./Dashboard";
-import {Calendar} from "./Calendar"
-import {Booking} from "./Booking";
-import {Room} from "./Room";
-import {Guest} from "./Guest";
+import axios from "axios";
 
 function App() {
-  return (
-      <BrowserRouter>
-          <Routes>
-              <Route exact path="/" element={<Dashboard />} />
-              <Route exact path="/calendar" element={<Calendar />} />
-              <Route exact path="/booking" element={<Booking />} />
-              <Route exact path="/room" element={<Room />} />
-              <Route exact path="/guest" element={<Guest />} />
-          </Routes>
-      </BrowserRouter>
-  );
+    const getQuote = () => {
+        axios.get('https://api.quotable.io/random')
+        .then(res => { // if get sucessful response from api call
+            console.log(res.data.content) 
+        }).catch(err=> {
+            console.log(err)
+        })
+    }
+
+    return (
+        <div className="App">
+            <button onClick={getQuote}>Get Quote</button>
+        </div>
+    );
 }
 
 export default App;
