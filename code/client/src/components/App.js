@@ -2,7 +2,7 @@ import {BrowserRouter, Route, Routes} from "react-router-dom";
 import {Dashboard} from "./Dashboard/Dashboard";
 import {Calendar} from "./Calendar"
 import {Booking} from "./Booking";
-import {Room} from "./Room";
+import {Room} from "./Room/Room";
 import {Guest} from "./Guest";
 
 function App() {

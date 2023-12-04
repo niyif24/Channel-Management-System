@@ -1,5 +1,4 @@
 import {Layout} from "../Layout";
-import '../../styles/dashboard.css'
 import React, {useEffect} from 'react';
 import {Box, FormControl, Grid, MenuItem, Paper, Select, styled, Tab, Tabs} from '@mui/material';
 import {useLocation, useNavigate} from "react-router-dom";
@@ -131,7 +130,7 @@ export function Dashboard() {
             <div className="section-title">
                 <h1> Dashboard </h1>
             </div>
-            <div className="section-body">
+            <div className="section-body-container">
                 <div className="section-body-header">
                     <HTabs/>
                 </div>
