@@ -1,7 +1,7 @@
 import {Layout} from "../Layout";
 import '../../styles/dashboard.css'
 import React, {useEffect} from 'react';
-import {Box, FormControl, Grid, MenuItem, Paper, Select, styled, Tab, Tabs} from '@mui/material';
+import {Box, FormControl, Grid, InputLabel, MenuItem, Paper, Select, styled, Tab, Tabs} from '@mui/material';
 import {useLocation, useNavigate} from "react-router-dom";
 import {General} from "./General";
 import {FeedbackList} from "./FeedbackList";
@@ -85,18 +85,18 @@ export function HTabs() {
     );
 }
 export function DropDown() {
-    const [value, setValue] = React.useState('');
+    const [value, setValue] = React.useState('7');
     const handleChange = (event) => {
         setValue(event.target.value);
     };
     return (
         <FormControl fullWidth>
-            {/*<InputLabel id="demo-simple-select-label">Time</InputLabel>*/}
+            <InputLabel id="demo-simple-select-label">Time</InputLabel>
             <Select
                 // labelId="demo-simple-select-label"
                 // id="demo-simple-select"
                 value={value}
-                // label="Age"
+                label="Time" // Determines
                 onChange={handleChange}
             >
                 <MenuItem value={1}>Last 24 Hours</MenuItem>
