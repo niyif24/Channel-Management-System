@@ -2,7 +2,12 @@
 const express = require('express')
 const cors = require('cors') 
 const bodyParser = require('body-parser') // For Form Posts
-// const router = require('./routes/router')
+const axios = require('axios')
+
+// Ports
+const serverPort = 8080
+
+// const router = reuire('./routes/router')
 
 // Run Server
 const app = express() 
@@ -18,14 +23,20 @@ const corsOptions = {
 
 app.use(cors(corsOptions))
 // Setup api
-app.use('/' , router)
+// app.use('/' , router)
 
 
+app.get('/api/data', (req,res) => {
 
-// setup port
-const port = 8080
+    const data = {
+      message: "Test Succsful"
+    }
 
-const server = app.listen(port,()=> {
-    console.log(`Server is running on port ${port}`)
+    res.send(data);
+
+});
+
+const server = app.listen(serverPort,()=> {
+    console.log(`Server is running on port ${serverPort}`)
 })
 
