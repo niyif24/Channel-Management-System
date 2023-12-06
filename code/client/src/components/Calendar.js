@@ -18,6 +18,7 @@ function DropDownMenus() {
     };
 
     return (
+        <div>
             <FormControl>
                 <InputLabel id="calender_dropdown">Timeframe</InputLabel>
                 <Select
@@ -25,22 +26,23 @@ function DropDownMenus() {
                     label="Timeframe"
                     onChange={getValueTime}
                     sx = {{
-                            marginTop: 5,
-                            width: 200,
-                        }}
-                    >
+                        // marginTop: 5,
+                        width: 200,
+                    }}
+                >
                     <MenuItem value={"Option 1"}>1 Day</MenuItem>
                     <MenuItem value={"Option 2"}>7 Days</MenuItem>
                     <MenuItem value={"Option 3"}>14 Days</MenuItem>
                 </Select>
-
-            <InputLabel style = {{marginTop: 90}} id="filterFloor_dropdown"> Filter (Floor) </InputLabel>
+            </FormControl>
+            <FormControl>
+                <InputLabel id="filterFloor_dropdown"> Filter (Floor) </InputLabel>
                 <Select
                     value={filterFloor}
-                    label="FloorFilter"
+                    label="Filter (Floor)"
                     onChange={getValueFilterFloor}
                     sx = {{
-                        marginTop: 5,
+                        // marginTop: 5,
                         width: 200,
                     }}
                 >
@@ -48,13 +50,15 @@ function DropDownMenus() {
                     <MenuItem value={"Floor1"}>Floor 1</MenuItem>
                     <MenuItem value={"Floor2"}>Floor 2</MenuItem>
                 </Select>
-                <InputLabel style = {{marginTop: 190}} id="filterRoomType_dropdown"> Filter (Room) </InputLabel>
+            </FormControl>
+            <FormControl>
+                <InputLabel id="filterRoomType_dropdown"> Filter (Room) </InputLabel>
                 <Select
                     value={filterRoom}
-                    label="RoomType"
+                    label="Filter (Room)"
                     onChange={getValueFilterRoom}
                     sx = {{
-                        marginTop: 5,
+                        // marginTop: 5,
                         width: 200,
                     }}
                 >
@@ -62,7 +66,9 @@ function DropDownMenus() {
                     <MenuItem value={"Double"}>Double</MenuItem>
                     <MenuItem value={"Ensuite"}>Ensuite</MenuItem>
                 </Select>
-        </FormControl>
+            </FormControl>
+        </div>
+
     );
 }
 
