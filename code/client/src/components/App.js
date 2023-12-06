@@ -4,6 +4,8 @@ import {Calendar} from "./Calendar"
 import {Booking} from "./Booking";
 import {Room} from "./Room/Room";
 import {Guest} from "./Guest";
+import {CreateRoom} from "./Room/CreateRoom";
+import {ViewRoom} from "./Room/ViewRoom";
 
 function App() {
 
@@ -16,6 +18,8 @@ function App() {
               <Route exact path="/booking" element={<Booking/>} />
               <Route exact path="/room" element={<Room />} />
               <Route exact path="/guest" element={<Guest />} />
+              <Route exact path="/room/createroom" element={<CreateRoom />} />
+              <Route exact path="/viewroom" element={<ViewRoom />} />
           </Routes>
       </BrowserRouter>
   );

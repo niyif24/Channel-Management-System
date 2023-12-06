@@ -4,6 +4,12 @@ import React, {useState} from 'react';
 import Select from '@mui/material/Select';
 import {DataGrid, GridColDef, GridValueGetterParams} from '@mui/x-data-grid';
 import {Button} from "@mui/material";
+import {useNavigate} from "react-router-dom";
+
+import {CreateRoom} from "./CreateRoom";
+//import {ViewRoom} from "./ViewRoom";
+
+
 
 export function Dropdown({children}) {
     const [value, setValue] = useState('');
@@ -71,6 +77,11 @@ export default function DataTable() {
 
 
 export function Room() {
+    const navigate = useNavigate();
+
+    const handleNavigation = (param) => {
+        navigate(`/Room/${param}`);
+};
     return (
         <Layout>
             <div className="section-body-container">
@@ -91,7 +102,7 @@ export function Room() {
                 <div>
                     <Button> Remove Room </Button>
                     <Button> Edit Room </Button>
-                    <Button> Create Room </Button>
+                    <Button onClick={() => handleNavigation('CreateRoom')}> Create Room </Button>
                 </div>
             </div>
 
