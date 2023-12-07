@@ -1,8 +1,10 @@
-import {Layout} from "./Layout";
+import {Layout} from "../Layout";
+
 import React from 'react';
-import {Select, MenuItem, FormControl, InputLabel, TextField, Button} from '@mui/material';
+import {Select, MenuItem, FormControl, InputLabel, TextField, Button, Link} from '@mui/material';
 import {DataGrid, GridColDef} from '@mui/x-data-grid';
 import {useNavigate} from "react-router-dom";
+
 function SourceDropDown() {
     const [value, setValue] = React.useState('');
     const handleChange = (event) => {
@@ -27,16 +29,28 @@ function SourceDropDown() {
 }
 
 export function Guest() {
-    let navigate = useNavigate();
+    const navigate = useNavigate();
     const handleNavigation = (path) => {
         navigate(path);
     };
 
     const columns: GridColDef[] = [
-        { field: 'name', headerName: 'Name', width: 200 },
+        { field: 'name', headerName: 'Name', width: 200,
+            renderCell: (params) => {
+                return <Link href={`guest/view-guest/`}>{params.row.name}</Link>
+                // return <Link href={`guest/view-guest/${params.row.id}`}>{params.row.name}</Link>
+            }
+        },
         { field: 'email', headerName: 'Email', width: 200 },
         { field: 'telephone', headerName: 'Telephone', width: 200 },
-        { field: 'recent_booking', headerName: 'Recent Booking', width: 200 },
+        { field: 'recent_booking', headerName: 'Recent Booking', width: 200,
+            /*
+            renderCell: (params) => {
+                return <Link href={`INSERT_RECENT_BOOKING_URL`}>Link</Link>
+            }
+            */
+
+        },
         { field: 'source', headerName: 'Source', width: 200 },
         { field: 'uid', headerName: 'UID', width: 200},
 
@@ -44,9 +58,9 @@ export function Guest() {
 
     const rows = [
         { id: 1, name: 'Johnny Johnson', email: 'example@email.com', telephone: '555-5555 5555', recent_booking: 'link', source: 'Booking.com', uid: 1},
-        { id: 2, name: 'Johnny Johnson', email: 'example@email.com', telephone: '555-5555 5555', recent_booking: 'link', source: 'Airbnb', uid: 2},
-        { id: 3, name: 'Johnny Johnson', email: 'example@email.com', telephone: '555-5555 5555', recent_booking: 'link', source: 'Agoda', uid: 3},
-        { id: 4, name: 'Johnny Johnson', email: 'example@email.com', telephone: '555-5555 5555', recent_booking: 'link', source: 'Airbnb', uid: 4},
+        { id: 2, name: 'Ben Benson', email: 'example@email.com', telephone: '555-5555 5555', recent_booking: 'link', source: 'Airbnb', uid: 2},
+        { id: 3, name: 'Abu bin Ali', email: 'example@email.com', telephone: '555-5555 5555', recent_booking: 'link', source: 'Agoda', uid: 3},
+        { id: 4, name: 'Bulat bin Leper', email: 'example@email.com', telephone: '555-5555 5555', recent_booking: 'link', source: 'Airbnb', uid: 4},
     ];
 
 
@@ -78,7 +92,7 @@ export function Guest() {
             <Button className="tab" variant="outlined"
                     onClick={() => handleNavigation('/guest/edit-guest')}>Edit Guest</Button>
             <Button className="tab" variant="outlined"
-                    onClick={() => handleNavigation('/guest/merge-guest')}>Merge Guest</Button>
+                    onClick={() => handleNavigation('/guest/edit-guest')}>Merge Guest</Button>
         </Layout>
     )
 }
