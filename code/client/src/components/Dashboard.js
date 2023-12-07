@@ -1,29 +1,32 @@
-import {Layout} from "./Layout";
-import axios from 'axios';
+import { useState, useEffect } from "react";
+import { Layout } from "./Layout";
+import axios from "axios";
 
-// export function Dashboard() {
-//     return (
-//         <div className='App'>
-//             <Layout>
-//                 Hello from Dashboard.
-//             </Layout>
-//         </div>
-//     )
-// }
-function App() {
-    const getQuote = () => {
-        axios.get('https://api.quoteable.io/random').then(response => {
+export function Dashboard() {
+  const [message, setMessage] = useState(""); // State to store the message
 
-        })
-    }
-    return (
-        <div className='App'>
-            <Layout>
-                Hello from Dashboard.
-            </Layout>
-        </div>
-    )
-    //https://www.youtube.com/watch?v=bMRrSqWFKqM
+  const getQuote = () => {
+    console.log("Fetching quote...");
+    axios
+      .get("http://localhost:8080/api/tests")
+      .then((res) => {
+        // if get successful response from api call
+        const message = res.data.message;
+        setMessage(message); // Set the message in the state
+        console.log(message);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
+
+  useEffect(() => {
+    getQuote();
+  }, []);
+
+  return (
+    <div className="App">
+      <Layout>{message}</Layout>
+    </div>
+  );
 }
-
-// export default AppendMode;

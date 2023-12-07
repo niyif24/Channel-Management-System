@@ -1,20 +1,22 @@
-import axios from "axios";
+import {BrowserRouter, Route, Routes} from "react-router-dom";
+import {Dashboard} from "./Dashboard";
+import {Calendar} from "./Calendar"
+import {Booking} from "./Booking";
+import {Room} from "./Room";
+import {Guest} from "./Guest";
 
 function App() {
-    const getQuote = () => {
-        axios.get('http://localhost:8080/api/data')
-        .then(res => { // if get sucessful response from api call
-            console.log(res.data.message)
-        }).catch(err=> {
-            console.log(err)
-        })
-    }
-
-    return (
-        <div className="App">
-            <button onClick={getQuote}>Get Quote</button>
-        </div>
-    );
+  return (
+      <BrowserRouter>
+          <Routes>
+              <Route exact path="/" element={<Dashboard />} />
+              <Route exact path="/calendar" element={<Calendar />} />
+              <Route exact path="/booking" element={<Booking />} />
+              <Route exact path="/room" element={<Room />} />
+              <Route exact path="/guest" element={<Guest />} />
+          </Routes>
+      </BrowserRouter>
+  );
 }
 
 export default App;
