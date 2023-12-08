@@ -7,7 +7,7 @@ import {Button} from "@mui/material";
 import {useNavigate} from "react-router-dom";
 
 import {CreateRoom} from "./CreateRoom";
-//import {ViewRoom} from "./ViewRoom";
+import {ViewRoom} from "./ViewRoom";
 
 
 
@@ -27,12 +27,7 @@ export function Dropdown({children}) {
 
 
 
-const columns: GridColDef[] = [
-    { field: 'room', headerName: 'Room', width: 200 },
-    { field: 'floor', headerName: 'Floor', width: 200 },
-    { field: 'status', headerName: 'Status', width: 200 },
-    { field: 'type', headerName: 'Type', width: 200 },
-    { field: 'channel', headerName: 'Channel', width: 200 },
+
     // {
     //     field: 'age',
     //     headerName: 'Age',
@@ -48,32 +43,7 @@ const columns: GridColDef[] = [
     //     valueGetter: (params: GridValueGetterParams) =>
     //         `${params.row.firstName || ''} ${params.row.lastName || ''}`,
     // },
-];
 
-const rows = [
-    { id: 1, room: '1A', floor: '1', status: 'Available', type: 'Single', channel: 'Booking.com'},
-    { id: 2, room: '2B', floor: '2', status: 'Available', type: 'Double', channel: 'Airbnb'},
-    { id: 3, room: '3A', floor: '3', status: 'Available', type: 'Double', channel: 'Airbnb'},
-    { id: 4, room: '3C', floor: '3', status: 'Available', type: 'Double', channel: 'Airbnb'},
-];
-
-export default function DataTable() {
-    return (
-        <div style={{ height: 300, width: '100%' }}>
-            <DataGrid
-                rows={rows}
-                columns={columns}
-                initialState={{
-                    pagination: {
-                        paginationModel: { page: 0, pageSize: 1 },
-                    },
-                }}
-                pageSizeOptions={[5, 10]}
-                checkboxSelection
-            />
-        </div>
-    );
-}
 
 
 export function Room() {
@@ -82,6 +52,26 @@ export function Room() {
     const handleNavigation = (param) => {
         navigate(`/Room/${param}`);
 };
+
+    const handleEvent = (selectionModel) => {
+        console.log(selectionModel);
+        handleNavigation('ViewRoom');
+        };
+
+    const columns: GridColDef[] = [
+        { field: 'room', headerName: 'Room', width: 200 },
+        { field: 'floor', headerName: 'Floor', width: 200 },
+        { field: 'status', headerName: 'Status', width: 200 },
+        { field: 'type', headerName: 'Type', width: 200 },
+        { field: 'channel', headerName: 'Channel', width: 200 },
+    ];
+    const rows = [
+        { id: 1, room: '1A', floor: '1', status: 'Available', type: 'Single', channel: 'Booking.com'},
+        { id: 2, room: '2B', floor: '2', status: 'Available', type: 'Double', channel: 'Airbnb'},
+        { id: 3, room: '3A', floor: '3', status: 'Available', type: 'Double', channel: 'Airbnb'},
+        { id: 4, room: '3C', floor: '3', status: 'Available', type: 'Double', channel: 'Airbnb'},
+    ];
+
     return (
         <Layout>
             <div className="section-body-container">
@@ -98,6 +88,8 @@ export function Room() {
                     }}
                     pageSizeOptions={[5, 10]}
                     checkboxSelection
+
+                        onRowSelectionModelChange={handleEvent}
                 />
                 <div>
                     <Button> Remove Room </Button>

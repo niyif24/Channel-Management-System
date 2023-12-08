@@ -19,7 +19,7 @@ function App() {
               <Route exact path="/room" element={<Room />} />
               <Route exact path="/guest" element={<Guest />} />
               <Route exact path="/room/createroom" element={<CreateRoom />} />
-              <Route exact path="/viewroom" element={<ViewRoom />} />
+              <Route exact path="/room/viewroom" element={<ViewRoom />} />
           </Routes>
       </BrowserRouter>
   );
