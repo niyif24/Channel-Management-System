@@ -1,5 +1,5 @@
 .App {
-    text-align: center;
+    /*text-align: center;*/
     background-color: #e8e8e8; /* Light grey background */
     height: 100vh; /* Make the app fill the whole viewport height */
 }
@@ -16,8 +16,14 @@
     justify-content: start;
 }
 
+.title {
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    margin: auto;
+}
+
 .headbar-item {
-    margin: 8px 20px 5px 20px;
+    margin: 8px 20px 5px 18px;
     display: flex;
     flex-direction: row;
     justify-content: start;
