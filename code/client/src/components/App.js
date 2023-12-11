@@ -2,8 +2,10 @@ import {BrowserRouter, Route, Routes} from "react-router-dom";
 import {Dashboard} from "./Dashboard/Dashboard";
 import {Calendar} from "./Calendar"
 import {Booking} from "./Booking";
-import {Room} from "./Room";
+import {Room} from "./Room/Room";
 import {Guest} from "./Guest";
+import {CreateRoom} from "./Room/CreateRoom";
+import {ViewRoom} from "./Room/ViewRoom";
 
 function App() {
 
@@ -16,6 +18,8 @@ function App() {
               <Route exact path="/booking" element={<Booking/>} />
               <Route exact path="/room" element={<Room />} />
               <Route exact path="/guest" element={<Guest />} />
+              <Route exact path="/room/createroom" element={<CreateRoom />} />
+              <Route exact path="/room/viewroom" element={<ViewRoom />} />
           </Routes>
       </BrowserRouter>
   );

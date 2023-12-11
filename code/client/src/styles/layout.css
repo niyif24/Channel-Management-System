@@ -16,6 +16,25 @@
     justify-content: start;
 }
 
+.section-title {
+    font-family: Arial, sans-serif;
+    margin-left: 20px;
+}
+
+.section-body-header {
+    margin-bottom: 20px;
+}
+
+.section-body-item {
+    margin-bottom: 20px;
+}
+
+.section-body-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    margin: 20px;
+}
 .title {
     font-family: Arial, sans-serif;
     font-size: 20px;
