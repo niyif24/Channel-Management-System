@@ -6,9 +6,10 @@ import {Room} from "./Room/Room";
 import {Guest} from "./Guest";
 import {CreateRoom} from "./Room/CreateRoom";
 import {ViewRoom} from "./Room/ViewRoom";
+import {CreateBooking} from "./CreateBooking";
+import {NewBooking} from "./NewBooking";
 
 function App() {
-
   return (
       <BrowserRouter>
           <Routes>
@@ -20,6 +21,8 @@ function App() {
               <Route exact path="/guest" element={<Guest />} />
               <Route exact path="/room/createroom" element={<CreateRoom />} />
               <Route exact path="/room/viewroom" element={<ViewRoom />} />
+              <Route exact path="/CreateBooking" element={<CreateBooking />} />
+              <Route exact path="/NewBooking" element={<NewBooking />} />
           </Routes>
       </BrowserRouter>
   );

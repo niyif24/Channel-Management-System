@@ -27,3 +27,72 @@
 |       | Type      | Complusory      | Date Contributed      |
 |:--------| -------------:|-------------:|-------------:|
 | [Git Commit Message Convension](/docs/guidelines/git-commit-convention.md)     | Guide          | Y         | Tue 31/10/23  |
+
+# Git Branching Convention
+
+## Introduction
+
+Git branching is a powerful feature that allows developers to work on multiple aspects of a project simultaneously, collaborate efficiently, and maintain a clean and organized codebase. Establishing clear and consistent branching conventions is crucial for teams to streamline their development process.
+
+## Branch Name Structure
+
+Prefix the name of a branch with a category word using `/`, which indicates the type of task that is being solved with that branch. Some of the most used category words are:
+
+| Category  | Meaning                                                |
+|-----------|--------------------------------------------------------|
+| hotfix    | For quickly fixing critical issues, usually with a temporary solution  |
+| bugfix    | For fixing a bug                                       |
+| feature   | For adding, removing, or modifying a feature           |
+| test      | For experimenting with something that is not an issue  |
+| wip       | For a work in progress                                 |
+
+**Also, please specify which team is the branch associated with, i.e. frontend / backend** 
+
+For example,
+
+```
+test/backend/api-post
+```
+```
+feature/frontend/calendar
+```
+
+## Some Naming Conventions
+ 
+### 1. Short well-defined tokens
+
+Each of these tokens can be used to tell you to which part of your workflow each branch belongs. You can quickly tell which branches have reached each different stage, and you can group them together easily using Git's pattern matching options.
+
+```
+$ git branch --list "test/*"
+test/foo
+test/frabnotz
+
+$ git branch --list "*/foo"
+new/foo
+test/foo
+ver/foo
+```
+
+### 2. Avoid long descriptive names
+
+Use shorter but still meaningful names.
+
+Use lowercase letters.
+
+Separate words with hyphens.
+
+Be concise but descriptive.
+
+### 3. Collaboration Guidelines
+Regularly sync feature branches with the main branch.
+
+Use pull requests for code reviews.
+
+Delete branches after merging, except for long-term branches like main and dev.
+
+This branching convention ensures a clear and organized version control workflow, making collaboration more efficient and enhancing codebase stability.
+
+
+
+#### Please make sure your group leader/teammates are kept informed about the creations, merging and deletions of branches !
