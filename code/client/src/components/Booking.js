@@ -86,22 +86,27 @@ export function Booking() {
                 </tbody>
             </table>
 
-            <Button variant="outlined">Create Booking</Button>
+            <Button variant="outlined" onClick={() => navigate('/CreateBooking')}>
+                Create Booking
+            </Button>
         </Layout>
     );
 }
 
-export function CBooking() {
-    let navigate = useNavigate();
-
+export function CreateBooking() {
+    const navigate = useNavigate();
     const handleNavigation = (path) => {
         navigate(path);
     };
 
     return (
-                    <Button className="tab" variant="outlined"
-                            onClick={() => handleNavigation('/')}>Create Booking</Button>
+        <Layout>
+            <h1>Create booking</h1>
 
-    );
+            <Button className="tab" variant="outlined"
+                    onClick={() => handleNavigation('/CreateBooking')}>Back</Button>
+        </Layout>
+    )
 }
+
 
