@@ -8,7 +8,7 @@ export function Dashboard() {
   const getQuote = () => {
     console.log("Fetching quote...");
     axios
-      .get("http://localhost:8080/api/tests")
+      .get("http://13.53.104.44:8080/api/tests")
       .then((res) => {
         // if get successful response from api call
         const message = res.data.message;
@@ -17,6 +17,7 @@ export function Dashboard() {
       })
       .catch((err) => {
         console.log(err);
+        setMessage("Unable to fetch");
       });
   };
 
