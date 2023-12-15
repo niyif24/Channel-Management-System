@@ -127,7 +127,7 @@ export function Dashboard() {
 
     return (
         <Layout>
-            <div className="section-title">
+            <div data-testid="dashboard-title" className="section-title">
                 <h1> Dashboard </h1>
             </div>
             <div className="section-body-container">

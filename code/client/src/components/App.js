@@ -13,25 +13,30 @@ import {ViewGuest} from "./Guest/ViewGuest";
 import {CreateGuest} from "./Guest/CreateGuest";
 import {AllBookings} from "./Guest/AllBookings";
 
+export const AppRoutes = () => {
+    return (
+        <Routes>
+            <Route exact path="/" element={<Dashboard />}/>
+            <Route exact path="/dashboard" element={<Dashboard />}/>
+            <Route exact path="/calendar" element={<Calendar/>} />
+            <Route exact path="/booking" element={<Booking/>} />
+            <Route exact path="/room" element={<Room />} />
+            <Route exact path="/guest" element={<Guest />} />
+            <Route exact path="/room/createroom" element={<CreateRoom />} />
+            <Route exact path="/room/viewroom" element={<ViewRoom />} />
+            <Route exact path="/CreateBooking" element={<CreateBooking />} />
+            <Route exact path="/NewBooking" element={<NewBooking />} />
+            <Route exact path="/guest/edit-guest" element={<EditGuest />} />
+            <Route exact path="/guest/view-guest" element={<ViewGuest />} />
+            <Route exact path="/guest/create-guest" element={<CreateGuest />} />
+            <Route exact path="/guest/all-bookings" element={<AllBookings />} />
+        </Routes>
+    )
+}
 function App() {
   return (
       <BrowserRouter>
-          <Routes>
-              <Route exact path="/" element={<Dashboard />}/>
-              <Route exact path="/dashboard" element={<Dashboard />}/>
-              <Route exact path="/calendar" element={<Calendar/>} />
-              <Route exact path="/booking" element={<Booking/>} />
-              <Route exact path="/room" element={<Room />} />
-              <Route exact path="/guest" element={<Guest />} />
-              <Route exact path="/room/createroom" element={<CreateRoom />} />
-              <Route exact path="/room/viewroom" element={<ViewRoom />} />
-              <Route exact path="/CreateBooking" element={<CreateBooking />} />
-              <Route exact path="/NewBooking" element={<NewBooking />} />
-              <Route exact path="/guest/edit-guest" element={<EditGuest />} />
-              <Route exact path="/guest/view-guest" element={<ViewGuest />} />
-              <Route exact path="/guest/create-guest" element={<CreateGuest />} />
-              <Route exact path="/guest/all-bookings" element={<AllBookings />} />
-          </Routes>
+          <AppRoutes />
       </BrowserRouter>
   );
 }
