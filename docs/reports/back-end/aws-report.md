@@ -41,7 +41,9 @@ PM2 is a used as a process manager for React.js and Node.js applications. Our pr
 
 E.g. 
 ```bash
+pm2 list
 pm2 start --name <app name> npm -- start
+pm2 stop <process_name>
 ```
 
 
