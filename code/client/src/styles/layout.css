@@ -1,5 +1,4 @@
 .App {
-    /*text-align: center;*/
     background-color: #e8e8e8; /* Light grey background */
     height: 100vh; /* Make the app fill the whole viewport height */
 }
@@ -52,7 +51,6 @@
     display: flex;
     flex: 1; /* Fill the available space */
     padding: 10px; /* Add padding around the content for aesthetics */
-    height: calc(100vh - 60px); /* Take up remaining height minus the header */
 }
 
 .Sidebar {
@@ -67,6 +65,7 @@
 }
 
 .MainContent {
+    width: calc(100vh - 200px);
     flex: 1; /* Fill the remaining space */
     background-color: white;
     border-radius: 15px;
