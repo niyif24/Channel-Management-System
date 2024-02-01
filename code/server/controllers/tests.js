@@ -1,6 +1,6 @@
 const getRequestTest = (req, res) => {
     const data = {
-        message: "Test Successful"
+        message: "Back-end Test Successful"
       }
   
     res.send(data);

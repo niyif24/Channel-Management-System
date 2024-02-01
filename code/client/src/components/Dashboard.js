@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Layout } from "./Layout";
+import serverUrl from "../config/host";
 import axios from "axios";
 
 export function Dashboard() {
@@ -8,7 +9,7 @@ export function Dashboard() {
   const getQuote = () => {
     console.log("Fetching quote...");
     axios
-      .get("http://13.53.104.44:8080/api/tests")
+      .get("http://" + serverUrl + ":8080/api/tests")
       .then((res) => {
         // if get successful response from api call
         const message = res.data.message;
