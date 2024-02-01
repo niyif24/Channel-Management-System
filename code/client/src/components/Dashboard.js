@@ -1,11 +1,13 @@
 import {Layout} from "../Layout";
-import React, {useEffect} from 'react';
+import React, {useState, useEffect} from 'react';
 import {Box, FormControl, Grid, InputLabel, MenuItem, Paper, Select, styled, Tab, Tabs} from '@mui/material';
 import {useLocation, useNavigate} from "react-router-dom";
 import {General} from "./General";
 import {FeedbackList} from "./FeedbackList";
 import {Profitability} from "./Profitability";
 import {FeedbackMetrics} from "./FeedbackMetrics";
+import serverUrl from "../config/host";
+import axios from "axios";
 
 export function Table() {
     return (
@@ -109,6 +111,28 @@ export function Dashboard() {
     const location = useLocation();
     const queryParams = new URLSearchParams(location.search);
     const section = queryParams.get('section');
+    const [message, setMessage] = useState("");
+
+    const getQuote = () => {
+      console.log("Fetching quote...");
+      axios
+        .get("http://" + serverUrl + ":8080/api/tests")
+        .then((res) => {
+          // if get successful response from api call
+          const message = res.data.message;
+          setMessage(message); // Set the message in the state
+          console.log(message);
+        })
+        .catch((err) => {
+          console.log(err);
+          setMessage("Unable to fetch");
+        });
+    };
+
+    console.log("Message from backend: " + message); 
+    useEffect(() => {
+      getQuote();
+    }, []);
 
     const renderSection = () => {
         switch (section) {
@@ -129,6 +153,7 @@ export function Dashboard() {
         <Layout>
             <div className="section-title">
                 <h1> Dashboard </h1>
+                <p>{message}</p>
             </div>
             <div className="section-body-container">
                 <div className="section-body-header">

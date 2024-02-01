@@ -9,6 +9,7 @@ export function General({children}) {
             </div>
             <div className="section-body-item">
                 <Charts/>
+                
             </div>
         </div>
 
