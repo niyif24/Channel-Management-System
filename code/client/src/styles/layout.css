@@ -60,8 +60,7 @@
     background-color: white;
     border-radius: 15px;
     margin-right: 10px;
-    margin-bottom: 15px;
-    overflow: hidden;
+    margin-bottom: 2px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -71,8 +70,7 @@
     flex: 1; /* Fill the remaining space */
     background-color: white;
     border-radius: 15px;
-    margin-bottom: 15px;
-    overflow: hidden;
+    margin-bottom: 2px;
     padding: 20px;
     display: flex;
     flex-direction: column;
