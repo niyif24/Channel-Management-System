@@ -3,6 +3,7 @@ import { List, Button, ListItem, TextField, Select, MenuItem, DatePicker } from 
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import '../styles/sidebar.css';
+import '../styles/styles.css';
 
 export function Booking() {
     const navigate = useNavigate();
@@ -40,24 +41,27 @@ export function Booking() {
                     ))}
                 </Select>
 
-                {/* Dropdown for Date */}
-                <Select
-                    label="Date"
-                    variant="outlined"
-                    margin="dense"
-                    displayEmpty
-                    defaultValue=""
-                    style={{ width: "9.5%" }}
-                >
-                    <MenuItem value="" disabled>
-                        Date
-                    </MenuItem>
-                    {sourceOptions.map((option, index) => (
-                        <MenuItem key={index} value={option}>
-                            {option}
-                        </MenuItem>
-                    ))}
-                </Select>
+                {/* Updated date option */}
+                <input type="date" name="calender"/>
+
+                {/*/!* Dropdown for Date *!/*/}
+                {/*<Select*/}
+                {/*    label="Date"*/}
+                {/*    variant="outlined"*/}
+                {/*    margin="dense"*/}
+                {/*    displayEmpty*/}
+                {/*    defaultValue=""*/}
+                {/*    style={{ width: "9.5%" }}*/}
+                {/*>*/}
+                {/*    <MenuItem value="" disabled>*/}
+                {/*        Date*/}
+                {/*    </MenuItem>*/}
+                {/*    {sourceOptions.map((option, index) => (*/}
+                {/*        <MenuItem key={index} value={option}>*/}
+                {/*            {option}*/}
+                {/*        </MenuItem>*/}
+                {/*    ))}*/}
+                {/*</Select>*/}
             </div>
 
             {/* Insert a table with specific fields */}
