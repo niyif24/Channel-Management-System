@@ -16,9 +16,9 @@ export function Booking() {
 
             {/* Create text boxes and dropdowns for each field */}
             <div>
-                <TextField label="Reference" variant="outlined" margin="dense" />
+                <TextField label="Reference" type={"number"} variant="outlined" margin="dense" />
                 <TextField label="Name" variant="outlined" margin="dense" />
-                <TextField label="Telephone" variant="outlined" margin="dense" />
+                <TextField label="Telephone" type={"number"} variant="outlined" margin="dense" />
                 <TextField label="Email" variant="outlined" margin="dense" />
 
                 {/* Dropdown for Source */}

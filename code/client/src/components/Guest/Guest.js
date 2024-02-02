@@ -42,7 +42,7 @@ export function Guest() {
             }
         },
         { field: 'email', headerName: 'Email', width: 200 },
-        { field: 'telephone', headerName: 'Telephone', width: 200 },
+        { field: 'telephone',headerName: 'Telephone', width: 200 },
         { field: 'recent_booking', headerName: 'Recent Booking', width: 200,
             /*
             renderCell: (params) => {
@@ -69,8 +69,8 @@ export function Guest() {
             <h1>Guest Search</h1>
 
             <TextField label="Name" variant="outlined" margin="dense" />
-            <TextField label="Telephone" variant="outlined" margin="dense" />
-            <TextField label="Email" variant="outlined" margin="dense" />
+            <TextField label="Telephone" type={"number"} variant="outlined" margin="dense" />
+            <TextField label="Email" type={"email"} variant="outlined" margin="dense" />
             <SourceDropDown/>
 
             <div style={{ height: 250}}>
