@@ -1,3 +1,6 @@
+import React from "react";
+import {useNavigate} from "react-router-dom";
+import {DataTable} from "../DataTable";
 import {Layout} from "../Layout";
 import {
     Button,
@@ -7,29 +10,112 @@ import {
     MenuItem,
     Paper,
     Select,
-    Table,
-    TableBody,
-    TableCell,
-    TableContainer,
-    TableHead,
-    TableRow,
     TextField,
     Typography
 } from "@mui/material";
-import SearchIcon from '@mui/icons-material/Search';
-import React from "react";
-import {LocalizationProvider} from '@mui/x-date-pickers';
-import {AdapterDayjs} from '@mui/x-date-pickers/AdapterDayjs'
+import AddIcon from '@mui/icons-material/Add';
+import EditIcon from '@mui/icons-material/Edit';
+import DeleteIcon from '@mui/icons-material/Delete';
+import {GridColDef, GridRowParams} from "@mui/x-data-grid";
+import {LocalizationProvider} from "@mui/x-date-pickers";
+import {AdapterDayjs} from "@mui/x-date-pickers/AdapterDayjs";
 import {DatePicker} from "@mui/x-date-pickers/DatePicker";
-import {useNavigate} from "react-router-dom";
-import '../../styles/sidebar.css';
+import SearchIcon from "@mui/icons-material/Search";
 
-const dataRows = [
-    { id: 1, reference: 'Ref-123', name: 'John Doe', telephone: '555-1234', email: 'john.doe@example.com', source: 'Web', date: '2022-01-01' },
-    { id: 2, reference: 'Ref-456', name: 'Jane Smith', telephone: '555-5678', email: 'jane.smith@example.com', source: 'Phone', date: '2022-02-01' },
-    { id: 3, reference: 'Ref-789', name: 'Bob Johnson', telephone: '555-9876', email: 'bob.johnson@example.com', source: 'Email', date: '2022-03-01' },
-    // Add more rows as needed
-];
+/**
+ * TODO: Rows for booking search table should be fetched from backend
+ */
+const dataRows = [];
+
+for (let i = 1; i <= 20; i++) {
+    dataRows.push({
+        id: i,
+        reference: `Ref-${i}`,
+        name: `Person ${i}`,
+        telephone: `555-${i}789`,
+        email: `person${i}@example.com`,
+        source: 'Generated',
+        date: '20/01/2021', // Adjust the date as needed
+    });
+}
+
+/**
+ * Define the columns for the booking search table
+ * TODO: Edit and Delete actions should be implemented
+ * @type {[{headerName: string, field: string, width: number},{headerName: string, field: string, width: number},{headerName: string, field: string, width: number},{headerName: string, field: string, width: number},{headerName: string, field: string, width: number},null,null,null]}
+ */
+
+const dataColumns: GridColDef[] = [
+        { field: 'id', headerName: 'ID', width: 70 },
+        { field: 'reference', headerName: 'Reference', width: 150 },
+        { field: 'name', headerName: 'Name', width: 150 },
+        { field: 'telephone', headerName: 'Telephone', width: 150 },
+        { field: 'email', headerName: 'Email', width: 200 },
+        { field: 'source', headerName: 'Source', width: 120 },
+        { field: 'date', headerName: 'Date', width: 120  },
+        {
+            field: 'actions',
+            type: 'actions',
+            headerName: 'Actions',
+            width: 200,
+            getActions: (params: GridRowParams) => [
+                <Button
+                    variant="text"
+                    startIcon={<EditIcon />}
+                    onClick={()=>{}}
+                    style={{ marginRight: '5px' }}
+                >
+                    Edit
+                </Button>,
+                <Button
+                    variant="text"
+                    onClick={()=>{}}
+                    startIcon={<DeleteIcon />}
+                >
+                    Delete
+                </Button>,
+            ]
+        },
+    ];
+
+
+/**
+ * The `main` function for booking search
+ * Basic in-line styles are temporarily used
+ * @returns {JSX.Element}
+ * @constructor
+ */
+export function Booking() {
+    const navigate = useNavigate();
+
+    function handleClick() {
+        navigate('/CreateBooking');
+    }
+
+    return (
+        <Layout>
+            <div style={{ margin: '0 20px 20px 20px' }}>
+                {/* Insert a title for the page */}
+                <Typography variant="h4" fontWeight="bold" style={{margin:'25px 0px 25px 0px'}}>
+                    Booking Search
+                </Typography>
+
+                {/* Insert a search component */}
+                <SearchComponent />
+
+                {/* Insert a table with specific fields */}
+                <DataTable rows={dataRows} columns={dataColumns} />
+
+                {/* Create buttons for navigation */}
+                <div style={{ marginTop: '25px' }}>
+                    <Button variant="outlined" color="primary" startIcon={<AddIcon />} onClick={handleClick}>
+                        Create Booking
+                    </Button>
+                </div>
+            </div>
+        </Layout>
+    );
+}
 
 const DropDown = () => {
     return (
@@ -47,43 +133,14 @@ const DropDown = () => {
         </FormControl>
     );
 };
-const DataTable = ({rows}) => {
 
-    return (
-        <TableContainer component={Paper}>
-            <Table>
-                <TableHead>
-                    <TableRow>
-                        <TableCell>Reference</TableCell>
-                        <TableCell>Name</TableCell>
-                        <TableCell>Telephone</TableCell>
-                        <TableCell>Email</TableCell>
-                        <TableCell>Source</TableCell>
-                        <TableCell>Date</TableCell>
-                        <TableCell></TableCell>
-                    </TableRow>
-                </TableHead>
-                <TableBody>
-                    {rows.map((row) => (
-                        <TableRow key={row.id}>
-                            <TableCell>{row.reference}</TableCell>
-                            <TableCell>{row.name}</TableCell>
-                            <TableCell>{row.telephone}</TableCell>
-                            <TableCell>{row.email}</TableCell>
-                            <TableCell>{row.source}</TableCell>
-                            <TableCell>{row.date}</TableCell>
-                            <TableCell>
-                                <Button variant="text" style={{ marginRight:'5px'}}>Edit</Button>
-                                <Button variant="text">Delete</Button>
-                            </TableCell>
-                        </TableRow>
-                    ))}
-                </TableBody>
-            </Table>
-        </TableContainer>
-    );
-};
-const SearchComponent = () => {
+/**
+ * The search component for booking search.
+ * TODO: Implement search functionality using this component
+ * @returns {JSX.Element}
+ * @constructor
+ */
+export const SearchComponent = () => {
     return (
         <Paper style={{ padding: '20px', display: 'flex', flexDirection: 'row', gap: '10px', marginBottom: '20px'}}>
             <TextField label="Reference" variant="standard" margin="dense" style={{ width: '100px' }} />
@@ -107,49 +164,5 @@ const SearchComponent = () => {
         </Paper>
     );
 };
-
-
-
-export function Booking() {
-    const navigate = useNavigate();
-
-    // Define dummy data for the source dropdown
-    const sourceOptions = ["Option 1", "Option 2", "Option 3"];
-
-    return (
-        <Layout>
-            <Typography variant="h4" fontWeight="bold" style={{margin:'20px 0px 20px 0px'}}>
-                Booking Search
-            </Typography>
-            <SearchComponent />
-
-            {/* Insert a table with specific fields */}
-            <DataTable rows={dataRows} />
-
-            {/* Create buttons for navigation */}
-            <div style={{ marginTop: '20px' }}>
-                <Button variant="outlined" onClick={() => navigate('/CreateBooking')}>
-                    Create Booking
-                </Button>
-            </div>
-        </Layout>
-    );
-}
-
-export function CreateBooking() {
-    const navigate = useNavigate();
-    const handleNavigation = (path) => {
-        navigate(path);
-    };
-
-    return (
-        <Layout>
-            <h1>Create booking</h1>
-
-            <Button className="tab" variant="outlined"
-                    onClick={() => handleNavigation('/CreateBooking')}>Back</Button>
-        </Layout>
-    )
-}
 
 
