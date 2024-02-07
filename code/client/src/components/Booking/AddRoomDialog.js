@@ -26,21 +26,22 @@ import CloseIcon from "@mui/icons-material/Close";
 import QueueIcon from "@mui/icons-material/Queue";
 
 const dummyRoomsData = [
-    { id: 1, room: '1A', floor: '1', status: 'Available', type: 'Single', channel: 'Booking.com'},
-    { id: 2, room: '2B', floor: '2', status: 'Available', type: 'Double', channel: 'Airbnb'},
-    { id: 3, room: '3A', floor: '3', status: 'Available', type: 'Double', channel: 'Airbnb'},
-    { id: 4, room: '3B', floor: '3', status: 'Available', type: 'Family', channel: 'Airbnb'},
-    { id: 5, room: '3C', floor: '3', status: 'Available', type: 'Family', channel: 'Booking.com'},
-    { id: 6, room: '3D', floor: '3', status: 'Available', type: 'Family', channel: 'Airbnb'},
-    { id: 7, room: '3E', floor: '3', status: 'Available', type: 'Family', channel: 'Airbnb'},
-    { id: 8, room: '1B', floor: '1', status: 'Available', type: 'Single', channel: 'Booking.com'},
-    { id: 9, room: '2C', floor: '2', status: 'Available', type: 'Double', channel: 'Airbnb'},
-    { id: 10, room: '3F', floor: '3', status: 'Available', type: 'Double', channel: 'Airbnb'},
-    { id: 11, room: '3G', floor: '3', status: 'Available', type: 'Family', channel: 'Airbnb'},
-    { id: 12, room: '3H', floor: '3', status: 'Available', type: 'Family', channel: 'Booking.com'},
-    { id: 13, room: '3I', floor: '3', status: 'Available', type: 'Family', channel: 'Airbnb'},
-    { id: 14, room: '3J', floor: '3', status: 'Available', type: 'Family', channel: 'Airbnb'},
+    { id: 1, room: '1A', floor: '1', status: '0', type: 'Single', channel: 'Booking.com', price: 50 },
+    { id: 2, room: '2B', floor: '2', status: '1', type: 'Double', channel: 'Airbnb', price: 80 },
+    { id: 3, room: '3A', floor: '3', status: '0', type: 'Double', channel: 'Airbnb', price: 80 },
+    { id: 4, room: '3B', floor: '3', status: '1', type: 'Family', channel: 'Airbnb', price: 120 },
+    { id: 5, room: '3C', floor: '3', status: '1', type: 'Family', channel: 'Booking.com', price: 110 },
+    { id: 6, room: '3D', floor: '3', status: '1', type: 'Family', channel: 'Airbnb', price: 120 },
+    { id: 7, room: '3E', floor: '3', status: '1', type: 'Family', channel: 'Airbnb', price: 120 },
+    { id: 8, room: '1B', floor: '1', status: '1', type: 'Single', channel: 'Booking.com', price: 50 },
+    { id: 9, room: '2C', floor: '2', status: '1', type: 'Double', channel: 'Airbnb', price: 80 },
+    { id: 10, room: '3F', floor: '3', status: '1', type: 'Double', channel: 'Airbnb', price: 80 },
+    { id: 11, room: '3G', floor: '3', status: '2', type: 'Family', channel: 'Airbnb', price: 120 },
+    { id: 12, room: '3H', floor: '3', status: '2', type: 'Family', channel: 'Booking.com', price: 110 },
+    { id: 13, room: '3I', floor: '3', status: '2', type: 'Family', channel: 'Airbnb', price: 120 },
+    { id: 14, room: '3J', floor: '3', status: '2', type: 'Family', channel: 'Airbnb', price: 120 },
 ];
+
 
 
 function RoomTypeSelect() {
@@ -74,28 +75,49 @@ function RoomTypeSelect() {
 
 export const AddRoomDialog = ({ open, handleClose, handleAddRoom }) => {
 
-    let roomToBeAdded = undefined;
-
+    const [roomToBeAdded, setRoomToBeAdded] = useState({});
     const [selectedRoom, setSelectedRoom] = useState('');
+    const [dateIn, setDateIn] = React.useState(null);
+    const [dateOut, setDateOut] = React.useState(null);
 
     const handleRoomChange = (event) => {
         setSelectedRoom(event.target.value);
-        roomToBeAdded = dummyRoomsData.find(room => room.id === event.target.value);
-        // console.log(roomToBeAdded);
+        const selectedRoomData = dummyRoomsData.find(room => room.id.toString() === event.target.value);
+        setRoomToBeAdded(selectedRoomData);
     };
 
-    let handleAddRoomClick = () => {
-        if (roomToBeAdded === undefined) {
+    const handleDateInChange = (date) => {
+        setDateIn(date);
+    };
+
+    const handleDateOutChange = (date) => {
+        setDateOut(date);
+    };
+
+    const handleAddRoomClick = () => {
+        if (Object.keys(roomToBeAdded).length === 0) {
             alert('Please select a room to add');
             return;
         }
-        handleAddRoom(roomToBeAdded);
-    }
+
+        if (!dateIn || !dateOut) {
+            alert('Please select both check-in and check-out dates');
+            return;
+        }
+
+        // Handle adding the room with selected dates
+        const roomWithDates = {
+            ...roomToBeAdded,
+            checkInDate: dateIn.format('YYYY-MM-DD'),
+            checkOutDate: dateOut.format('YYYY-MM-DD'),
+        };
+
+        handleAddRoom(roomWithDates);
+    };
 
     return (
         <Dialog open={open} onClose={handleClose} style={{padding: '10px'}} maxWidth={"md"}>
             <Box style={{padding: '15px'}}>
-
                 <IconButton aria-label="close" onClick={handleClose} style={{ position: 'absolute', top: '10px', right: '10px' }}>
                     <CloseIcon />
                 </IconButton>
@@ -112,8 +134,6 @@ export const AddRoomDialog = ({ open, handleClose, handleAddRoom }) => {
                                     label="Room ID"
                                     name="roomId"
                                     style={{marginTop: '10px'}}
-                                    // value={roomData.roomId}
-                                    // onChange={handleChange}
                                 />
                                 <FormControl fullWidth style={{marginTop: '10px'}}>
                                     <InputLabel id="floor-label">Floor</InputLabel>
@@ -128,23 +148,18 @@ export const AddRoomDialog = ({ open, handleClose, handleAddRoom }) => {
                                     </Select>
                                 </FormControl>
                                 <FormControl fullWidth style={{marginTop: '10px'}}>
-                                    <RoomTypeSelect />
-                                </FormControl>
-                                <FormControl fullWidth style={{marginTop: '10px'}}>
                                     {/* Datepicker for Search */}
                                     <LocalizationProvider dateAdapter={AdapterDayjs}>
-                                        <DatePicker label="Date in" style={{ width: '160px' }} />
+                                        <DatePicker label="Date in" value={dateIn} onChange={handleDateInChange} style={{ width: '160px' }} />
                                     </LocalizationProvider>
                                 </FormControl>
                                 <FormControl fullWidth style={{marginTop: '10px'}}>
                                     {/* Datepicker for Search */}
                                     <LocalizationProvider dateAdapter={AdapterDayjs}>
-                                        <DatePicker label="Date Out" style={{ width: '160px' }} />
+                                        <DatePicker label="Date Out" value={dateOut} onChange={handleDateOutChange} style={{ width: '160px' }} />
                                     </LocalizationProvider>
                                 </FormControl>
-
                             </Paper>
-
                         </Grid>
                         <Grid item xs={8}>
                             <FormControl component="fieldset">
