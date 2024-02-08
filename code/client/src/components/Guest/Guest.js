@@ -124,7 +124,7 @@ export function Guest() {
                         style={{
                             width: "calc((100% - 20px * 2) / 3)",
                             minWidth: 150,
-                            marginRight: 10,
+                            marginRight: 20,
                             marginTop: "8px",
                             marginBottom: "4px"
                         }}>Create Guest</Button>
@@ -133,8 +133,7 @@ export function Guest() {
                         style={{
                             width: "calc((100% - 20px * 2) / 3)",
                             minWidth: 150,
-                            marginLeft: 10,
-                            marginRight: 10,
+                            marginRight: 20,
                             marginTop: "8px",
                             marginBottom: "4px"
                         }}>Edit Guest</Button>
@@ -143,7 +142,6 @@ export function Guest() {
                         style={{
                             width: "calc((100% - 20px * 2) / 3)",
                             minWidth: 150,
-                            marginLeft: 10,
                             marginTop: "8px",
                             marginBottom: "4px"
                         }}>Merge Guest</Button>
