@@ -1,10 +1,89 @@
-import { Layout } from "../Layout";
-import {List, Button, ListItem, TextField, Select, MenuItem, DatePicker, FormControl} from "@mui/material";
 import React from "react";
-import { useNavigate } from "react-router-dom";
-import '../../styles/sidebar.css';
-import '../../styles/styles.css';
+import {useNavigate} from "react-router-dom";
+import {DataTable} from "../DataTable";
+import {Layout} from "../Layout";
+import {
+    Button,
+    FormControl,
+    IconButton,
+    InputLabel,
+    MenuItem,
+    Paper,
+    Select,
+    TextField,
+    Typography
+} from "@mui/material";
+import AddIcon from '@mui/icons-material/Add';
+import EditIcon from '@mui/icons-material/Edit';
+import DeleteIcon from '@mui/icons-material/Delete';
+import {GridColDef, GridRowParams} from "@mui/x-data-grid";
+import {LocalizationProvider} from "@mui/x-date-pickers";
+import {AdapterDayjs} from "@mui/x-date-pickers/AdapterDayjs";
+import {DatePicker} from "@mui/x-date-pickers/DatePicker";
+import SearchIcon from "@mui/icons-material/Search";
 
+/**
+ * TODO: Rows for booking search table should be fetched from backend
+ */
+const dataRows = [];
+
+for (let i = 1; i <= 20; i++) {
+    dataRows.push({
+        id: i,
+        reference: `Ref-${i}`,
+        name: `Person ${i}`,
+        telephone: `555-${i}789`,
+        email: `person${i}@example.com`,
+        source: 'Generated',
+        date: '20/01/2021', // Adjust the date as needed
+    });
+}
+
+/**
+ * Define the columns for the booking search table
+ * TODO: Edit and Delete actions should be implemented
+ * @type {[{headerName: string, field: string, width: number},{headerName: string, field: string, width: number},{headerName: string, field: string, width: number},{headerName: string, field: string, width: number},{headerName: string, field: string, width: number},null,null,null]}
+ */
+
+const dataColumns: GridColDef[] = [
+    { field: 'id', headerName: 'ID', width: 70 },
+    { field: 'reference', headerName: 'Reference', width: 150 },
+    { field: 'name', headerName: 'Name', width: 150 },
+    { field: 'telephone', headerName: 'Telephone', width: 150 },
+    { field: 'email', headerName: 'Email', width: 200 },
+    { field: 'source', headerName: 'Source', width: 120 },
+    { field: 'date', headerName: 'Date', width: 120  },
+    {
+        field: 'actions',
+        type: 'actions',
+        headerName: 'Actions',
+        width: 200,
+        getActions: (params: GridRowParams) => [
+            <Button
+                variant="text"
+                startIcon={<EditIcon />}
+                onClick={()=>{}}
+                style={{ marginRight: '5px' }}
+            >
+                Edit
+            </Button>,
+            <Button
+                variant="text"
+                onClick={()=>{}}
+                startIcon={<DeleteIcon />}
+            >
+                Delete
+            </Button>,
+        ]
+    },
+];
+
+/**
+ * The `main` function for booking search
+ * Basic in-line styles are temporarily used
+ * @returns {JSX.Element}
+ * @constructor
+ */
 export function Booking() {
     const navigate = useNavigate();
 
@@ -78,52 +157,13 @@ export function Booking() {
             </div>
 
             {/* Insert a table with specific fields */}
-            <table border="1">
-                <thead>
-                <tr>
-                    <th>Reference</th>
-                    <th>Name</th>
-                    <th>Telephone</th>
-                    <th>Email</th>
-                    <th>Source</th>
-                    <th>Date</th>
-                </tr>
-                </thead>
-                <tbody>
-                {/* Table content goes here */}
-                <tr>
-                    <td>Reference Value</td>
-                    <td>Name Value</td>
-                    <td>Telephone Value</td>
-                    <td>Email Value</td>
-                    <td>Source Value</td>
-                    <td>Date Value</td>
-                </tr>
-                {/* Add more rows as needed */}
-                </tbody>
-            </table>
+            <DataTable rows={dataRows} columns={dataColumns} />
 
             <Button variant="outlined" onClick={() => navigate('/CreateBooking')}>
                 Create Booking
             </Button>
         </Layout>
     );
-}
-
-export function CreateBooking() {
-    const navigate = useNavigate();
-    const handleNavigation = (path) => {
-        navigate(path);
-    };
-
-    return (
-        <Layout>
-            <h1>Create booking</h1>
-
-            <Button className="tab" variant="outlined"
-                    onClick={() => handleNavigation('/CreateBooking')}>Back</Button>
-        </Layout>
-    )
 }
 
 
