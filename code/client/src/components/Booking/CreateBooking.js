@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { Layout } from "../Layout";
+import React, {useState} from "react";
+import {Layout} from "../Layout";
 import dayjs from 'dayjs';
 import {
     Button,
@@ -18,10 +18,10 @@ import {
     TextField,
     Typography
 } from "@mui/material";
-import { LocalizationProvider } from '@mui/x-date-pickers';
-import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
-import { DatePicker } from "@mui/x-date-pickers/DatePicker";
-import { useNavigate } from "react-router-dom";
+import {LocalizationProvider} from '@mui/x-date-pickers';
+import {AdapterDayjs} from '@mui/x-date-pickers/AdapterDayjs'
+import {DatePicker} from "@mui/x-date-pickers/DatePicker";
+import {useNavigate} from "react-router-dom";
 import SaveIcon from "@mui/icons-material/Save";
 import QueueIcon from '@mui/icons-material/Queue';
 import PersonAddIcon from '@mui/icons-material/PersonAdd';
@@ -39,11 +39,11 @@ export function CreateBooking() {
     };
 
     const [open, setOpen] = useState(false);
-    const handleOpen = () => {
+    const handleOpenDialog = () => {
         setOpen(true);
     };
 
-    const handleClose = () => {
+    const handleCloseDialog = () => {
         setOpen(false);
     };
 
@@ -67,9 +67,6 @@ export function CreateBooking() {
                 <Typography variant="h4" fontWeight="bold" style={{margin:'25px 0px 25px 0px'}}>
                     Create Booking
                 </Typography>
-                {/*<div>*/}
-                {/*    <h3>ID: </h3>*/}
-                {/*</div>*/}
                 <Grid container spacing={2} rowSpacing={2}>
                     <Grid item xs={4}>
                         <FormControl fullWidth>
@@ -118,9 +115,9 @@ export function CreateBooking() {
                     </Grid>
 
                     <Grid item xs="8">
-                        <FormControl>
+                        <FormControl fullWidth>
                             <RoomTable roomsData={addRoomsData} style={{marginBottom: '10px'}}/>
-                            <Button variant="outlined" onClick={handleOpen} startIcon={<QueueIcon />} style={{marginBottom: '10px'}}>
+                            <Button variant="outlined" onClick={handleOpenDialog} startIcon={<QueueIcon />} style={{marginTop: '10px', marginBottom: '10px'}}>
                                 Add Room
                             </Button>
                             <Button variant={"outlined"} color={"primary"} startIcon={<SaveIcon />} style={{marginBottom: '10px'}}>
@@ -129,7 +126,7 @@ export function CreateBooking() {
                         </FormControl>
                     </Grid>
                 </Grid>
-                <AddRoomDialog open={open} handleClose={handleClose} handleAddRoom={handleAddRoom} />
+                <AddRoomDialog open={open} handleClose={handleCloseDialog} handleAddRoom={handleAddRoom} />
             </div>
         </Layout>
     );
@@ -171,33 +168,41 @@ const RoomTable = ({ roomsData }) => {
                         <TableCell>Actions</TableCell>
                     </TableRow>
                 </TableHead>
-                <TableBody>
-                    {roomsData.map((room, index) => (
-                        <TableRow key={index}>
-                            <TableCell>{room.id}</TableCell>
-                            <TableCell>{room.floor}</TableCell>
-                            <TableCell>{room.type}</TableCell>
-                            <TableCell>{room.checkInDate}</TableCell>
-                            <TableCell>{room.checkOutDate}</TableCell>
-                            <TableCell>{room.price}</TableCell>
-                            <TableCell>
-                                <Select defaultValue={room.status} style={{width: '160px'}}>
-                                    <MenuItem value={0}>Not Checked In</MenuItem>
-                                    <MenuItem value={1}>Checked In</MenuItem>
-                                    <MenuItem value={2}>Checked Out</MenuItem>
-                                </Select>
-                            </TableCell>
-                            <TableCell>
-                                <Button margin="dense" onClick={() => {}} startIcon={<EditIcon />} style={{marginRight: '5px'}}>
-                                    Edit
-                                </Button>
-                                <Button margin="dense" onClick={() => {}} startIcon={<DeleteIcon />}>
-                                    Remove
-                                </Button>
-                            </TableCell>
-                        </TableRow>
-                    ))}
-                </TableBody>
+                {/*If no rooms are selected display message in the center of the table*/}
+                {roomsData.length > 0 ? (
+                    <TableBody>
+                        {roomsData.map((room, index) => (
+                            <TableRow key={index}>
+                                <TableCell>{room.id}</TableCell>
+                                <TableCell>{room.floor}</TableCell>
+                                <TableCell>{room.type}</TableCell>
+                                <TableCell>{room.checkInDate}</TableCell>
+                                <TableCell>{room.checkOutDate}</TableCell>
+                                <TableCell>{room.price}</TableCell>
+                                <TableCell>
+                                    <Select defaultValue={room.status} style={{width: '160px'}}>
+                                        <MenuItem value={0}>Not Checked In</MenuItem>
+                                        <MenuItem value={1}>Checked In</MenuItem>
+                                        <MenuItem value={2}>Checked Out</MenuItem>
+                                    </Select>
+                                </TableCell>
+                                <TableCell>
+                                    <Button margin="dense" onClick={() => {}} startIcon={<EditIcon />} style={{marginRight: '5px'}}>
+                                        Edit
+                                    </Button>
+                                    <Button margin="dense" onClick={() => {}} startIcon={<DeleteIcon />}>
+                                        Remove
+                                    </Button>
+                                </TableCell>
+                            </TableRow>
+                        ))}
+                    </TableBody>) : (
+                    <TableHead>
+                        <Typography>
+                            <p>No room selected.</p>
+                        </Typography>
+                    </TableHead>
+                )}
             </Table>
         </TableContainer>
     );
