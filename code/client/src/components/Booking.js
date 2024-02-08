@@ -1,5 +1,5 @@
 import { Layout } from "./Layout";
-import { List, Button, ListItem, TextField, Select, MenuItem, DatePicker } from "@mui/material";
+import {List, Button, ListItem, TextField, Select, MenuItem, DatePicker, FormControl} from "@mui/material";
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import '../styles/sidebar.css';
@@ -23,26 +23,39 @@ export function Booking() {
                 <TextField label="Email" variant="outlined" margin="dense" />
 
                 {/* Dropdown for Source */}
-                <Select
-                    label="Source"
-                    variant="outlined"
-                    margin="dense"
-                    displayEmpty
-                    defaultValue=""
-                    style={{ width: "9.5%" }}
-                >
-                    <MenuItem value="" disabled>
-                        Source
-                    </MenuItem>
-                    {sourceOptions.map((option, index) => (
-                        <MenuItem key={index} value={option}>
-                            {option}
+                <FormControl sx= {{
+                    maxWidth: 223,
+                    width: "100%",
+                    marginTop: "8px",
+                    marginBottom: "4px"
+                }}>
+                    <Select
+                        label="Source"
+                        variant="outlined"
+                        margin="dense"
+                        displayEmpty
+                        defaultValue=""
+                    >
+                        <MenuItem value="" disabled>
+                            Source
                         </MenuItem>
-                    ))}
-                </Select>
+                        {sourceOptions.map((option, index) => (
+                            <MenuItem key={index} value={option}>
+                                {option}
+                            </MenuItem>
+                        ))}
+                    </Select>
+                </FormControl>
 
                 {/* Updated date option */}
-                <input type="date" name="calender"/>
+                <FormControl sx={{
+                    maxWidth: 223,
+                    width: "100%",
+                    marginTop: "8px",
+                    marginBottom: "4px"
+                }}>
+                    <input type="date" name="calender"/>
+                </FormControl>
 
                 {/*/!* Dropdown for Date *!/*/}
                 {/*<Select*/}
