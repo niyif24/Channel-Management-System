@@ -25,7 +25,13 @@ import {DatePicker} from "@mui/x-date-pickers/DatePicker";
 import CloseIcon from "@mui/icons-material/Close";
 import QueueIcon from "@mui/icons-material/Queue";
 
-const dummyRoomsData = [
+/**
+ * This is a dummy data for the rooms.
+ * TODO: Data fetch from an API
+ *
+ * @type {[{price: number, channel: string, id: number, floor: string, type: string, room: string, status: string},{price: number, channel: string, id: number, floor: string, type: string, room: string, status: string},{price: number, channel: string, id: number, floor: string, type: string, room: string, status: string},{price: number, channel: string, id: number, floor: string, type: string, room: string, status: string},{price: number, channel: string, id: number, floor: string, type: string, room: string, status: string},null,null,null,null,null,null,null,null,null]}
+ */
+const dummyRows = [
     { id: 1, room: '1A', floor: '1', status: '0', type: 'Single', channel: 'Booking.com', price: 50 },
     { id: 2, room: '2B', floor: '2', status: '1', type: 'Double', channel: 'Airbnb', price: 80 },
     { id: 3, room: '3A', floor: '3', status: '0', type: 'Double', channel: 'Airbnb', price: 80 },
@@ -42,9 +48,69 @@ const dummyRoomsData = [
     { id: 14, room: '3J', floor: '3', status: '2', type: 'Family', channel: 'Airbnb', price: 120 },
 ];
 
+/**
+ * Text field for Room ID in the filter component
+ * @returns {JSX.Element}
+ * @constructor
+ */
+const RoomIdTextField = () => {
+    const [roomId, setRoomId] = React.useState('');
 
+    const handleChange = (event) => {
+        setRoomId(event.target.value);
+    };
 
-function RoomTypeSelect() {
+    return (
+        <TextField
+            fullWidth
+            id="room-id"
+            label="Room ID"
+            value={roomId}
+            onChange={handleChange}
+        />
+    );
+}
+
+/**
+ * Select component for selecting the floor in the filter component
+ * @returns {JSX.Element}
+ * @constructor
+ */
+const FloorSelect = () => {
+    const [floor, setFloor] = React.useState('');
+
+    const handleChange = (event) => {
+        setFloor(event.target.value);
+    };
+
+    return (
+        <FormControl fullWidth>
+            <InputLabel id="floor-select-label">Floor</InputLabel>
+            <Select
+                labelId="floor-select-label"
+                id="floor-select"
+                value={floor}
+                label="Floor"
+                onChange={handleChange}
+            >
+                <MenuItem value="">
+                    <em>None</em>
+                </MenuItem>
+                <MenuItem value={0}>0</MenuItem>
+                <MenuItem value={1}>1</MenuItem>
+                <MenuItem value={2}>2</MenuItem>
+                <MenuItem value={3}>3</MenuItem>
+            </Select>
+        </FormControl>
+    );
+}
+
+/**
+ * Select component for selecting the room type in the filter component
+ * @returns {JSX.Element}
+ * @constructor
+ */
+const RoomTypeSelect = () => {
     const [roomType, setRoomType] = React.useState('');
 
     const handleChange = (event) => {
@@ -52,7 +118,7 @@ function RoomTypeSelect() {
     };
 
     return (
-        <FormControl>
+        <FormControl fullWidth>
             <InputLabel id="room-type-select-label">Room Type</InputLabel>
             <Select
                 labelId="room-type-select-label"
@@ -64,15 +130,124 @@ function RoomTypeSelect() {
                 <MenuItem value="">
                     <em>None</em>
                 </MenuItem>
-                <MenuItem value={10}>Single</MenuItem>
-                <MenuItem value={20}>Double</MenuItem>
-                <MenuItem value={30}>Twin</MenuItem>
-                <MenuItem value={40}>Family</MenuItem>
+                <MenuItem value={0}>Single</MenuItem>
+                <MenuItem value={1}>Double</MenuItem>
+                <MenuItem value={2}>Twin</MenuItem>
+                <MenuItem value={3}>Family</MenuItem>
             </Select>
         </FormControl>
     );
 }
 
+/**
+ * Date pickers for the check-in and check-out dates in the filter component
+ * TODO: Date validation, dates should be today or later, check-out date should be later than check-in date
+ * TODO: DateIn and DateOut should be a required field
+ * @param dateIn
+ * @param handleDateInChange
+ * @param dateOut
+ * @param handleDateOutChange
+ * @returns {JSX.Element}
+ * @constructor
+ */
+const DatePickers = ({ dateIn, handleDateInChange, dateOut, handleDateOutChange }) => {
+    return (
+        <Box style={{marginTop: '10px'}}>
+            <FormControl fullWidth>
+                {/* Datepicker for Search */}
+                <LocalizationProvider dateAdapter={AdapterDayjs}>
+                    <DatePicker
+                        label="Date in"
+                        value={dateIn}
+                        onChange={handleDateInChange}
+                        disablePast
+                        style={{ width: '160px' }}
+                    />
+                </LocalizationProvider>
+            </FormControl>
+            <FormControl fullWidth style={{marginTop: '10px'}}>
+                {/* Datepicker for Search */}
+                <LocalizationProvider dateAdapter={AdapterDayjs}>
+                    <DatePicker
+                        label="Date Out"
+                        value={dateOut}
+                        onChange={handleDateOutChange}
+                        disablePast
+                        style={{ width: '160px' }} />
+                </LocalizationProvider>
+            </FormControl>
+        </Box>
+    );
+}
+
+/**
+ * Filter component for filtering the rooms
+ * TODO: Add the filter functionality. The AvailableRoomsRadioGroup should be updated based on the filter. Both client side and server side filtering should be implemented.
+ * @param dateIn
+ * @param handleDateInChange
+ * @param dateOut
+ * @param handleDateOutChange
+ * @returns {JSX.Element}
+ * @constructor
+ */
+const FilterComponent = ({ dateIn, handleDateInChange, dateOut, handleDateOutChange }) => {
+    return (
+        <Paper style={{padding: '20px'}}>
+            <Box style={{marginTop: '10px'}}>
+                <RoomIdTextField />
+            </Box>
+            <Box style={{marginTop: '10px'}}>
+                <FloorSelect />
+            </Box>
+            <Box style={{marginTop: '10px'}}>
+                <RoomTypeSelect />
+            </Box>
+            <Box>
+                <DatePickers dateIn={dateIn} handleDateInChange={handleDateInChange} dateOut={dateOut} handleDateOutChange={handleDateOutChange} />
+            </Box>
+        </Paper>
+    );
+}
+
+/**
+ * Radio group for selecting the available rooms
+ * @param selectedRoom
+ * @param handleRoomChange
+ * @param rooms
+ * @returns {JSX.Element}
+ * @constructor
+ */
+const AvailableRoomsRadioGroup = ({ selectedRoom, handleRoomChange, rooms }) => {
+    return (
+        <FormControl component="fieldset">
+            <FormLabel component="legend">Available Rooms</FormLabel>
+            <RadioGroup
+                aria-label="rooms"
+                name="rooms"
+                value={selectedRoom}
+                onChange={handleRoomChange}
+                sx={{padding: '20px', overflowY: 'auto', maxHeight: '330px'}}
+            >
+                {rooms.map(room => (
+                    <FormControlLabel
+                        key={room.id}
+                        value={room.id.toString()}
+                        control={<Radio />}
+                        label={`${room.room} - Floor ${room.floor} (${room.type})`}
+                    />
+                ))}
+            </RadioGroup>
+        </FormControl>
+    );
+}
+/**
+ * The dialog component for adding a room
+ * @param open
+ * @param handleClose
+ * @param handleAddRoom
+ * @returns {JSX.Element}
+ * @constructor
+ */
 export const AddRoomDialog = ({ open, handleClose, handleAddRoom }) => {
 
     const [roomToBeAdded, setRoomToBeAdded] = useState({});
@@ -80,20 +255,24 @@ export const AddRoomDialog = ({ open, handleClose, handleAddRoom }) => {
     const [dateIn, setDateIn] = React.useState(null);
     const [dateOut, setDateOut] = React.useState(null);
 
+    // Handle the change when a room from 'Available Rooms' is selected
     const handleRoomChange = (event) => {
         setSelectedRoom(event.target.value);
-        const selectedRoomData = dummyRoomsData.find(room => room.id.toString() === event.target.value);
+        const selectedRoomData = dummyRows.find(room => room.id.toString() === event.target.value);
         setRoomToBeAdded(selectedRoomData);
     };
 
-    const handleDateInChange = (date) => {
-        setDateIn(date);
+    // Handle the change when check in date is selected
+    const handleDateInChange = (newValue) => {
+        setDateIn(newValue);
     };
 
-    const handleDateOutChange = (date) => {
-        setDateOut(date);
+    // Handle the change when check out date is selected
+    const handleDateOutChange = (newValue) => {
+        setDateOut(newValue);
     };
 
+    // Handle the click event when the 'Add' button in the dialog is clicked
     const handleAddRoomClick = () => {
         if (Object.keys(roomToBeAdded).length === 0) {
             alert('Please select a room to add');
@@ -126,61 +305,11 @@ export const AddRoomDialog = ({ open, handleClose, handleAddRoom }) => {
                 </DialogTitle>
                 <DialogContent>
                     <Grid container spacing={8}>
-                        {/* Add your form fields here */}
                         <Grid item xs={4}>
-                            <Paper style={{padding: '20px'}}>
-                                <TextField
-                                    fullWidth
-                                    label="Room ID"
-                                    name="roomId"
-                                    style={{marginTop: '10px'}}
-                                />
-                                <FormControl fullWidth style={{marginTop: '10px'}}>
-                                    <InputLabel id="floor-label">Floor</InputLabel>
-                                    <Select
-                                        label="Floor"
-                                    >
-                                        <MenuItem value=""><em>None</em></MenuItem>
-                                        <MenuItem value={0}>0</MenuItem>
-                                        <MenuItem value={1}>1</MenuItem>
-                                        <MenuItem value={2}>2</MenuItem>
-                                        <MenuItem value={3}>3</MenuItem>
-                                    </Select>
-                                </FormControl>
-                                <FormControl fullWidth style={{marginTop: '10px'}}>
-                                    {/* Datepicker for Search */}
-                                    <LocalizationProvider dateAdapter={AdapterDayjs}>
-                                        <DatePicker label="Date in" value={dateIn} onChange={handleDateInChange} style={{ width: '160px' }} />
-                                    </LocalizationProvider>
-                                </FormControl>
-                                <FormControl fullWidth style={{marginTop: '10px'}}>
-                                    {/* Datepicker for Search */}
-                                    <LocalizationProvider dateAdapter={AdapterDayjs}>
-                                        <DatePicker label="Date Out" value={dateOut} onChange={handleDateOutChange} style={{ width: '160px' }} />
-                                    </LocalizationProvider>
-                                </FormControl>
-                            </Paper>
+                            <FilterComponent dateIn={dateIn} handleDateInChange={handleDateInChange} dateOut={dateOut} handleDateOutChange={handleDateOutChange} />
                         </Grid>
                         <Grid item xs={8}>
-                            <FormControl component="fieldset">
-                                <FormLabel component="legend">Available Rooms</FormLabel>
-                                <RadioGroup
-                                    aria-label="rooms"
-                                    name="rooms"
-                                    value={selectedRoom}
-                                    onChange={handleRoomChange}
-                                    sx={{padding: '20px', overflowY: 'auto', maxHeight: '330px'}}
-                                >
-                                    {dummyRoomsData.map(room => (
-                                        <FormControlLabel
-                                            key={room.id}
-                                            value={room.id.toString()}
-                                            control={<Radio />}
-                                            label={`${room.room} - Floor ${room.floor} (${room.type})`}
-                                        />
-                                    ))}
-                                </RadioGroup>
-                            </FormControl>
+                            <AvailableRoomsRadioGroup selectedRoom={selectedRoom} handleRoomChange={handleRoomChange} rooms={dummyRows} />
                         </Grid>
                     </Grid>
                 </DialogContent>
