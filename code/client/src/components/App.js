@@ -1,12 +1,12 @@
 import {BrowserRouter, Route, Routes} from "react-router-dom";
 import {Dashboard} from "./Dashboard/Dashboard";
 import {Calendar} from "./Calendar"
-import {Booking} from "./Booking";
+import {Booking} from "./Booking/Booking";
 import {Room} from "./Room/Room";
 import {CreateRoom} from "./Room/CreateRoom";
 import {ViewRoom} from "./Room/ViewRoom";
-import {CreateBooking} from "./CreateBooking";
-import {NewBooking} from "./NewBooking";
+import {CreateBooking} from "./Booking/CreateBooking";
+import {NewBooking} from "./Booking/NewBooking";
 import {Guest} from "./Guest/Guest";
 import {EditGuest} from "./Guest/EditGuest";
 import {ViewGuest} from "./Guest/ViewGuest";

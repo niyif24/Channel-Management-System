@@ -1,5 +1,5 @@
 import React from "react";
-import { Layout } from "./Layout";
+import { Layout } from "../Layout";
 import { Button } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 

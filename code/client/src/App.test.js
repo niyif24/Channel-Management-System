@@ -4,7 +4,7 @@ import {createMemoryHistory} from 'history'
 import React from 'react'
 import {Dashboard} from "./components/Dashboard/Dashboard";
 import {Guest} from "./components/Guest/Guest";
-import {Booking} from "./components/Booking";
+import {Booking} from "./components/Booking/Booking";
 import {Room} from "./components/Room/Room";
 import {Calendar} from "./components/Calendar";
 import { MemoryRouter } from 'react-router-dom';

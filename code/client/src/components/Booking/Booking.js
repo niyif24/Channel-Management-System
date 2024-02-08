@@ -1,9 +1,9 @@
-import { Layout } from "./Layout";
+import { Layout } from "../Layout";
 import {List, Button, ListItem, TextField, Select, MenuItem, DatePicker, FormControl} from "@mui/material";
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import '../styles/sidebar.css';
-import '../styles/styles.css';
+import '../../styles/sidebar.css';
+import '../../styles/styles.css';
 
 export function Booking() {
     const navigate = useNavigate();
