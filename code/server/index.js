@@ -1,7 +1,6 @@
 const express = require("express");
 const cors = require("cors");
 const bodyParser = require("body-parser"); // For Form Posts
-const tests = require("./routes/tests");
 const dotenv = require("dotenv");
 const db = require("./config/db");
 
@@ -19,9 +18,12 @@ const corsOptions = {
   credential: true,
   optionSuccessStatus: 200, // return status for success
 };
-
 app.use(cors(corsOptions));
+
+const tests = require("./routes/tests");
+const bookings = require("./routes/bookings");
 app.use("/api/tests", tests);
+app.use("/api/bookings", bookings);
 
 // Connect to the database
 db.connect((err) => {
