@@ -47,34 +47,35 @@ Once tasks are delegated, you're expected to initiate discussions with the corre
 ## `Get`
 | ID | Description | Contributor | Remark | Completed |
 | ---- | ---- | ---- | ---- | ---- |
-| G1 | Select all rooms for display [View screenshot](https://prnt.sc/_IudzJe6sEIr) |  |  |  |
-| G2 | Select all room types for dropdown display [View screenshot](https://prnt.sc/C0WptluFbshD) |  |  |  |
-| G3 | Select all reservations for a specific room id [View screenshot](https://prnt.sc/Cx4-l4UPES0W) |  |  |  |
-| G4 | Select specific room details for editing (auto-input) |  |  |  |
-| G5 | Select all reservations for a specific room id and date (for calendar) |  |  |  |
-| G6 | Select all bookings for display [View screenshot](https://prnt.sc/ce1iJYCwkJlz) |  |  |  |
-| G7 | Select all guests for display [View screenshot](https://prnt.sc/WuOev23uB8ZY) |  |  |  |
-| G8 | Select available rooms based on room type, check-in and check-out date (filtering) [View screenshot](https://prnt.sc/HUdvaRDQ1fZI) |  |  |  |
+| G1 | Select all rooms for display [View screenshot](https://prnt.sc/_IudzJe6sEIr) | Marquese  |  |  |
+| G2 | Select all room types for dropdown display [View screenshot](https://prnt.sc/C0WptluFbshD) | Marquese |  |  |
+| G3 | Select all reservations for a specific room id [View screenshot](https://prnt.sc/Cx4-l4UPES0W) | Niyi |  |  |
+| G4 | Select all reservations for a specific room id and date (for calendar) | Niyi |  |  |
+| G5 | Select all bookings for display [View screenshot](https://prnt.sc/ce1iJYCwkJlz) | Jay |  |  |
+| G6 | Select all guests for display [View screenshot](https://prnt.sc/WuOev23uB8ZY) | Casey |  |  |
+| G7 | Select available rooms based on room type, check-in and check-out date (filtering) [View screenshot](https://prnt.sc/HUdvaRDQ1fZI) | Jay |  |  |
 ## `Post`
 | ID | Description | Contributor | Remark | Completed |
 | ---- | ---- | ---- | ---- | ---- |
-| POS1 | Create new room |  |  |  |
-| POS2 | Create new room type |  |  |  |
-| POS3 | Add room for specific booking id [View screenshot](https://prnt.sc/HUdvaRDQ1fZI) |  |  |  |
-| POS4 | Create new booking (after adding rooms) |  |  |  |
-| POS5 | Create new guest |  |  |  |
+| POS1 | Create new room | Marquese  |  |  |
+| POS2 | Create new room type | Niyi |  |  |
+| POS3 | Add room for specific booking id [View screenshot](https://prnt.sc/HUdvaRDQ1fZI) | Jay |  |  |
+| POS4 | Create new booking (after adding rooms) | Jay |  |  |
+| POS5 | Create new guest | Casey |  |  |
 ## `Put`
 | ID | Description | Contributor | Remark | Completed |
 | ---- | ---- | ---- | ---- | ---- |
-| PUT1 | Edit room details based on room id<br> |  |  |  |
-| PUT2 | Edit booking based on booking id |  |  |  |
-| PUT3 | Edit reservation based on reservation id |  |  |  |
+| PUT1 | Edit room details based on room id | Marquese |  |  |
+| PUT2 | Edit booking based on booking id | Jay |  |  |
+| PUT3 | Edit guest based on guest id | Casey |  |  |
+| PUT4 | Edit reservation based on reservation id | Niyi |  |  |
 ## `Delete`
 | ID | Description | Contributor | Remark | Completed |
 | ---- | ---- | ---- | ---- | ---- |
-| PUT1 | Delete room based on room id<br> |  |  |  |
-| PUT2 | Delete booking based on booking id |  |  |  |
-| PUT3 | Delete reservation based on reservation id |  |  |  |
+| PUT1 | Delete room based on room id | Marquese  |  |  |
+| PUT2 | Delete booking based on booking id | Jay |  |  |
+| PUT3 | Delete reservation based on reservation id | Niyi  |  |  |
+| PUT4 | Delete guest based on guest id | Casey  |  |  |
 #### In case you are confused about `booking` and `reservation`, please recall that one booking can have multiple reservations (different room or staying duration). As what's been implemented in the database.
 
 ## Tasks Delegation
