@@ -76,9 +76,37 @@ Once tasks are delegated, you're expected to initiate discussions with the corre
 
 #### In case you are confused about `booking` and `reservation`, please recall that one booking can have multiple reservations (different room or staying duration). As what's been implemented in the database.
 
+## Tasks Delegation
 
+### Jay - Bookings
+1. Select all bookings for display [View screenshot](https://prnt.sc/ce1iJYCwkJlz)
+2. Select available rooms based on room type, check-in and check-out date (filtering) [View screenshot](https://prnt.sc/HUdvaRDQ1fZI)
+3. Add room for specific booking id [View screenshot](https://prnt.sc/HUdvaRDQ1fZI)
+4. Create new booking (after adding rooms)
+5. Edit booking based on booking id
+6. Delete booking based on booking id
 
+### Niyi - Reservations / Rooms
+1. Select all reservations for a specific room id [View screenshot](https://prnt.sc/Cx4-l4UPES0W)
+2. Select all reservations for a specific room id and date (for calendar)
+3. Edit reservation based on reservation id (e.g. number of rooms, check-in/check-out date, or room type is changed)
+4. Delete reservation based on reservation id
+5. Create new room type
 
+### Casey - Guests
+1. Select all guests for display [View screenshot](https://prnt.sc/WuOev23uB8ZY)
+2. Create new guest
+3. Edit guest based on guest id
+4. Delete guest based on guest id
+
+### Marquese - Rooms
+1. Select all rooms for display [View screenshot](https://prnt.sc/_IudzJe6sEIr)
+2. Select all room types for dropdown display [View screenshot](https://prnt.sc/C0WptluFbshD)
+3. Create new room
+4. Edit room details based on room id
+5. Delete room based on room id
+
+### Link to: [Frontend-Figma](https://www.figma.com/file/Y6ASJhwsO1OY948iHxbdds/Frontend-Wireframe-Workspace?type=design&node-id=75-103&mode=design)
 
 
 
