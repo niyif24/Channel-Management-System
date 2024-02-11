@@ -1,12 +1,14 @@
 const express = require("express");
 const cors = require("cors");
 const bodyParser = require("body-parser"); // For Form Posts
-const dotenv = require("dotenv");
 const tests = require("./routes/tests");
+const dotenv = require("dotenv");
 const db = require("./config/db");
 
 // server setup
 const app = express();
+
+dotenv.config();
 
 // Middleware
 app.use(bodyParser.json());
