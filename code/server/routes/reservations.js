@@ -1,7 +1,24 @@
 const express = require('express')
-const router = express.Router()
 
 // require controllers
-// set route
+import {deleteReservation, editReservation, reservationDateRoom, reservationRoom} from '../controllers/reservations.js';
 
-module.exports = router
+const router = express.Router()
+
+// routes
+
+// select all reservations for a specific room id
+router.get('/:id', reservationRoom);
+
+// select all reservations for a specific room id and date (for calendar)
+// TO BE LOOKED AT HOW TO PARSE MULTIPLE URL PARAMS
+router.get('/:id:date', reservationDateRoom);
+
+// edit reservation based on reservation id
+router.put('/:id', editReservation);
+
+// delete reservation based on reservation id
+router.delete('/:id', deleteReservation);
+
+
+export default router;

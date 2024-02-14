@@ -2,6 +2,11 @@ const express = require('express')
 const router = express.Router()
 
 // require controllers
-// set route
+import {newRoomType} from '../controllers/rooms.js'
 
-module.exports = router
+// routes
+
+//  create new room type
+router.post('/', newRoomType);
+
+export default router;

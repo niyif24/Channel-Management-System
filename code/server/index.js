@@ -5,6 +5,11 @@ const tests = require("./routes/tests");
 const dotenv = require("dotenv");
 const db = require("./config/db");
 
+// endpoints
+
+import reservationRoutes from "./routes/reservations.js";
+import roomRoutes from "./routes/rooms.js"
+
 // server setup
 const app = express();
 
@@ -13,6 +18,9 @@ dotenv.config();
 // Middleware
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: false }));
+
+app.use('/reservations', reservationRoutes);
+app.use('/rooms', roomRoutes);
 
 const corsOptions = {
   origin: "*",
