@@ -103,9 +103,16 @@ const createBooking = async (req, res) => {
         }
 
         // insert the reservation
-        const reservationResult = await query(insert_reservation, params_list);
-        const reservationId = reservationResult.insertId;
-        newReservationIds.push(reservationId);
+        try {
+          const reservationResult = await query(
+            insert_reservation,
+            params_list
+          );
+          const reservationId = reservationResult.insertId;
+          newReservationIds.push(reservationId);
+        } catch (error) {
+          console.log("Error here");
+        }
       }
 
       // if it's a new booking, insert a new booking with the guest ID, channel, total price, total rooms booked, and notes
@@ -128,9 +135,7 @@ const createBooking = async (req, res) => {
         const updateReservation =
           "UPDATE reservation SET booking_id = ? WHERE reservation_id IN (?)";
         await query(updateReservation, [bookingId, newReservationIds]);
-
       } else {
-
         // if it's not a new booking, have to update the total price and total rooms booked in the booking table since new rooms are added
         const getBooking = "SELECT * FROM booking WHERE booking_id = ?";
         const bookingResult = await query(getBooking, [bookingId]);
@@ -139,7 +144,7 @@ const createBooking = async (req, res) => {
           throw new Error("Booking not found for the specified booking ID");
         }
 
-        const originalTotalPrice = bookingResult[0].totalPrice;
+        const originalTotalPrice = bookingResult[0].total_price;
         const originalRoomCount = bookingResult[0].total_rooms_booked;
 
         const updatedTotalPrice = originalTotalPrice + totalPrice;
@@ -177,6 +182,8 @@ const createBooking = async (req, res) => {
     });
   }
 };
+
+// Edit
 
 // Helper function to execute queries with a promise
 const query = (sql, values) => {
