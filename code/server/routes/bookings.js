@@ -1,10 +1,14 @@
-const express = require('express')
-const router = express.Router()
+const express = require("express");
+const router = express.Router();
 
 // require controllers
-const { getAllBookings } = require('../controllers/bookings')
+const { getAllBookings, createBooking } = require("../controllers/bookings");
 
-// set route
-router.route('/').get(getAllBookings)
+// Select all bookings for display
+router.route("/").get(getAllBookings);
 
-module.exports = router
+// Create a new booking after adding rooms
+// Add rooms for an existing booking
+router.route("/create").post(createBooking);
+
+module.exports = router;
