@@ -8,6 +8,10 @@ All endpoints URL must be prefixed with the host IP and the port number, i.e. 80
 
 ## Bookings
 
+#### API Endpoint Example:
+`http://localhost:8080/api/bookings`
+	
+
 | ID | Endpoint | HTTP method | Description | Contributor | Request body/ Params | Response |
 | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
 | B1 | /api/bookings | GET | Select all rooms for display | Jay | - | https://prnt.sc/73jfVMPoLcDg |
