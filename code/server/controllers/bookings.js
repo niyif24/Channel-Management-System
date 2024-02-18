@@ -206,6 +206,46 @@ const deleteBooking = async (req, res) => {
   }
 };
 
+// Filter out available rooms based on room type date range
+/*
+  Sample request body:
+    {
+        "roomTypeID": 1,
+        "checkInDate": "2024-03-03",
+        "checkOutDate": "2024-03-05"
+    }
+*/
+const filterRooms = async (req, res) => {
+  const { roomTypeID, checkInDate, checkOutDate } = req.body;
+
+  // select all rooms of the specified room type that the required check-in and check-out dates are not between the existing check-in and check-out dates
+  // if reservation status is cancelled, it is considered available
+  const sql =
+    "SELECT * FROM room WHERE room_type_id = ? AND room_id NOT IN (SELECT room_id FROM reservation WHERE reservation_status != " + "'cancelled'" + "AND (checkin_date BETWEEN ? AND ?) OR (checkout_date BETWEEN ? AND ?))";
+  const params = [roomTypeID, checkInDate, checkOutDate, checkInDate, checkOutDate];
+
+  // Start a transaction
+  // Start a transaction
+  await query("START TRANSACTION");
+
+  try {
+    await db.query(sql, params, (err, result) => {
+      if (err) {
+        res.status(500).json({ message: err.message });
+        return;
+      }
+      res.status(200).json(result);
+    });
+  } catch (error) {
+    // Rollback the transaction in case of an error
+    await query("ROLLBACK");
+    res.status(500).json({
+      message: "An error occurred",
+      error: error.message,
+    });
+  }
+};
+
 // Helper function to execute queries with a promise
 const query = (sql, values) => {
   return new Promise((resolve, reject) => {
@@ -274,4 +314,5 @@ module.exports = {
   createBooking,
   editBooking,
   deleteBooking,
+  filterRooms,
 };
