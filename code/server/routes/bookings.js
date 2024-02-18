@@ -2,7 +2,7 @@ const express = require("express");
 const router = express.Router();
 
 // require controllers
-const { getAllBookings, createBooking, editBooking } = require("../controllers/bookings");
+const { getAllBookings, createBooking, editBooking, deleteBooking } = require("../controllers/bookings");
 
 // Select all bookings for display
 router.route("/").get(getAllBookings);
@@ -12,5 +12,8 @@ router.route("/create").post(createBooking);
 
 // Edit an existing booking based on booking ID
 router.route("/edit").put(editBooking);
+
+// Delete an existing booking based on booking ID (with all reservations)
+router.route("/delete/:id").delete(deleteBooking);
 
 module.exports = router;

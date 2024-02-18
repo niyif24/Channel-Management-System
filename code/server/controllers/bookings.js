@@ -174,6 +174,38 @@ const editBooking = async (req, res) => {
   }
 };
 
+// Delete an existing booking based on booking ID (with all reservations)
+const deleteBooking = async (req, res) => {
+  const bookingId = req.params.id;
+
+  // Start a transaction
+  await query("START TRANSACTION");
+
+  try {
+    // delete all existing reservations for the booking
+    const deleteReservation = "DELETE FROM reservation WHERE booking_id = ?";
+    await query(deleteReservation, [bookingId]);
+
+    // delete the booking
+    const deleteBooking = "DELETE FROM booking WHERE booking_id = ?";
+    await query(deleteBooking, [bookingId]);
+
+    // Commit the transaction
+    await query("COMMIT");
+
+    res.status(200).json({
+      message: "Deleted booking ID: " + bookingId,
+    });
+  } catch (error) {
+    // Rollback the transaction in case of an error
+    await query("ROLLBACK");
+    res.status(500).json({
+      message: "An error occurred",
+      error: error.message,
+    });
+  }
+};
+
 // Helper function to execute queries with a promise
 const query = (sql, values) => {
   return new Promise((resolve, reject) => {
@@ -241,4 +273,5 @@ module.exports = {
   getAllBookings,
   createBooking,
   editBooking,
+  deleteBooking,
 };
