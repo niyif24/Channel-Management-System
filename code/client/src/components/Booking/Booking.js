@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useEffect, useState} from "react";
 import {useNavigate} from "react-router-dom";
 import {DataTable} from "../DataTable";
 import {Layout} from "../Layout";
@@ -21,23 +21,8 @@ import {LocalizationProvider} from "@mui/x-date-pickers";
 import {AdapterDayjs} from "@mui/x-date-pickers/AdapterDayjs";
 import {DatePicker} from "@mui/x-date-pickers/DatePicker";
 import SearchIcon from "@mui/icons-material/Search";
-
-/**
- * TODO: Rows for booking search table should be fetched from backend
- */
-const dataRows = [];
-
-for (let i = 1; i <= 20; i++) {
-    dataRows.push({
-        id: i,
-        reference: `Ref-${i}`,
-        name: `Person ${i}`,
-        telephone: `555-${i}789`,
-        email: `person${i}@example.com`,
-        source: 'Generated',
-        date: '20/01/2021', // Adjust the date as needed
-    });
-}
+import axios from "axios";
+import serverUrl from "../../config/host";
 
 /**
  * Define the columns for the booking search table
@@ -46,13 +31,13 @@ for (let i = 1; i <= 20; i++) {
  */
 
 const dataColumns: GridColDef[] = [
-    { field: 'id', headerName: 'ID', width: 70 },
-    { field: 'reference', headerName: 'Reference', width: 150 },
+    {field: 'bookingId', headerName: 'Booking ID', width: 150},
+    {field: 'guestId', headerName: 'Guest ID', width: 150},
+    {field: 'dateBookingMade', headerName: 'Date Booking Made', width: 300},
     { field: 'name', headerName: 'Name', width: 150 },
     { field: 'telephone', headerName: 'Telephone', width: 150 },
     { field: 'email', headerName: 'Email', width: 200 },
-    { field: 'source', headerName: 'Source', width: 120 },
-    { field: 'date', headerName: 'Date', width: 120  },
+    { field: 'channel', headerName: 'Channel', width: 120 },
     {
         field: 'actions',
         type: 'actions',
@@ -86,28 +71,59 @@ const dataColumns: GridColDef[] = [
  */
 export function Booking() {
     const navigate = useNavigate();
-
+    const [dataRows, setDataRows] = useState([]); // Step 2
     // Define dummy data for the source dropdown
     const sourceOptions = ["Option 1", "Option 2", "Option 3"];
+    const getAllBookings = () => {
+        console.log("Fetching bookings...");
+        axios
+            .get("http://" + serverUrl + ":8080/api/bookings")
+            .then((res) => {
+                if (res.data && Array.isArray(res.data)) {
+                    console.log(res.data);
+                    const transformedData = res.data.map(booking => ({
+                        id: booking.booking_id, // Add an 'id' property based on 'booking_id'\
+                        bookingId: booking.booking_id,
+                        guestId: booking.guest_id,
+                        dateBookingMade: booking.date_booking_made,
+                        channel: booking.channel,
+                    }));
+                    setDataRows(transformedData);
+                } else {
+                    console.error('Unexpected response structure:', res.data);
+                    setDataRows([]);
+                }
+            })
+            .catch((err) => {
+                console.log(err);
+            });
+    };
+
+
+    useEffect(() => {
+        getAllBookings();
+    }, []);
 
     return (
         <Layout>
-            <h1>Booking Search</h1>
-
             {/* Create text boxes and dropdowns for each field */}
-            <div>
-                <TextField label="Reference" type={"number"} variant="outlined" margin="dense" />
-                <TextField label="Name" variant="outlined" margin="dense" />
-                <TextField label="Telephone" type={"number"} variant="outlined" margin="dense" />
-                <TextField label="Email" variant="outlined" margin="dense" />
+            <div style={{ margin: '0 20px 20px 20px' }}>
+                <Typography variant="h4" fontWeight="bold" style={{margin:'25px 0px 25px 0px'}}>
+                    Booking Search
+                </Typography>
+                <TextField label="Reference" type={"number"} variant="outlined" margin="dense"/>
+                <TextField label="Name" variant="outlined" margin="dense"/>
+                <TextField label="Telephone" type={"number"} variant="outlined" margin="dense"/>
+                <TextField label="Email" variant="outlined" margin="dense"/>
 
                 {/* Dropdown for Source */}
                 <FormControl sx= {{
                     maxWidth: 223,
                     width: "100%",
                     marginTop: "8px",
-                    marginBottom: "4px"
+                    marginBottom: "4px",
                 }}>
+                    <InputLabel> Source </InputLabel>
                     <Select
                         label="Source"
                         variant="outlined"
@@ -115,9 +131,6 @@ export function Booking() {
                         displayEmpty
                         defaultValue=""
                     >
-                        <MenuItem value="" disabled>
-                            Source
-                        </MenuItem>
                         {sourceOptions.map((option, index) => (
                             <MenuItem key={index} value={option}>
                                 {option}
@@ -131,37 +144,32 @@ export function Booking() {
                     maxWidth: 223,
                     width: "100%",
                     marginTop: "8px",
-                    marginBottom: "4px"
+                    marginBottom: "8px",
                 }}>
-                    <input type="date" name="calender"/>
+                    <LocalizationProvider dateAdapter={AdapterDayjs}>
+                        <DatePicker
+                            label="Date"
+                            inputFormat="YYYY-MM-DD"
+                            value={null}
+                            onChange={() => {}}
+                            renderInput={(params) => <TextField {...params} />}
+                        />
+                    </LocalizationProvider>
                 </FormControl>
-
-                {/*/!* Dropdown for Date *!/*/}
-                {/*<Select*/}
-                {/*    label="Date"*/}
-                {/*    variant="outlined"*/}
-                {/*    margin="dense"*/}
-                {/*    displayEmpty*/}
-                {/*    defaultValue=""*/}
-                {/*    style={{ width: "9.5%" }}*/}
-                {/*>*/}
-                {/*    <MenuItem value="" disabled>*/}
-                {/*        Date*/}
-                {/*    </MenuItem>*/}
-                {/*    {sourceOptions.map((option, index) => (*/}
-                {/*        <MenuItem key={index} value={option}>*/}
-                {/*            {option}*/}
-                {/*        </MenuItem>*/}
-                {/*    ))}*/}
-                {/*</Select>*/}
+                {/* Insert a table with specific fields */}
+                <DataTable
+                    rows={dataRows}
+                    columns={dataColumns}
+                    getRowId={(row) => row.id} // Use 'booking_id' as the unique row identifier
+                />
+                <Button
+                    variant="outlined"
+                    onClick={() => navigate('/CreateBooking')}
+                    sx={{ marginTop: '8px' }}
+                >
+                    Create Booking
+                </Button>
             </div>
-
-            {/* Insert a table with specific fields */}
-            <DataTable rows={dataRows} columns={dataColumns} />
-
-            <Button variant="outlined" onClick={() => navigate('/CreateBooking')}>
-                Create Booking
-            </Button>
         </Layout>
     );
 }
