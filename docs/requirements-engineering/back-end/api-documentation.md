@@ -18,5 +18,6 @@ All endpoints URL must be prefixed with the host IP and the port number, i.e. 80
 | B2 | /api/bookings/create | POST | Create a new booking after adding rooms | Jay | https://prnt.sc/XTVOlSRxodA0 | https://prnt.sc/8g3JQWEmdcZe |
 | B3 | /api/bookings/edit | PUT | Edit an existing booking | Jay | https://prnt.sc/EAnWGAhUBLZQ | https://prnt.sc/esLs7Muuo0iE |
 | B4 | /api/bookings/delete/:id | DELETE | Delete an existing booking (and all reservations) | Jay | - | https://prnt.sc/6Z8f0uVHTCc7 |
+| B5 | /api/bookings/filterRooms | POST | Added api for filtering available rooms based on room type and date range | Jay | https://prnt.sc/NVIeEQFWt8AI | https://prnt.sc/V2cZrWvOYM9x |
 
 
