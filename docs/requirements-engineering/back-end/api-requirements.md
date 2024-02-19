@@ -91,9 +91,8 @@ Once tasks are delegated, you're expected to initiate discussions with the corre
 ### Niyi - Reservations / Rooms
 1. Select all reservations for a specific room id [View screenshot](https://prnt.sc/Cx4-l4UPES0W)
 2. Select all reservations for a specific room id and date (for calendar)
-3. Edit reservation based on reservation id (e.g. number of rooms, check-in/check-out date, or room type is changed)
-4. Delete reservation based on reservation id
-5. Create new room type
+3. Select booking details (and associated reservations) for a specific booking id (for auto-input when editing).
+4. Create new room type
 
 ### Casey - Guests
 1. Select all guests for display [View screenshot](https://prnt.sc/WuOev23uB8ZY)
