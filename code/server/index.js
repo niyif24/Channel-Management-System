@@ -19,9 +19,6 @@ dotenv.config();
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: false }));
 
-app.use('/reservations', reservationRoutes);
-app.use('/rooms', roomRoutes);
-
 const corsOptions = {
   origin: "*",
   credential: true,
@@ -30,6 +27,8 @@ const corsOptions = {
 
 app.use(cors(corsOptions));
 app.use("/api/tests", tests);
+app.use('/reservations', reservationRoutes);
+app.use('/rooms', roomRoutes);
 
 // Connect to the database
 db.connect((err) => {
