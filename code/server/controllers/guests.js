@@ -136,30 +136,30 @@ const getAllGuests = async (req, res ) => {
 //           ]);
 //         }
   
-        // Commit the transaction
-        await query("COMMIT");
+  //       // Commit the transaction
+  //       await query("COMMIT");
   
-        res.status(200).json({
+  //       res.status(200).json({
           
-          message: newBooking ? "New booking created" : "Rooms added to booking",
-          details: {
-            newBooking: newBooking,
-            bookingId: bookingId,
-            rooms: rooms,
-          },
-        });
-      } catch (error) {
-        // Rollback the transaction in case of an error
-        await query("ROLLBACK");
-        throw error; // Re-throw the error for the outer catch block
-      }
-    } catch (error) {
-      res.status(500).json({
-        message: "An error occurred",
-        error: error.message,
-      });
-    }
-  };
+  //         message: newBooking ? "New booking created" : "Rooms added to booking",
+  //         details: {
+  //           newBooking: newBooking,
+  //           bookingId: bookingId,
+  //           rooms: rooms,
+  //         },
+  //       });
+  //     } catch (error) {
+  //       // Rollback the transaction in case of an error
+  //       await query("ROLLBACK");
+  //       throw error; // Re-throw the error for the outer catch block
+  //     }
+  //   } catch (error) {
+  //     res.status(500).json({
+  //       message: "An error occurred",
+  //       error: error.message,
+  //     });
+  //   }
+  // };
 
 // Helper function to execute queries with a promise
 const query = (sql, values) => {
