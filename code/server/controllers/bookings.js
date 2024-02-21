@@ -1,3 +1,318 @@
 const db = require("../config/db");
+const getCurrentDateTime = require("../lib/currentDateTime");
 
-// functions
+// Select all bookings for display
+const getAllBookings = async (req, res) => {
+  const sql = "SELECT * FROM booking";
+  await db.query(sql, (err, result) => {
+    if (err) {
+      res.status(500).json({ message: err.message });
+      return;
+    }
+    res.status(200).json(result);
+  });
+};
+
+// Create a new booking after adding rooms
+/*
+    Sample request body for creating a new booking:
+    {
+        "rooms" : [
+            {
+                "roomId" : 1,
+                "checkInDate": "2024-03-03",
+                "checkOutDate": "2024-03-04",
+            },
+            {
+                "roomId" : 2,
+                "checkInDate": "2024-03-03",
+                "checkOutDate": "2024-03-04",
+            }
+        ]
+        "guestId": 11,
+        "channel": "Shopify",
+        "notes": "Room with a view"
+    }
+ */
+const createBooking = async (req, res) => {
+  try {
+    let { bookingId, rooms, guestId, channel, notes } = req.body;
+
+    // Start a transaction
+    await query("START TRANSACTION");
+
+    try {
+      // insert new reservations for each room
+      const { totalPrice, newReservationIds } = await insertIntoReservation(
+        true,
+        bookingId,
+        rooms
+      );
+
+      // insert a new booking with the guest ID, channel, total price, total rooms booked, and notes with booking ID as auto-increment
+      const insertBooking =
+        "INSERT INTO booking (guest_id, date_booking_made, channel, total_price, total_rooms_booked, notes) VALUES (?, ?, ?, ?, ?, ?)";
+      const bookingResult = await query(insertBooking, [
+        guestId,
+        getCurrentDateTime(),
+        channel,
+        totalPrice,
+        rooms.length,
+        notes,
+      ]);
+
+      // get the booking ID of the newly inserted booking
+      bookingId = bookingResult.insertId;
+
+      // update the reservation table with the booking ID
+      const updateReservation =
+        "UPDATE reservation SET booking_id = ? WHERE reservation_id IN (?)";
+      await query(updateReservation, [bookingId, newReservationIds]);
+
+      // Commit the transaction
+      await query("COMMIT");
+
+      res.status(200).json({
+        message: "New booking created with booking ID: " + bookingId,
+        details: {
+          bookingId: bookingId,
+          rooms: rooms,
+          guestId: guestId,
+          channel: channel,
+          notes: notes,
+        },
+      });
+    } catch (error) {
+      // Rollback the transaction in case of an error
+      await query("ROLLBACK");
+      throw error; // Re-throw the error for the outer catch block
+    }
+  } catch (error) {
+    res.status(500).json({
+      message: "An error occurred",
+      error: error.message,
+    });
+  }
+};
+
+// Edit booking based on an existing booking ID
+/*
+    Sample request body for editing an existing booking:
+    {
+        "bookingId": 13,
+        "rooms" : [
+            {
+                "roomId" : 1,
+                "checkInDate": "2024-03-03",
+                "checkOutDate": "2024-03-04",
+            },
+            {
+                "roomId" : 2,
+                "checkInDate": "2024-03-03",
+                "checkOutDate": "2024-03-04",
+            }
+        ]
+        "guestId": 11,
+        "channel": "Shopify",
+        "notes": "Room with a view"
+    }
+ */
+const editBooking = async (req, res) => {
+  try {
+    let { bookingId, rooms, guestId, channel, notes } = req.body;
+
+    // Start a transaction
+    await query("START TRANSACTION");
+
+    try {
+      // delete all existing reservations for the booking
+      const deleteReservation = "DELETE FROM reservation WHERE booking_id = ?";
+      await query(deleteReservation, [bookingId]);
+
+      // insert new reservations for each room
+      const { totalPrice } = await insertIntoReservation(
+        false,
+        bookingId,
+        rooms
+      );
+
+      // update the booking table with the new total price, total rooms booked, and notes
+      const updateBooking =
+        "UPDATE booking SET guest_id = ?, channel = ?, total_price = ?, total_rooms_booked = ?, notes = ? WHERE booking_id = ?";
+      await query(updateBooking, [
+        guestId,
+        channel,
+        totalPrice,
+        rooms.length,
+        notes,
+        bookingId,
+      ]);
+
+      // Commit the transaction
+      await query("COMMIT");
+
+      res.status(200).json({
+        message: "Edited booking ID: " + bookingId,
+        details: {
+          bookingId: bookingId,
+          rooms: rooms,
+          guestId: guestId,
+          channel: channel,
+          notes: notes,
+        },
+      });
+    } catch (error) {
+      // Rollback the transaction in case of an error
+      await query("ROLLBACK");
+      throw error; // Re-throw the error for the outer catch block
+    }
+  } catch (error) {
+    res.status(500).json({
+      message: "An error occurred",
+      error: error.message,
+    });
+  }
+};
+
+// Delete an existing booking based on booking ID (with all reservations)
+const deleteBooking = async (req, res) => {
+  const bookingId = req.params.id;
+
+  // Start a transaction
+  await query("START TRANSACTION");
+
+  try {
+    // delete all existing reservations for the booking
+    const deleteReservation = "DELETE FROM reservation WHERE booking_id = ?";
+    await query(deleteReservation, [bookingId]);
+
+    // delete the booking
+    const deleteBooking = "DELETE FROM booking WHERE booking_id = ?";
+    await query(deleteBooking, [bookingId]);
+
+    // Commit the transaction
+    await query("COMMIT");
+
+    res.status(200).json({
+      message: "Deleted booking ID: " + bookingId,
+    });
+  } catch (error) {
+    // Rollback the transaction in case of an error
+    await query("ROLLBACK");
+    res.status(500).json({
+      message: "An error occurred",
+      error: error.message,
+    });
+  }
+};
+
+// Filter out available rooms based on room type date range
+/*
+  Sample request body:
+    {
+        "roomTypeID": 1,
+        "checkInDate": "2024-03-03",
+        "checkOutDate": "2024-03-05"
+    }
+*/
+const filterRooms = async (req, res) => {
+  const { roomTypeID, checkInDate, checkOutDate } = req.body;
+
+  // select all rooms of the specified room type that the required check-in and check-out dates are not between the existing check-in and check-out dates
+  // if reservation status is cancelled, it is considered available
+  const sql =
+    "SELECT * FROM room WHERE room_type_id = ? AND room_id NOT IN (SELECT room_id FROM reservation WHERE reservation_status != " + "'cancelled'" + "AND (checkin_date BETWEEN ? AND ?) OR (checkout_date BETWEEN ? AND ?))";
+  const params = [roomTypeID, checkInDate, checkOutDate, checkInDate, checkOutDate];
+
+  // Start a transaction
+  // Start a transaction
+  await query("START TRANSACTION");
+
+  try {
+    await db.query(sql, params, (err, result) => {
+      if (err) {
+        res.status(500).json({ message: err.message });
+        return;
+      }
+      res.status(200).json(result);
+    });
+  } catch (error) {
+    // Rollback the transaction in case of an error
+    await query("ROLLBACK");
+    res.status(500).json({
+      message: "An error occurred",
+      error: error.message,
+    });
+  }
+};
+
+// Helper function to execute queries with a promise
+const query = (sql, values) => {
+  return new Promise((resolve, reject) => {
+    db.query(sql, values, (err, result) => {
+      if (err) {
+        reject(err);
+        return;
+      }
+      resolve(result);
+    });
+  });
+};
+
+// Helper function to insert into the reservation table, for each room
+const insertIntoReservation = async (newBooking, bookingId, rooms) => {
+  let totalPrice = 0;
+  let newReservationIds = [];
+
+  // Loop through each newly added room
+  for (let i = 0; i < rooms.length; i++) {
+    const { roomId, checkInDate, checkOutDate } = rooms[i];
+
+    // get the price per night for the room
+    const getRoomPrice = "SELECT price_per_night FROM room WHERE room_id = ?";
+    const roomResult = await query(getRoomPrice, [roomId]);
+
+    if (roomResult.length === 0 || !roomResult[0].price_per_night) {
+      throw new Error("Room price not found for the specified room ID");
+    }
+
+    const pricePerNight = roomResult[0].price_per_night;
+
+    // add the price to the total price, to be stored in the booking table later
+    totalPrice += pricePerNight;
+
+    let insertReservation;
+    let paramsList;
+
+    // if it's a new booking, insert a new reservation without a booking ID (auto-increment), otherwise, insert a new reservation with the specific booking ID
+    if (newBooking) {
+      insertReservation =
+        "INSERT INTO reservation (room_id, checkin_date, checkout_date, price) VALUES (?, ?, ?, ?)";
+      paramsList = [roomId, checkInDate, checkOutDate, pricePerNight];
+    } else {
+      insertReservation =
+        "INSERT INTO reservation (booking_id, room_id, checkin_date, checkout_date, price) VALUES (?, ?, ?, ?, ?)";
+      paramsList = [
+        bookingId,
+        roomId,
+        checkInDate,
+        checkOutDate,
+        pricePerNight,
+      ];
+    }
+
+    const reservationResult = await query(insertReservation, paramsList);
+    const reservationId = reservationResult.insertId;
+    newReservationIds.push(reservationId);
+  }
+
+  return { totalPrice, newReservationIds };
+};
+
+module.exports = {
+  getAllBookings,
+  createBooking,
+  editBooking,
+  deleteBooking,
+  filterRooms,
+};
