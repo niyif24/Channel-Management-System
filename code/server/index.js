@@ -7,8 +7,8 @@ const db = require("./config/db");
 
 // endpoints
 
-import reservationRoutes from "./routes/reservations.js";
-import roomRoutes from "./routes/rooms.js"
+const reservationRoutes =  require("./routes/reservations.js");
+const roomRoutes = require("./routes/rooms.js");
 
 // server setup
 const app = express();

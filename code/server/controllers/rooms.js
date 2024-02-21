@@ -1,6 +1,10 @@
 const db = require("../config/db");
 
 // functions
-export const newRoomType = (req, res) => {
+const newRoomType = (req, res) => {
 
 }
+
+module.exports = {
+    newRoomType
+};
