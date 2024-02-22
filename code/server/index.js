@@ -22,6 +22,7 @@ const corsOptions = {
 
 app.use(cors(corsOptions));
 app.use("/api/tests", tests);
+app.use("/api/rooms", tests);
 
 // Connect to the database
 db.connect((err) => {
