@@ -52,7 +52,7 @@ Once tasks are delegated, you're expected to initiate discussions with the corre
 | G3 | Select all reservations for a specific room id [View screenshot](https://prnt.sc/Cx4-l4UPES0W) | Niyi |  |  |
 | G4 | Select all reservations for a specific room id and date (for calendar) | Niyi |  |  |
 | G5 | Select all bookings for display [View screenshot](https://prnt.sc/ce1iJYCwkJlz) | Jay |  |  |
-| G6 | Select all guests for display [View screenshot](https://prnt.sc/WuOev23uB8ZY) | Casey |  |  |
+| G6 | Select all guests for display [View screenshot](https://prnt.sc/WuOev23uB8ZY) | Casey | Tested - Complete | 21/02/2024 |
 | G7 | Select available rooms based on room type, check-in and check-out date (filtering) [View screenshot](https://prnt.sc/HUdvaRDQ1fZI) | Jay |  |  |
 ## `Post`
 | ID | Description | Contributor | Remark | Completed |
@@ -61,7 +61,7 @@ Once tasks are delegated, you're expected to initiate discussions with the corre
 | POS2 | Create new room type | Niyi |  |  |
 | POS3 | Add room for specific booking id [View screenshot](https://prnt.sc/HUdvaRDQ1fZI) | Jay |  |  |
 | POS4 | Create new booking (after adding rooms) | Jay |  |  |
-| POS5 | Create new guest | Casey |  |  |
+| POS5 | Create new guest | Casey | Untested - Complete | 22/02/2024 |
 ## `Put`
 | ID | Description | Contributor | Remark | Completed |
 | ---- | ---- | ---- | ---- | ---- |
