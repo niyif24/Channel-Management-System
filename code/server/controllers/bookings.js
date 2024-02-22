@@ -64,6 +64,7 @@ const createBooking = async (req, res) => {
       // get the booking ID of the newly inserted booking
       bookingId = bookingResult.insertId;
 
+
       // update the reservation table with the booking ID
       const updateReservation =
         "UPDATE reservation SET booking_id = ? WHERE reservation_id IN (?)";

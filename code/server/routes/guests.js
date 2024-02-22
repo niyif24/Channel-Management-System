@@ -2,11 +2,11 @@ const express = require("express");
 const router = express.Router();
 
 // Require controllers
-const { getAllGuests , createNewGuest } = require("../controllers/guests");
+const { getAllGuests , createGuest } = require("../controllers/guests");
 
 // Select all bookings for display
 router.route("/").get(getAllGuests);
 
-router.route("/create").post(createNewGuest);
+router.route("/create").post(createGuest);
 
 module.exports = router;
