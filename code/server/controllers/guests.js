@@ -25,12 +25,6 @@ const createGuest = async (req, res ) => {
     await query("START TRANSACTION");
 
     try {
-      // // insert new reservations for each room
-      // const { totalPrice, newReservationIds } = await insertIntoReservation(
-      //   true,
-      //   bookingId,
-      //   rooms
-      // );
 
       // INSERT GUEST
       const insertGuest =
@@ -43,15 +37,8 @@ const createGuest = async (req, res ) => {
         notes,
       ]);
 
-      // -------- here
-
       // Retrieve auto-incrimented id for new guest
       guestID = guestNew.guest_id;
-
-      // // update the reservation table with the booking ID
-      // const updateReservation =
-      //   "UPDATE reservation SET booking_id = ? WHERE reservation_id IN (?)";
-      // await query(updateReservation, [bookingId, newReservationIds]);
 
       // Commit the transaction
       await query("COMMIT");
@@ -59,10 +46,11 @@ const createGuest = async (req, res ) => {
       res.status(200).json({
         message: "New booking created with booking ID: " + bookingId,
         details: {
-          bookingId: bookingId,
-          rooms: rooms,
-          guestId: guestId,
-          channel: channel,
+          guest_id: guestID,
+          first_name: firstName,
+          last_name: lastName,
+          email_address: emailAddress,
+          phone_number: phoneNumber,
           notes: notes,
         },
       });
@@ -78,9 +66,6 @@ const createGuest = async (req, res ) => {
     });
   }
 };
-
-
-
 
 // Helper function to execute queries with a promise
 const query = (sql, values) => {
