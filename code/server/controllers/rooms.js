@@ -24,7 +24,6 @@ const getAllRoomTypes = async (req, res) =>{
 
 
 // Create new room
-
 /*
 {
     "room_id":1,
@@ -38,6 +37,7 @@ const getAllRoomTypes = async (req, res) =>{
 const createRoom = async (req, res)=>{
     try{
         let{room_id, room_type_id, hotel_id, price_per_night, room_status, floor} = req.body;
+
         // Start transaction
         await query("START TRANSACION");
 
@@ -83,6 +83,7 @@ const createRoom = async (req, res)=>{
 const editRoom = async(req, res)=>{
     try{
         let{room_id, room_type_id, hotel_id, price_per_night, room_status, floor} = req.body;
+        
         // Start transaction
         await query("START TRANSACION");
 
@@ -163,6 +164,7 @@ const query = (sql, values) => {
     });
   });
 };
+
 
 module.exports = {
     getAllRooms,
