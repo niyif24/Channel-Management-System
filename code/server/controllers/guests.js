@@ -15,9 +15,7 @@ const getAllGuests = async (req, res ) => {
         res.status(200).json(result);
     });
 }
-
-// Create Guest
-const createGuest = async (req, res ) => {
+const createGuest = async (req, res) => {
   try {
     let { firstName, lastName, emailAddress, phoneNumber, notes } = req.body;
 
@@ -25,26 +23,25 @@ const createGuest = async (req, res ) => {
     await query("START TRANSACTION");
 
     try {
-
       // INSERT GUEST
       const insertGuest =
-        "INSERT INTO `guest` (first_name, last_name, email_address, phone_number, notes) VALUES (?,?,?,?,?)";
+        "INSERT INTO `guest` (first_name, last_name, email_address, phone_number, notes) VALUES ('test', 'testing', 'email@email.com.a', 444444444, 'This is a test using the API')";
       const guestNew = await query(insertGuest, [
-        first_name,
-        last_name,
-        email_address,
-        phone_number,
+        firstName,
+        lastName,
+        emailAddress,
+        phoneNumber,
         notes,
       ]);
 
-      // Retrieve auto-incrimented id for new guest
-      guestID = guestNew.guest_id;
+      // Retrieve auto-incremented id for new guest (if available)
+      const guestID = guestNew.insertId;
 
       // Commit the transaction
       await query("COMMIT");
 
       res.status(200).json({
-        message: "New booking created with booking ID: " + bookingId,
+        message: "New guest created with guest ID: " + guestID,
         details: {
           guest_id: guestID,
           first_name: firstName,
