@@ -61,7 +61,12 @@ Once tasks are delegated, you're expected to initiate discussions with the corre
 | POS2 | Create new room type | Niyi |  |  |
 | POS3 | Add room for specific booking id [View screenshot](https://prnt.sc/HUdvaRDQ1fZI) | Jay |  |  |
 | POS4 | Create new booking (after adding rooms) | Jay |  |  |
-| POS5 | Create new guest | Casey | Untested - Complete | 22/02/2024 |
+| POS5 | Create new guest | Casey | Tested - Complete - "{
+    "message": "New guest created with guest ID: 62",
+    "details": {
+        "guest_id": 62
+    }
+}" | 22/02/2024 |
 ## `Put`
 | ID | Description | Contributor | Remark | Completed |
 | ---- | ---- | ---- | ---- | ---- |
