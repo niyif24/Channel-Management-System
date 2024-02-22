@@ -1,12 +1,9 @@
 const db = require("../config/db");
 
-// TO DO - Change from callback function to async/await operations
-
 // functions
 
 const reservationRoom = async (req, res) => {
   // SQL query to select all records with a specific ID
-  try {
     const sql = "SELECT * FROM reservation WHERE reservation_id = ?";
     const id = req.params.id;
 
@@ -22,12 +19,6 @@ const reservationRoom = async (req, res) => {
       // Handle success by sending query results as response
       res.json(result);
     });
-  } catch (error) {
-    console.error("Error querying database:", error);
-    res
-      .status(500)
-      .json({ error: "An error occurred while processing your request" });
-  }
 };
 
 // TO DO: Implement way to differentiate from checkin_date and checkout_date
