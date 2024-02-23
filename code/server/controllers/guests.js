@@ -1,9 +1,11 @@
 const db = require("../config/db");
 const getCurrentDateTime = require("../lib/currentDateTime");
 
+// Contributor - Casey Cramp
+
 // FUNCTIONS
 
-// Get Guests
+// GET Get All Guests
 const getAllGuests = async (req, res ) => {
     // try {
     const sql = "SELECT * FROM guest"
@@ -15,6 +17,8 @@ const getAllGuests = async (req, res ) => {
         res.status(200).json(result);
     });
 }
+
+// POST Create Guest
 const createGuest = async (req, res) => {
   try {
     let { firstName, lastName, emailAddress, phoneNumber, notes } = req.body;
@@ -64,6 +68,67 @@ const createGuest = async (req, res) => {
   }
 };
 
+// PUT Edit Guest
+const editGuest = async (req, res) => {
+
+  // Purely for testings - remove once front end successfully tested
+  const guestDummy = {
+    "guest_id": "62",
+    "first_name": "FirstNameTest",
+    "last_name": "LastNameTesting",
+    "email_address": "email@email.example.com",
+    "phone_number": "444-333-222",
+    "notes": "This is the test guest."  
+  }
+
+  try {
+    // let { guest_id, first_name , last_name , email_address, phone_number, notes} = guestDummy; <- uncomment to test alteration to guest with dummy data above -> guestDummy
+    let { guest_id, first_name , last_name , email_address, phone_number, notes} = req.body;
+
+    // Start a transaction
+    await query("START TRANSACTION");
+
+    try {
+
+      // UPDATE guest details based on guest_id
+      const updateGuest =
+        "UPDATE guest SET first_name = ?, last_name = ?, email_address = ?, phone_number = ?, notes = ? WHERE guest_id = ?";
+      await query(updateGuest, [
+        first_name,
+        last_name,
+        email_address,
+        phone_number,
+        notes,
+        guest_id
+      ]);
+
+      // Commit the transaction
+      await query("COMMIT");
+
+      res.status(200).json({
+        message: "Edited guest ID: " + guest_id,
+        details: {
+          guest_id: guest_id,
+          first_name: first_name,
+          last_name: last_name,
+          email_address: email_address,
+          phone_number: phone_number,
+          notes: notes,
+        },
+      });
+    } catch (error) {
+      // Rollback the transaction in case of an error
+      await query("ROLLBACK");
+      throw error; // Re-throw the error for the outer catch block
+    }
+  } catch (error) {
+    res.status(500).json({
+      message: "An error occurred",
+      error: error.message,
+    });
+  }
+};
+
 // Helper function to execute queries with a promise
 const query = (sql, values) => {
     return new Promise((resolve, reject) => {
@@ -80,4 +145,5 @@ const query = (sql, values) => {
 module.exports = {
     getAllGuests,
     createGuest,
+    editGuest,
   };
