@@ -67,7 +67,7 @@ Once tasks are delegated, you're expected to initiate discussions with the corre
 | ---- | ---- | ---- | ---- | ---- |
 | PUT1 | Edit room details based on room id | Marquese |  |  |
 | PUT2 | Edit booking based on booking id | Jay |  |  |
-| PUT3 | Edit guest based on guest id | Casey |  |  |
+| PUT3 | Edit guest based on guest id | Casey | Tested - Complete - "Edited guest ID: 62" | 23/02/2024 |
 | PUT4 | Edit reservation based on reservation id | Niyi |  |  |
 ## `Delete`
 | ID | Description | Contributor | Remark | Completed |
