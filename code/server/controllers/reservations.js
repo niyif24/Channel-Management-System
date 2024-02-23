@@ -1,7 +1,6 @@
 const db = require("../config/db");
 
 // functions
-
 const reservationRoom = async (req, res) => {
   // SQL query to select all records with a specific ID
     const sql = "SELECT * FROM reservation WHERE reservation_id = ?";
@@ -47,7 +46,28 @@ const reservationDateRoom = async (req, res) => {
 
 const editReservation = (req, res) => {};
 
-const deleteReservation = (req, res) => {};
+const deleteReservation = async (req, res) => {
+  const reservationId = req.params.id;
+
+    // Delete the reservation from the database
+    const query = 'DELETE FROM reservations WHERE id = ?';
+
+    await db.query(query, [reservationId], (err, result) => {
+        if (err) {
+            console.error('Error deleting reservation:', err);
+            res.status(500).json({ error: 'An error occurred while processing your request' });
+            return;
+        }
+
+        if (result.affectedRows === 0) {
+            res.status(404).json({ error: 'Reservation not found' });
+            return;
+        }
+
+        console.log('Reservation deleted:', reservationId);
+        res.status(200).json({ message: 'Reservation deleted successfully', reservationId });
+    });
+};
 
 module.exports = {
   reservationRoom,
