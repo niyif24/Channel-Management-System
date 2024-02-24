@@ -1,7 +1,7 @@
 const express = require('express')
 
 // require controllers
-const {deleteReservation, editReservation, reservationDateRoom, reservationRoom} = require('../controllers/reservations.js');
+const { reservationDateRoom, reservationRoom, bookingDetails} = require('../controllers/reservations.js');
 
 const router = express.Router()
 
@@ -14,11 +14,7 @@ router.get('/:id', reservationRoom);
 // TO BE LOOKED AT HOW TO PARSE MULTIPLE URL PARAMS
 router.get('/:id/:date', reservationDateRoom);
 
-// edit reservation based on reservation id
-router.put('/:id', editReservation);
-
-// delete reservation based on reservation id
-router.delete('/:id', deleteReservation);
-
+// Select booking details (and associated reservations) for a specific booking id (for auto-input when editing).
+router.get('/bookingDetails/:id', bookingDetails);
 
 module.exports = router;
