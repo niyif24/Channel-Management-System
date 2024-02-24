@@ -73,7 +73,7 @@ const editGuest = async (req, res) => {
 
   // Purely for testings - remove once front end successfully tested
   const guestDummy = {
-    "guest_id": "62",
+    "guest_id": "63",
     "first_name": "FirstNameTest",
     "last_name": "LastNameTesting",
     "email_address": "email@email.example.com",
@@ -82,7 +82,9 @@ const editGuest = async (req, res) => {
   }
 
   try {
-    // let { guest_id, first_name , last_name , email_address, phone_number, notes} = guestDummy; <- uncomment to test alteration to guest with dummy data above -> guestDummy
+    // <- uncomment to test alteration to guest with dummy data above -> guestDummy
+    // remember to update the guest_id to latest when testing
+    // let { guest_id, first_name , last_name , email_address, phone_number, notes} = guestDummy; 
     let { guest_id, first_name , last_name , email_address, phone_number, notes} = req.body;
 
     // Start a transaction
@@ -129,6 +131,36 @@ const editGuest = async (req, res) => {
   }
 };
 
+// DELETE
+const deleteGuest = async (req, res) => {
+  let { guest_id } = req.body;
+  // const guest_id = 63;
+
+  // Start a transaction
+  await query("START TRANSACTION");
+
+  try {
+    // delete the booking
+    const deleteGuest = "DELETE FROM guest WHERE guest_id = ?";
+    await query(deleteGuest, [guest_id]);
+
+    // Commit the transaction
+    await query("COMMIT");
+
+    res.status(200).json({
+      message: "Deleted Guest ID: " + guest_id,
+    });
+  } catch (error) {
+    // Rollback the transaction in case of an error
+    await query("ROLLBACK");
+    res.status(500).json({
+      message: "An error occurred",
+      error: error.message,
+    });
+  }
+};
+
+
 // Helper function to execute queries with a promise
 const query = (sql, values) => {
     return new Promise((resolve, reject) => {
@@ -146,4 +178,5 @@ module.exports = {
     getAllGuests,
     createGuest,
     editGuest,
+    deleteGuest
   };
