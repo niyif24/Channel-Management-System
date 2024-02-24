@@ -9,10 +9,10 @@ router.route("/").get(getAllRooms);
 //Select all room types for dropdown display 
 router.route("/roomtype").get(getAllRoomTypes);
 // Create new room
-router.route("/create").get(createRoom);
+router.route("/create").post(createRoom);
 // Edit room details based on room id
-router.route("/edit").get(editRoom);
+router.route("/edit").put(editRoom);
 // Delete room based on room id
-router.route("/delete").get(deleteRoom);
+router.route("/delete/:id").delete(deleteRoom);
 
 module.exports = router

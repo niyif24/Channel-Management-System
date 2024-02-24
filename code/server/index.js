@@ -2,6 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const bodyParser = require("body-parser"); // For Form Posts
 const tests = require("./routes/tests");
+const rooms = require("./routes/rooms");
 const dotenv = require("dotenv");
 const db = require("./config/db");
 
@@ -22,7 +23,7 @@ const corsOptions = {
 
 app.use(cors(corsOptions));
 app.use("/api/tests", tests);
-app.use("/api/rooms", tests);
+app.use("/api/rooms", rooms);
 
 // Connect to the database
 db.connect((err) => {

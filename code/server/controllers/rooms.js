@@ -2,155 +2,174 @@ const db = require("../config/db");
 
 // Select all rooms
 const getAllRooms = async (req, res) => {
+  try {
     const sql = "SELECT * FROM room";
-    try {
-        const result = await db.query(sql);
-        res.status(200).json(result);
-    } catch (err) {
+    await db.query(sql, (err, result) => {
+      if (err) {
         res.status(500).json({ message: err.message });
-    }
+        return;
+      }
+      res.status(200).json(result);
+    });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
 };
 
 // Select all room types
-const getAllRoomTypes = async (req, res) =>{
-    const sql = "SELECT * FROM room_type";
-    try {
-        const result = await db.query(sql);
-        res.status(200).json(result);
-    } catch (err) {
+const getAllRoomTypes = async (req, res) => {
+  const sql = "SELECT * FROM room_type";
+  try {
+    await db.query(sql, (err, result) => {
+      if (err) {
         res.status(500).json({ message: err.message });
-    }
+        return;
+      }
+      res.status(200).json(result);
+    });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
 };
-
 
 // Create new room
 /*
 {
-    "room_id":1,
     "room_type_id":11,
-    "hotel_id":111,
+    "hotel_id":1,
     "price_per_night":10,
-    "room_status":free,
-    "floor":3,
+    "room_status":"CLEANED",
+    "floor":3
 }
 */
-const createRoom = async (req, res)=>{
-    try{
-        let{room_id, room_type_id, hotel_id, price_per_night, room_status, floor} = req.body;
+const createRoom = async (req, res) => {
+  try {
+    let { room_type_id, hotel_id, price_per_night, room_status, floor } =
+      req.body;
 
-        // Start transaction
-        await query("START TRANSACION");
+    // Start transaction
+    await query("START TRANSACTION");
 
-        try{
-            //insert
-            const insertRoom = "INSERT INTO room(room_id, room_type_id, hotel_id, price_per_night, room_status, floor) VALUES(?,?,?,?,?,?)";
-            const roomResult = await query(insertRoom, [
-                room_id, 
-                room_type_id, 
-                hotel_id, 
-                price_per_night, 
-                room_status, 
-                floor,
-            ]);
+    try {
+      //insert
+      const insertRoom =
+        "INSERT INTO room(room_type_id, hotel_id, price_per_night, room_status, floor) VALUES(?,?,?,?,?)";
+      const roomResult = await query(insertRoom, [
+        room_type_id,
+        hotel_id,
+        price_per_night,
+        room_status,
+        floor,
+      ]);
 
-            //Commit transaction
-            await query("COMMIT");
-            res.status(200).json({
-                message: "New room created with room ID: " + room_id,
-                details: {
-                    room_id: room_id,
-                    room_type_id: room_type_id,
-                    hotel_id: hotel_id,
-                    price_per_night: price_per_night,
-                    room_status: room_status,
-                    floor: floor,
-                },
-            });
-        }catch (error) {
-            // Rollback the transaction in case of an error
-            await query("ROLLBACK");
-            throw error; 
-        }
-    }catch (error) {
-        res.status(500).json({
-          message: "An error occurred",
-          error: error.message,
-        });
+      const newRoomId = roomResult.insertId;
+
+      //Commit transaction
+      await query("COMMIT");
+      res.status(200).json({
+        message: "New room created with room ID: " + newRoomId,
+        details: {
+          room_id: newRoomId,
+          room_type_id: room_type_id,
+          hotel_id: hotel_id,
+          price_per_night: price_per_night,
+          room_status: room_status,
+          floor: floor,
+        },
+      });
+    } catch (error) {
+      // Rollback the transaction in case of an error
+      await query("ROLLBACK");
+      throw error;
     }
+  } catch (error) {
+    res.status(500).json({
+      message: "An error occurred",
+      error: error.message,
+    });
+  }
 };
 
 // Edit room details based on room id
-const editRoom = async(req, res)=>{
-    try{
-        let{room_id, room_type_id, hotel_id, price_per_night, room_status, floor} = req.body;
-        
-        // Start transaction
-        await query("START TRANSACION");
+const editRoom = async (req, res) => {
+  try {
+    let {
+      room_id,
+      room_type_id,
+      hotel_id,
+      price_per_night,
+      room_status,
+      floor,
+    } = req.body;
 
-        try{
-            //update 
-            const updateRoom = "UPDATE room SET room_type_id = ?, hotel_id = ?, price_per_night = ?, room_status = ?, floor = ? WHERE room_id= ?";
-            await query(updateRoom,[
-                room_type_id, 
-                hotel_id, 
-                price_per_night, 
-                room_status, 
-                floor,
-                room_id,
-            ]);
+    // Start transaction
+    await query("START TRANSACTION");
 
-            //Commit transaction
-            await query("COMMIT");
-            res.status(200).json({
-                message: "Edited room ID: " + room_id,
-                details: {
-                    room_id: room_id,
-                    room_type_id: room_type_id,
-                    hotel_id: hotel_id,
-                    price_per_night: price_per_night,
-                    room_status: room_status,
-                    floor: floor,
-                },
-            });
-        }catch (error) {
-            // Rollback the transaction in case of an error
-            await query("ROLLBACK");
-            throw error; 
-        }
-    }catch (error) {
-        res.status(500).json({
-          message: "An error occurred",
-          error: error.message,
-        });
+    try {
+      //update
+      const updateRoom =
+        "UPDATE room SET room_type_id = ?, hotel_id = ?, price_per_night = ?, room_status = ?, floor = ? WHERE room_id= ?";
+      await query(updateRoom, [
+        room_type_id,
+        hotel_id,
+        price_per_night,
+        room_status,
+        floor,
+        room_id,
+      ]);
+
+      //Commit transaction
+      await query("COMMIT");
+      res.status(200).json({
+        message: "Edited room ID: " + room_id,
+        details: {
+          room_id: room_id,
+          room_type_id: room_type_id,
+          hotel_id: hotel_id,
+          price_per_night: price_per_night,
+          room_status: room_status,
+          floor: floor,
+        },
+      });
+    } catch (error) {
+      // Rollback the transaction in case of an error
+      await query("ROLLBACK");
+      throw error;
     }
-}
+  } catch (error) {
+    res.status(500).json({
+      message: "An error occurred",
+      error: error.message,
+    });
+  }
+};
 // Delete room based on room id
-const deleteRoom = async(req, res)=>{
-    const room_id = req.params.id;
+const deleteRoom = async (req, res) => {
+  const room_id = req.params.id;
 
-    //Start transaction
-    await query("START TRANSACION");
+  //Start transaction
+  await query("START TRANSACTION");
 
-    try{
-        //Delete the room
-        const deleteRoom = "DELETE FROM room WHERE room_id = ?";
-        await query(deleteRoom, [room_id]);
+  try {
+    //Delete the room
+    const deleteRoom = "DELETE FROM room WHERE room_id = ?";
+    await query(deleteRoom, [room_id]);
 
-        // Commit the transaction
-        await query("COMMIT");
+    // Commit the transaction
+    await query("COMMIT");
 
-        res.status(200).json({
-            message: "Deleted room ID: " + room_id,
-        });
-    }catch (error) {
-        // Rollback the transaction in case of an error
-        await query("ROLLBACK");
-        res.status(500).json({
-          message: "An error occurred",
-          error: error.message,
-        });
-    }
-}
+    res.status(200).json({
+      message: "Deleted room ID: " + room_id,
+    });
+  } catch (error) {
+    // Rollback the transaction in case of an error
+    await query("ROLLBACK");
+    res.status(500).json({
+      message: "An error occurred",
+      error: error.message,
+    });
+  }
+};
 
 // Helper function to execute queries with a promise
 const query = (sql, values) => {
@@ -165,11 +184,10 @@ const query = (sql, values) => {
   });
 };
 
-
 module.exports = {
-    getAllRooms,
-    getAllRoomTypes,
-    createRoom,
-    editRoom,
-    deleteRoom,
- };
+  getAllRooms,
+  getAllRoomTypes,
+  createRoom,
+  editRoom,
+  deleteRoom,
+};
