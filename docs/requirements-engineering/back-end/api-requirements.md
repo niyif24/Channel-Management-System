@@ -49,32 +49,33 @@ Once tasks are delegated, you're expected to initiate discussions with the corre
 | ---- | ---- | ---- | ---- | ---- |
 | G1 | Select all rooms for display [View screenshot](https://prnt.sc/_IudzJe6sEIr) | Marquese  |  |  |
 | G2 | Select all room types for dropdown display [View screenshot](https://prnt.sc/C0WptluFbshD) | Marquese |  |  |
-| G3 | Select all reservations for a specific room id [View screenshot](https://prnt.sc/Cx4-l4UPES0W) | Niyi |  |  |
-| G4 | Select all reservations for a specific room id and date (for calendar) | Niyi |  |  |
-| G5 | Select all bookings for display [View screenshot](https://prnt.sc/ce1iJYCwkJlz) | Jay |  |  |
+| G3 | Select all reservations for a specific room id [View screenshot](https://prnt.sc/Cx4-l4UPES0W) | Niyi | Tested - Complete | 21/02/2024  |
+| G4 | Select all reservations for a specific room id and date (for calendar) | Niyi | Tested - Complete | 21/02/2024 |
+| G5 | Select all bookings for display [View screenshot](https://prnt.sc/ce1iJYCwkJlz) | Jay | Tested - Complete | 11/02/2024 |
 | G6 | Select all guests for display [View screenshot](https://prnt.sc/WuOev23uB8ZY) | Casey | Tested - Complete | 21/02/2024 |
-| G7 | Select available rooms based on room type, check-in and check-out date (filtering) [View screenshot](https://prnt.sc/HUdvaRDQ1fZI) | Jay |  |  |
+| G7 | Select available rooms based on room type, check-in and check-out date (filtering) [View screenshot](https://prnt.sc/HUdvaRDQ1fZI) | Jay | Tested - Complete | 18/02/2024  |
+| G8 | Select booking details (and associated reservations) for a specific booking id (for auto-input when editing). | | | |
 ## `Post`
 | ID | Description | Contributor | Remark | Completed |
 | ---- | ---- | ---- | ---- | ---- |
 | POS1 | Create new room | Marquese  |  |  |
 | POS2 | Create new room type | Niyi |  |  |
-| POS3 | Add room for specific booking id [View screenshot](https://prnt.sc/HUdvaRDQ1fZI) | Jay |  |  |
-| POS4 | Create new booking (after adding rooms) | Jay |  |  |
+| POS3 | Add room for specific booking id [View screenshot](https://prnt.sc/HUdvaRDQ1fZI) | Jay | Removed  | - |
+| POS4 | Create new booking (after adding rooms) | Jay | Tested - Complete | 15/02/2024 |
 | POS5 | Create new guest | Casey | Tested - Complete - "{ "message": "New guest created with guest ID: 62","details": {"guest_id": 62 }}" | 22/02/2024 |
 ## `Put`
 | ID | Description | Contributor | Remark | Completed |
 | ---- | ---- | ---- | ---- | ---- |
 | PUT1 | Edit room details based on room id | Marquese |  |  |
-| PUT2 | Edit booking based on booking id | Jay |  |  |
+| PUT2 | Edit booking based on booking id | Jay | Tested - Complete | 16/02/2024 |
 | PUT3 | Edit guest based on guest id | Casey | Tested - Complete - "Edited guest ID: 62" | 23/02/2024 |
-| PUT4 | Edit reservation based on reservation id | Niyi |  |  |
+| PUT4 | Edit reservation based on reservation id | Niyi | Removed | -  |
 ## `Delete`
 | ID | Description | Contributor | Remark | Completed |
 | ---- | ---- | ---- | ---- | ---- |
 | DELETE1 | Delete room based on room id | Marquese  |  |  |
-| DELETE2 | Delete booking based on booking id | Jay |  |  |
-| DELETE3 | Delete reservation based on reservation id | Niyi  |  |  |
+| DELETE2 | Delete booking based on booking id | Jay | Tested - Complete | 18/02/2024 |
+| DELETE3 | Delete reservation based on reservation id | Niyi  | Removed | -  |
 | DELETE4 | Delete guest based on guest id | Casey  | Tested - Complete = ""message": "Deleted Guest ID: 63"" | 24/02/2024 |
 #### In case you are confused about `booking` and `reservation`, please recall that one booking can have multiple reservations (different room or staying duration). As what's been implemented in the database.
 
