@@ -29,7 +29,7 @@ const createGuest = async (req, res) => {
     try {
       // INSERT GUEST
       const insertGuest =
-        "INSERT INTO `guest` (first_name, last_name, email_address, phone_number, notes) VALUES ('test', 'testing', 'email@email.com.a', 444444444, 'This is a test using the API')";
+        "INSERT INTO `guest` (first_name, last_name, email_address, phone_number, notes) VALUES (?, ?, ?, ?, ?)";
       const guestNew = await query(insertGuest, [
         firstName,
         lastName,
@@ -68,23 +68,22 @@ const createGuest = async (req, res) => {
   }
 };
 
+/*
+Sample request body:
+{
+  "guest_id": "63",
+  "first_name": "FirstNameTest",
+  "last_name": "LastNameTesting",
+  "email_address": "email@email.example.com",
+  "phone_number": "444-333-222",
+  "notes": "This is the test guest."  
+}
+*/
+
 // PUT Edit Guest
 const editGuest = async (req, res) => {
 
-  // Purely for testings - remove once front end successfully tested
-  const guestDummy = {
-    "guest_id": "63",
-    "first_name": "FirstNameTest",
-    "last_name": "LastNameTesting",
-    "email_address": "email@email.example.com",
-    "phone_number": "444-333-222",
-    "notes": "This is the test guest."  
-  }
-
   try {
-    // <- uncomment to test alteration to guest with dummy data above -> guestDummy
-    // remember to update the guest_id to latest when testing
-    // let { guest_id, first_name , last_name , email_address, phone_number, notes} = guestDummy; 
     let { guest_id, first_name , last_name , email_address, phone_number, notes} = req.body;
 
     // Start a transaction
@@ -134,7 +133,6 @@ const editGuest = async (req, res) => {
 // DELETE
 const deleteGuest = async (req, res) => {
   let { guest_id } = req.body;
-  // const guest_id = 63;
 
   // Start a transaction
   await query("START TRANSACTION");
