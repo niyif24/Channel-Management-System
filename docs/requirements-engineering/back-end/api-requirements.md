@@ -72,10 +72,10 @@ Once tasks are delegated, you're expected to initiate discussions with the corre
 ## `Delete`
 | ID | Description | Contributor | Remark | Completed |
 | ---- | ---- | ---- | ---- | ---- |
-| PUT1 | Delete room based on room id | Marquese  |  |  |
-| PUT2 | Delete booking based on booking id | Jay |  |  |
-| PUT3 | Delete reservation based on reservation id | Niyi  |  |  |
-| PUT4 | Delete guest based on guest id | Casey  |  |  |
+| DELETE1 | Delete room based on room id | Marquese  |  |  |
+| DELETE2 | Delete booking based on booking id | Jay |  |  |
+| DELETE3 | Delete reservation based on reservation id | Niyi  |  |  |
+| DELETE4 | Delete guest based on guest id | Casey  | Tested - Complete = ""message": "Deleted Guest ID: 63"" | 24/02/2024 |
 #### In case you are confused about `booking` and `reservation`, please recall that one booking can have multiple reservations (different room or staying duration). As what's been implemented in the database.
 
 ## Tasks Delegation
