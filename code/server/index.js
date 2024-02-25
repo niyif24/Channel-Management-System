@@ -4,6 +4,11 @@ const bodyParser = require("body-parser"); // For Form Posts
 const dotenv = require("dotenv");
 const db = require("./config/db");
 
+// endpoints
+
+const reservationRoutes =  require("./routes/reservations.js");
+const roomRoutes = require("./routes/rooms.js");
+
 // server setup
 const app = express();
 
@@ -23,6 +28,8 @@ app.use(cors(corsOptions));
 const tests = require("./routes/tests");
 const bookings = require("./routes/bookings");
 app.use("/api/tests", tests);
+app.use('/api/reservations', reservationRoutes);
+app.use('/api/rooms', roomRoutes);
 app.use("/api/bookings", bookings);
 
 // Connect to the database
