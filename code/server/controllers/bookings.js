@@ -246,6 +246,55 @@ const filterRooms = async (req, res) => {
   }
 };
 
+const getBookingDetails = async (req, res) => {
+  const bookingId = req.params.id;
+
+  // select the booking details and all associated reservations
+  const sql =
+    "SELECT * FROM booking, reservation WHERE booking.booking_id = ? AND reservation.booking_id = ?"
+  const params = [bookingId, bookingId];
+
+  // Start a transaction
+  await query("START TRANSACTION");
+
+  try {
+    await db.query(sql, params, (err, result) => {
+      if (err) {
+        res.status(500).json({ message: err.message });
+        return;
+      }
+
+      const response = {
+        booking_id: result[0].booking_id,
+        guest_id: result[0].guest_id,
+        date_booking_made: result[0].date_booking_made,
+        channel: result[0].channel,
+        total_price: result[0].total_price,
+        total_rooms_booked: result[0].total_rooms_booked,
+        notes: result[0].notes,
+        reservations: result.map((entry) => {
+          return {
+            reservation_id: entry.reservation_id,
+            room_id: entry.room_id,
+            checkin_date: entry.checkin_date,
+            checkout_date: entry.checkout_date,
+            price: entry.price,
+            reservation_status: entry.reservation_status,
+          };
+        }),
+      }
+      res.status(200).json(response);
+    });
+  } catch (error) {
+    // Rollback the transaction in case of an error
+    await query("ROLLBACK");
+    res.status(500).json({
+      message: "An error occurred",
+      error: error.message,
+    });
+  }
+};
+
 // Helper function to execute queries with a promise
 const query = (sql, values) => {
   return new Promise((resolve, reject) => {
@@ -315,4 +364,5 @@ module.exports = {
   editBooking,
   deleteBooking,
   filterRooms,
+  getBookingDetails,
 };
