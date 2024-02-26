@@ -24,11 +24,14 @@ const testsRoutes = require("./routes/tests");
 const bookingsRoutes = require("./routes/bookings");
 const reservationRoutes =  require("./routes/reservations.js");
 const roomRoutes = require("./routes/rooms.js");
+const guestsRoutes = require("./routes/guests");
+
 app.use("/api/tests", testsRoutes);
 app.use('/api/reservations', reservationRoutes);
 app.use('/api/rooms', roomRoutes);
 app.use("/api/bookings", bookingsRoutes);
 app.use("/api/rooms", roomRoutes);
+app.use("/api/guests", guestsRoutes);
 
 // Connect to the database
 db.connect((err) => {
