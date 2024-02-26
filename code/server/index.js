@@ -1,14 +1,8 @@
 const express = require("express");
 const cors = require("cors");
 const bodyParser = require("body-parser"); // For Form Posts
-const rooms = require("./routes/rooms");
 const dotenv = require("dotenv");
 const db = require("./config/db");
-
-// endpoints
-
-const reservationRoutes =  require("./routes/reservations.js");
-const roomRoutes = require("./routes/rooms.js");
 
 // server setup
 const app = express();
@@ -26,13 +20,15 @@ const corsOptions = {
 };
 app.use(cors(corsOptions));
 
-const tests = require("./routes/tests");
-const bookings = require("./routes/bookings");
-app.use("/api/tests", tests);
+const testsRoutes = require("./routes/tests");
+const bookingsRoutes = require("./routes/bookings");
+const reservationRoutes =  require("./routes/reservations.js");
+const roomRoutes = require("./routes/rooms.js");
+app.use("/api/tests", testsRoutes);
 app.use('/api/reservations', reservationRoutes);
 app.use('/api/rooms', roomRoutes);
-app.use("/api/bookings", bookings);
-app.use("/api/rooms", rooms);
+app.use("/api/bookings", bookingsRoutes);
+app.use("/api/rooms", roomRoutes);
 
 // Connect to the database
 db.connect((err) => {

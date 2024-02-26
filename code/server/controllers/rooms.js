@@ -143,6 +143,7 @@ const editRoom = async (req, res) => {
     });
   }
 };
+
 // Delete room based on room id
 const deleteRoom = async (req, res) => {
   const room_id = req.params.id;
@@ -169,19 +170,6 @@ const deleteRoom = async (req, res) => {
       error: error.message,
     });
   }
-};
-
-// Helper function to execute queries with a promise
-const query = (sql, values) => {
-  return new Promise((resolve, reject) => {
-    db.query(sql, values, (err, result) => {
-      if (err) {
-        reject(err);
-        return;
-      }
-      resolve(result);
-    });
-  });
 };
 
 const newRoomType = async (req, res) => {
@@ -211,6 +199,21 @@ const newRoomType = async (req, res) => {
     });
   });
 };
+
+// Helper function to execute queries with a promise
+const query = (sql, values) => {
+  return new Promise((resolve, reject) => {
+    db.query(sql, values, (err, result) => {
+      if (err) {
+        reject(err);
+        return;
+      }
+      resolve(result);
+    });
+  });
+};
+
+
 module.exports = {
   getAllRooms,
   getAllRoomTypes,
