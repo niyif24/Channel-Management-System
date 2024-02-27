@@ -1,7 +1,16 @@
-const express = require('express')
-const router = express.Router()
+const express = require("express");
+const router = express.Router();
 
-// require controllers
-// set route
+// Require controllers
+const { getAllGuests , createGuest , editGuest , deleteGuest } = require("../controllers/guests");
 
-module.exports = router
+// Select all bookings for display
+router.route("/").get(getAllGuests);
+
+router.route("/create").post(createGuest);
+
+router.route("/edit").put(editGuest);
+
+router.route("/delete").delete(deleteGuest);
+
+module.exports = router;

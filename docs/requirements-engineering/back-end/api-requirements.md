@@ -54,7 +54,7 @@ Once tasks are delegated, you're expected to initiate discussions with the corre
 | G5 | Select all bookings for display [View screenshot](https://prnt.sc/ce1iJYCwkJlz) | Jay | Tested - Complete | 11/02/2024 |
 | G6 | Select all guests for display [View screenshot](https://prnt.sc/WuOev23uB8ZY) | Casey | Tested - Complete | 21/02/2024 |
 | G7 | Select available rooms based on room type, check-in and check-out date (filtering) [View screenshot](https://prnt.sc/HUdvaRDQ1fZI) | Jay | Tested - Complete | 18/02/2024  |
-| G8 | Select booking details (and associated reservations) for a specific booking id (for auto-input when editing). | | | |
+| G8 | Select booking details (and associated reservations) for a specific booking id (for auto-input when editing). | Jay | Tested - Complete | 25/2/2024 |
 ## `Post`
 | ID | Description | Contributor | Remark | Completed |
 | ---- | ---- | ---- | ---- | ---- |

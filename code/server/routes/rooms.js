@@ -1,7 +1,25 @@
 const express = require('express')
 const router = express.Router()
 
-// require controllers
-// set route
+//require controllers
+const { getAllRooms, getAllRoomTypes, createRoom, editRoom, deleteRoom, newRoomType } = require("../controllers/rooms");
 
-module.exports = router
+//Select all rooms for display
+router.route("/").get(getAllRooms);
+
+//Select all room types for dropdown display 
+router.route("/roomtype").get(getAllRoomTypes);
+
+// Create new room
+router.route("/create").post(createRoom);
+
+// Edit room details based on room id
+router.route("/edit").put(editRoom);
+
+// Delete room based on room id
+router.route("/delete/:id").delete(deleteRoom);
+
+//  create new room type
+router.route('/roomType/create').post(newRoomType);
+
+module.exports = router;
