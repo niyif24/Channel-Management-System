@@ -23,6 +23,16 @@ const createGuest = async (req, res) => {
   try {
     let { firstName, lastName, emailAddress, phoneNumber, notes } = req.body;
 
+/* // input body `Create Guest`
+  {
+    "first_name": "FirstNameTest",
+    "last_name": "LastNameTesting",
+    "email_address": "email@email.example.com",
+    "phone_number": "444-333-222",#
+    "notes": "This is the test guest."  
+  }
+*/
+
     // Start a transaction
     await query("START TRANSACTION");
 
@@ -68,23 +78,22 @@ const createGuest = async (req, res) => {
   }
 };
 
-/*
-Sample request body:
-{
-  "guest_id": "63",
-  "first_name": "FirstNameTest",
-  "last_name": "LastNameTesting",
-  "email_address": "email@email.example.com",
-  "phone_number": "444-333-222",
-  "notes": "This is the test guest."  
-}
-*/
-
 // PUT Edit Guest
 const editGuest = async (req, res) => {
 
   try {
     let { guest_id, first_name , last_name , email_address, phone_number, notes} = req.body;
+
+/* // input body `Edit Guest`
+{
+  "guest_id": "62",
+  "first_name": "FirstNameTest",
+  "last_name": "LastNameTesting",
+  "email_address": "email@email.example.com",
+  "phone_number": "444-333-222",#
+  "notes": "This is the test guest."  
+}
+*/
 
     // Start a transaction
     await query("START TRANSACTION");
@@ -134,6 +143,12 @@ const editGuest = async (req, res) => {
 const deleteGuest = async (req, res) => {
   let { guest_id } = req.body;
 
+/* // input body `Delete Guest`
+{
+  "guest_id": "62",
+}
+*/
+
   // Start a transaction
   await query("START TRANSACTION");
 
@@ -148,6 +163,7 @@ const deleteGuest = async (req, res) => {
     res.status(200).json({
       message: "Deleted Guest ID: " + guest_id,
     });
+
   } catch (error) {
     // Rollback the transaction in case of an error
     await query("ROLLBACK");
