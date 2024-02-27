@@ -30,6 +30,17 @@ All endpoints URL must be prefixed with the host IP and the port number, i.e. 80
 | G3  | /api/guests/edit   | PUT         | Edit an existing guest        | Casey       | https://prnt.sc/Ep67duodYzsm | https://prnt.sc/oCDrD7KDxD1a |
 | G4  | /api/guests/delete | DELETE      | Delete an existing guest      | Casey       | https://prnt.sc/zwKY_hvXQpaq | https://prnt.sc/aGpdf_PdQudW |
 
+#### API Endpoint Rooms:
+`http://localhost:8080/api/rooms`
+	
+| ID  | Endpoint           | HTTP method | Description                   | Contributor | Request body/ Params         | Response                     |
+| --- | ------------------ | ----------- | ----------------------------- | ----------- | ---------------------------- | ---------------------------- |
+| RO1 | /api/rooms | GET | Select all rooms for display | Marquese | - | https://prnt.sc/vP6wOg-PRONh |
+| RO2 | /api/rooms/roomtype | GET | Select all guests for display | Marquese | - | https://prnt.sc/vP6wOg-PRONh |
+| RO3 | /api/rooms/create | POST | Create new room | Marquese | https://prnt.sc/7NkVzbezac7k | https://prnt.sc/YJo3DVQQC-Fx |
+| RO4 | /api/rooms/edit | PUT | Edit room details based on room id | Marquese | https://prnt.sc/Ep67duodYzsm | https://prnt.sc/oCDrD7KDxD1a |
+| RO5 | /api/rooms/delete/:id | DELETE | Delete room based on room id | Marquese | https://prnt.sc/zwKY_hvXQpaq | https://prnt.sc/aGpdf_PdQudW |
+
 **General Notes:** 
 - for `G1` no input body request required. API call returns all from database.
 - for `G3`, first search for the guest, locate the ID, insert the ID into the request body with all the guest attributes (these are the updated details with the original ID).
