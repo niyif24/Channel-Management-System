@@ -1,7 +1,7 @@
 import {Layout} from "../Layout";
 
 import React from 'react';
-import {Select, MenuItem, FormControl, InputLabel, TextField, Button, Link} from '@mui/material';
+import {Select, MenuItem, FormControl, InputLabel, TextField, Button, Link, Typography} from '@mui/material';
 import {DataGrid, GridColDef} from '@mui/x-data-grid';
 import {useNavigate} from "react-router-dom";
 
@@ -66,87 +66,90 @@ export function Guest() {
 
     return (
         <Layout>
-            <h1>Guest Search</h1>
+            <div className={"content"}>
+                <Typography variant="h4" fontWeight="bold" style={{margin:'25px 0px 25px 0px'}}>
+                    Guest Search
+                </Typography>
 
-            <div>
-                <TextField label="Name" variant="outlined" margin="dense"
-                           style={{
-                               width: "calc((100% - 4px * 3) / 4)",
-                               minWidth: 150,
-                               paddingRight: 4
-                            }}/>
-                <TextField label="Telephone" type={"number"} variant="outlined" margin="dense"
-                           style={{
-                               width: "calc((100% - 4px * 3) / 4)",
-                               minWidth: 150,
-                               paddingRight: 4
-                            }}/>
-                <TextField label="Email" type={"email"} variant="outlined" margin="dense"
-                           style={{
-                               width: "calc((100% - 4px * 3) / 4)",
-                               minWidth: 150,
-                               paddingRight: 4
-                           }}/>
-                <FormControl sx={{
-                    width: "calc((100% - 4px * 3) / 4)",
-                    minWidth: 150,
-                    marginTop: "8px",
-                    marginBottom: "4px"
-                }}>
-                    <SourceDropDown/>
-                </FormControl>
+                <div>
+                    <TextField label="Name" variant="outlined" margin="dense"
+                               style={{
+                                   width: "calc((100% - 4px * 3) / 4)",
+                                   minWidth: 150,
+                                   paddingRight: 4
+                               }}/>
+                    <TextField label="Telephone" type={"number"} variant="outlined" margin="dense"
+                               style={{
+                                   width: "calc((100% - 4px * 3) / 4)",
+                                   minWidth: 150,
+                                   paddingRight: 4
+                               }}/>
+                    <TextField label="Email" type={"email"} variant="outlined" margin="dense"
+                               style={{
+                                   width: "calc((100% - 4px * 3) / 4)",
+                                   minWidth: 150,
+                                   paddingRight: 4
+                               }}/>
+                    <FormControl sx={{
+                        width: "calc((100% - 4px * 3) / 4)",
+                        minWidth: 150,
+                        marginTop: "8px",
+                        marginBottom: "4px"
+                    }}>
+                        <SourceDropDown/>
+                    </FormControl>
+                </div>
+
+                <div>
+                    <FormControl sx={{
+                        width: "100%",
+                        height: 200,
+                        marginTop: "8px",
+                        marginBottom: "4px",
+                    }}>
+                        <DataGrid
+                            rows={rows}
+                            columns={columns}
+                            initialState={{
+                                pagination: {
+                                    paginationModel: { page: 0, pageSize: 10},
+                                },
+                            }}
+                            pageSizeOptions={[5, 10]}
+                            checkboxSelection
+                        />
+                    </FormControl>
+                </div>
+
+                <div>
+                    <Button className="tab" variant="outlined"
+                            onClick={() => handleNavigation('/guest/create-guest')}
+                            style={{
+                                width: "calc((100% - 20px * 2) / 3)",
+                                minWidth: 150,
+                                marginRight: 20,
+                                marginTop: "8px",
+                                marginBottom: "4px"
+                            }}>Create Guest</Button>
+                    <Button className="tab" variant="outlined"
+                            onClick={() => handleNavigation('/guest/edit-guest')}
+                            style={{
+                                width: "calc((100% - 20px * 2) / 3)",
+                                minWidth: 150,
+                                marginRight: 20,
+                                marginTop: "8px",
+                                marginBottom: "4px"
+                            }}>Edit Guest</Button>
+                    <Button className="tab" variant="outlined"
+                            onClick={() => handleNavigation('/guest/edit-guest')}
+                            style={{
+                                width: "calc((100% - 20px * 2) / 3)",
+                                minWidth: 150,
+                                marginTop: "8px",
+                                marginBottom: "4px"
+                            }}>Merge Guest</Button>
+                </div>
             </div>
-
-            <div>
-                <FormControl sx={{
-                    width: "100%",
-                    height: 200,
-                    marginTop: "8px",
-                    marginBottom: "4px",
-                }}>
-                    <DataGrid
-                        rows={rows}
-                        columns={columns}
-                        initialState={{
-                            pagination: {
-                                paginationModel: { page: 0, pageSize: 10},
-                            },
-                        }}
-                        pageSizeOptions={[5, 10]}
-                        checkboxSelection
-                    />
-                </FormControl>
-            </div>
-
-            <div>
-                <Button className="tab" variant="outlined"
-                        onClick={() => handleNavigation('/guest/create-guest')}
-                        style={{
-                            width: "calc((100% - 20px * 2) / 3)",
-                            minWidth: 150,
-                            marginRight: 20,
-                            marginTop: "8px",
-                            marginBottom: "4px"
-                        }}>Create Guest</Button>
-                <Button className="tab" variant="outlined"
-                        onClick={() => handleNavigation('/guest/edit-guest')}
-                        style={{
-                            width: "calc((100% - 20px * 2) / 3)",
-                            minWidth: 150,
-                            marginRight: 20,
-                            marginTop: "8px",
-                            marginBottom: "4px"
-                        }}>Edit Guest</Button>
-                <Button className="tab" variant="outlined"
-                        onClick={() => handleNavigation('/guest/edit-guest')}
-                        style={{
-                            width: "calc((100% - 20px * 2) / 3)",
-                            minWidth: 150,
-                            marginTop: "8px",
-                            marginBottom: "4px"
-                        }}>Merge Guest</Button>
-            </div>
-
         </Layout>
     )
 }

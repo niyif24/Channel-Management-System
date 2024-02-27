@@ -3,7 +3,7 @@ import {Layout} from "../Layout";
 import React, {useState} from 'react';
 import Select from '@mui/material/Select';
 import {DataGrid, GridColDef, GridValueGetterParams} from '@mui/x-data-grid';
-import {Button} from "@mui/material";
+import {Button, Typography} from "@mui/material";
 import {useNavigate} from "react-router-dom";
 
 import {CreateRoom} from "./CreateRoom";
@@ -74,10 +74,12 @@ export function Room() {
 
     return (
         <Layout>
-            <div className="section-body-container">
-                <div className="title">
-                    <h1> Rooms </h1>
-                </div>
+            <div className="section-body-container content">
+                {/*<div className="title">*/}
+                    <Typography variant="h4" fontWeight="bold" style={{margin:'25px 0px 25px 0px'}}>
+                        Rooms
+                    </Typography>
+                {/*</div>*/}
                 <DataGrid
                     rows={rows}
                     columns={columns}
@@ -97,7 +99,6 @@ export function Room() {
                     <Button onClick={() => handleNavigation('CreateRoom')}> Create Room </Button>
                 </div>
             </div>
-
 
         </Layout>
     )

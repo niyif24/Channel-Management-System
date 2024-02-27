@@ -92,76 +92,81 @@ export function Booking() {
 
     return (
         <Layout>
-            <h1>Booking Search</h1>
+            <div className={"content"}>
+                <Typography variant="h4" fontWeight="bold" style={{margin:'25px 0px 25px 0px'}}>
+                    Booking Search
+                </Typography>
 
-            {/* Create text boxes and dropdowns for each field */}
-            <div>
-                <TextField label="Reference" type={"number"} variant="outlined" margin="dense" />
-                <TextField label="Name" variant="outlined" margin="dense" />
-                <TextField label="Telephone" type={"number"} variant="outlined" margin="dense" />
-                <TextField label="Email" variant="outlined" margin="dense" />
+                {/* Create text boxes and dropdowns for each field */}
+                <div>
+                    <TextField label="Reference" type={"number"} variant="outlined" margin="dense" />
+                    <TextField label="Name" variant="outlined" margin="dense" />
+                    <TextField label="Telephone" type={"number"} variant="outlined" margin="dense" />
+                    <TextField label="Email" variant="outlined" margin="dense" />
 
-                {/* Dropdown for Source */}
-                <FormControl sx= {{
-                    maxWidth: 223,
-                    width: "100%",
-                    marginTop: "8px",
-                    marginBottom: "4px"
-                }}>
-                    <Select
-                        label="Source"
-                        variant="outlined"
-                        margin="dense"
-                        displayEmpty
-                        defaultValue=""
-                    >
-                        <MenuItem value="" disabled>
-                            Source
-                        </MenuItem>
-                        {sourceOptions.map((option, index) => (
-                            <MenuItem key={index} value={option}>
-                                {option}
+                    {/* Dropdown for Source */}
+                    <FormControl sx= {{
+                        maxWidth: 223,
+                        width: "100%",
+                        marginTop: "8px",
+                        marginBottom: "4px"
+                    }}>
+                        <Select
+                            label="Source"
+                            variant="outlined"
+                            margin="dense"
+                            displayEmpty
+                            defaultValue=""
+                        >
+                            <MenuItem value="" disabled>
+                                Source
                             </MenuItem>
-                        ))}
-                    </Select>
-                </FormControl>
+                            {sourceOptions.map((option, index) => (
+                                <MenuItem key={index} value={option}>
+                                    {option}
+                                </MenuItem>
+                            ))}
+                        </Select>
+                    </FormControl>
 
-                {/* Updated date option */}
-                <FormControl sx={{
-                    maxWidth: 223,
-                    width: "100%",
-                    marginTop: "8px",
-                    marginBottom: "4px"
-                }}>
-                    <input type="date" name="calender"/>
-                </FormControl>
+                    {/* Updated date option */}
+                    <FormControl sx={{
+                        maxWidth: 223,
+                        width: "100%",
+                        marginTop: "8px",
+                        marginBottom: "4px"
+                    }}>
+                        <input type="date" name="calender"/>
+                    </FormControl>
 
-                {/*/!* Dropdown for Date *!/*/}
-                {/*<Select*/}
-                {/*    label="Date"*/}
-                {/*    variant="outlined"*/}
-                {/*    margin="dense"*/}
-                {/*    displayEmpty*/}
-                {/*    defaultValue=""*/}
-                {/*    style={{ width: "9.5%" }}*/}
-                {/*>*/}
-                {/*    <MenuItem value="" disabled>*/}
-                {/*        Date*/}
-                {/*    </MenuItem>*/}
-                {/*    {sourceOptions.map((option, index) => (*/}
-                {/*        <MenuItem key={index} value={option}>*/}
-                {/*            {option}*/}
-                {/*        </MenuItem>*/}
-                {/*    ))}*/}
-                {/*</Select>*/}
+                    {/*/!* Dropdown for Date *!/*/}
+                    {/*<Select*/}
+                    {/*    label="Date"*/}
+                    {/*    variant="outlined"*/}
+                    {/*    margin="dense"*/}
+                    {/*    displayEmpty*/}
+                    {/*    defaultValue=""*/}
+                    {/*    style={{ width: "9.5%" }}*/}
+                    {/*>*/}
+                    {/*    <MenuItem value="" disabled>*/}
+                    {/*        Date*/}
+                    {/*    </MenuItem>*/}
+                    {/*    {sourceOptions.map((option, index) => (*/}
+                    {/*        <MenuItem key={index} value={option}>*/}
+                    {/*            {option}*/}
+                    {/*        </MenuItem>*/}
+                    {/*    ))}*/}
+                    {/*</Select>*/}
+                </div>
+
+                {/* Insert a table with specific fields */}
+                <DataTable rows={dataRows} columns={dataColumns} />
+
+                <Button variant="outlined" onClick={() => navigate('/CreateBooking')}>
+                    Create Booking
+                </Button>
             </div>
 
-            {/* Insert a table with specific fields */}
-            <DataTable rows={dataRows} columns={dataColumns} />
-
-            <Button variant="outlined" onClick={() => navigate('/CreateBooking')}>
-                Create Booking
-            </Button>
         </Layout>
     );
 }

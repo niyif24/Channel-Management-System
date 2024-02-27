@@ -1,6 +1,6 @@
 import {Layout} from "./Layout"
 import React from 'react';
-import {Select, MenuItem, FormControl, InputLabel} from '@mui/material';
+import {Select, MenuItem, FormControl, InputLabel, Typography} from '@mui/material';
 
 function DropDownMenus() {
     const [timespan, setValueTime] = React.useState('');
@@ -76,8 +76,12 @@ function DropDownMenus() {
 export function Calendar() {
     return (
         <Layout>
-            <h2>Room Calendar</h2>
-            <DropDownMenus/>
+            <div className={"content"}>
+                <Typography variant="h4" fontWeight="bold" style={{margin:'25px 0px 25px 0px'}}>
+                    Room Calendar
+                </Typography>
+                <DropDownMenus/>
+            </div>
         </Layout>
     )
 }

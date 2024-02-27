@@ -1,6 +1,6 @@
 import {Layout} from "../Layout";
 import React, {useState, useEffect} from 'react';
-import {Box, FormControl, Grid, InputLabel, MenuItem, Paper, Select, styled, Tab, Tabs} from '@mui/material';
+import {Box, FormControl, Grid, InputLabel, MenuItem, Paper, Select, styled, Tab, Tabs, Typography} from '@mui/material';
 import {useLocation, useNavigate} from "react-router-dom";
 import {General} from "./General";
 import {FeedbackList} from "./FeedbackList";
@@ -152,7 +152,9 @@ export function Dashboard() {
     return (
         <Layout>
             <div data-testid="dashboard-title" className="section-title">
-                <h1> Dashboard </h1>
+                <Typography variant="h4" fontWeight="bold" style={{margin:'25px 0px 25px 0px'}}>
+                    Dashboard
+                </Typography>
                 <p>{message}</p>
             </div>
             <div className="section-body-container">
