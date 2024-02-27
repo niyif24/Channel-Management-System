@@ -35,8 +35,8 @@ All endpoints URL must be prefixed with the host IP and the port number, i.e. 80
 	
 | ID  | Endpoint           | HTTP method | Description                   | Contributor | Request body/ Params         | Response                     |
 | --- | ------------------ | ----------- | ----------------------------- | ----------- | ---------------------------- | ---------------------------- |
-| RO1 | /api/rooms | GET | Select all rooms for display | Marquese | - | - |
-| RO2 | /api/rooms/roomtype | GET | Select all guests for display | Marquese | - | - |
+| RO1 | /api/rooms | GET | Select all rooms for display | Marquese | - | https://prnt.sc/NcH8kRMc41Ab |
+| RO2 | /api/rooms/roomtype | GET | Select all guests for display | Marquese | - | https://prnt.sc/vhKLoEV0CXld |
 | RO3 | /api/rooms/create | POST | Create new room | Marquese | https://prnt.sc/c6tRagLfFcqE | https://prnt.sc/qLMS9Z_68dI5 |
 | RO4 | /api/rooms/edit | PUT | Edit room details based on room id | Marquese | https://prnt.sc/-xqpvB0-ANb5 | https://prnt.sc/-LL8LFM1woGY |
 | RO5 | /api/rooms/delete/:id | DELETE | Delete room based on room id | Marquese | https://prnt.sc/wzGWqYean8tq | https://prnt.sc/EeuZqZcFql1H |
