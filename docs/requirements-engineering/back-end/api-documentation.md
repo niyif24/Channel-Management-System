@@ -25,10 +25,10 @@ All endpoints URL must be prefixed with the host IP and the port number, i.e. 80
 	
 | ID  | Endpoint           | HTTP method | Description                   | Contributor | Request body/ Params         | Response                     |
 | --- | ------------------ | ----------- | ----------------------------- | ----------- | ---------------------------- | ---------------------------- |
-| G1  | /api/guests        | GET         | Select all guests for display | Casey       | -                            | https://prnt.sc/73jfVMPoLcDg |
-| G2  | /api/guests/create | POST        | Create a new guest            | Casey       | https://prnt.sc/XTVOlSRxodA0 | https://prnt.sc/8g3JQWEmdcZe |
-| G3  | /api/guests/edit   | PUT         | Edit an existing guest        | Casey       | https://prnt.sc/EAnWGAhUBLZQ | https://prnt.sc/esLs7Muuo0iE |
-| G4  | /api/guests/delete | DELETE      | Delete an existing guest      | Casey       | -                            | https://prnt.sc/6Z8f0uVHTCc7 |
+| G1  | /api/guests        | GET         | Select all guests for display | Casey       | -                            | https://prnt.sc/vP6wOg-PRONh |
+| G2  | /api/guests/create | POST        | Create a new guest            | Casey       | https://prnt.sc/7NkVzbezac7k | https://prnt.sc/YJo3DVQQC-Fx |
+| G3  | /api/guests/edit   | PUT         | Edit an existing guest        | Casey       | https://prnt.sc/Ep67duodYzsm | https://prnt.sc/oCDrD7KDxD1a |
+| G4  | /api/guests/delete | DELETE      | Delete an existing guest      | Casey       | https://prnt.sc/zwKY_hvXQpaq | https://prnt.sc/aGpdf_PdQudW |
 
 **General Notes:** 
 - for `G1` no input body request required. API call returns all from database.
