@@ -1,6 +1,6 @@
 # Backend API documentation
 
-Author: Jia Chau
+Author: Jia Chau, Casey Cramp
 
 This document is intended specify clearly each API endpoint and their respective use cases.
 
@@ -8,10 +8,9 @@ All endpoints URL must be prefixed with the host IP and the port number, i.e. 80
 
 ## Bookings
 
-#### API Endpoint Example:
+#### API Endpoint Bookings:
 `http://localhost:8080/api/bookings`
 	
-
 | ID | Endpoint | HTTP method | Description | Contributor | Request body/ Params | Response |
 | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
 | B1 | /api/bookings | GET | Select all rooms for display | Jay | - | https://prnt.sc/73jfVMPoLcDg |
@@ -20,5 +19,16 @@ All endpoints URL must be prefixed with the host IP and the port number, i.e. 80
 | B4 | /api/bookings/delete/:id | DELETE | Delete an existing booking (and all reservations) | Jay | - | https://prnt.sc/6Z8f0uVHTCc7 |
 | B5 | /api/bookings/filterRooms | POST | Added api for filtering available rooms based on room type and date range | Jay | https://prnt.sc/NVIeEQFWt8AI | https://prnt.sc/V2cZrWvOYM9x |
 | B6 | /api/bookings/bookingDetails/:id | GET | Select booking details (and associated reservations) for a specific booking id (for auto-input when editing) | Jay | - | https://prnt.sc/lgepj5Oymmpy |
+
+
+#### API Endpoint Guests:
+`http://localhost:8080/api/bookings`
+	
+| ID  | Endpoint            | HTTP method | Description                                       | Contributor | Request body/ Params         | Response                     |
+| --- | ------------------- | ----------- | ------------------------------------------------- | ----------- | ---------------------------- | ---------------------------- |
+| G1  | /api/guests         | GET         | Select all rooms for display                      | Casey       | -                            | https://prnt.sc/73jfVMPoLcDg |
+| G2  | /api/guests/create  | POST        | Create a new booking after adding rooms           | Casey       | https://prnt.sc/XTVOlSRxodA0 | https://prnt.sc/8g3JQWEmdcZe |
+| G3  | /api/guests/edit    | PUT         | Edit an existing booking                          | Casey       | https://prnt.sc/EAnWGAhUBLZQ | https://prnt.sc/esLs7Muuo0iE |
+| G4  | /api/guests/delete/ | DELETE      | Delete an existing booking (and all reservations) | Casey       | -                            | https://prnt.sc/6Z8f0uVHTCc7 |
 
 
