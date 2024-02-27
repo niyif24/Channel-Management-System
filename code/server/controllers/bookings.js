@@ -3,7 +3,8 @@ const getCurrentDateTime = require("../lib/currentDateTime");
 
 // Select all bookings for display
 const getAllBookings = async (req, res) => {
-  const sql = "SELECT * FROM booking";
+  const sql =
+    "SELECT booking_id, booking.guest_id, date_booking_made, channel, total_price, total_rooms_booked, booking.notes , first_name, last_name, phone_number FROM booking, guest WHERE booking.guest_id = guest.guest_id";
   await db.query(sql, (err, result) => {
     if (err) {
       res.status(500).json({ message: err.message });
@@ -221,8 +222,16 @@ const filterRooms = async (req, res) => {
   // select all rooms of the specified room type that the required check-in and check-out dates are not between the existing check-in and check-out dates
   // if reservation status is cancelled, it is considered available
   const sql =
-    "SELECT * FROM room WHERE room_type_id = ? AND room_id NOT IN (SELECT room_id FROM reservation WHERE reservation_status != " + "'cancelled'" + "AND (checkin_date BETWEEN ? AND ?) OR (checkout_date BETWEEN ? AND ?))";
-  const params = [roomTypeID, checkInDate, checkOutDate, checkInDate, checkOutDate];
+    "SELECT * FROM room WHERE room_type_id = ? AND room_id NOT IN (SELECT room_id FROM reservation WHERE reservation_status != " +
+    "'cancelled'" +
+    "AND (checkin_date BETWEEN ? AND ?) OR (checkout_date BETWEEN ? AND ?))";
+  const params = [
+    roomTypeID,
+    checkInDate,
+    checkOutDate,
+    checkInDate,
+    checkOutDate,
+  ];
 
   // Start a transaction
   // Start a transaction
@@ -251,7 +260,7 @@ const getBookingDetails = async (req, res) => {
 
   // select the booking details and all associated reservations
   const sql =
-    "SELECT * FROM booking, reservation WHERE booking.booking_id = ? AND reservation.booking_id = ?"
+    "SELECT * FROM booking, reservation WHERE booking.booking_id = ? AND reservation.booking_id = ?";
   const params = [bookingId, bookingId];
 
   // Start a transaction
@@ -282,7 +291,7 @@ const getBookingDetails = async (req, res) => {
             reservation_status: entry.reservation_status,
           };
         }),
-      }
+      };
       res.status(200).json(response);
     });
   } catch (error) {
