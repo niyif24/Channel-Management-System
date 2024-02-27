@@ -4,7 +4,7 @@ const getCurrentDateTime = require("../lib/currentDateTime");
 // Select all bookings for display
 const getAllBookings = async (req, res) => {
   const sql =
-    "SELECT booking_id, booking.guest_id, date_booking_made, channel, total_price, total_rooms_booked, booking.notes , first_name, last_name, phone_number FROM booking, guest WHERE booking.guest_id = guest.guest_id";
+    "SELECT booking_id, booking.guest_id, date_booking_made, channel, total_price, total_rooms_booked, booking.notes , first_name, last_name, phone_number, email_address FROM booking, guest WHERE booking.guest_id = guest.guest_id";
   await db.query(sql, (err, result) => {
     if (err) {
       res.status(500).json({ message: err.message });
