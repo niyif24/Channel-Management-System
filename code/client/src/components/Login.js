@@ -73,7 +73,7 @@ export default function Login() {
         }
       })
       .catch((err) => {
-        if (err.status === 401) {
+        if (err.response.status === 401) {
           toast.error("Invalid username or password");
           return;
         }
