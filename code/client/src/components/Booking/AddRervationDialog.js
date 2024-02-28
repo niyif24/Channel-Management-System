@@ -248,7 +248,7 @@ const AvailableRoomsRadioGroup = ({ selectedRoom, handleRoomChange, rooms }) => 
  * @returns {JSX.Element}
  * @constructor
  */
-export const AddRoomDialog = ({ open, handleClose, handleAddRoom }) => {
+export const AddRervationDialog = ({ open, handleClose, handleAddRoom }) => {
 
     const [roomToBeAdded, setRoomToBeAdded] = useState({});
     const [selectedRoom, setSelectedRoom] = useState('');
@@ -273,6 +273,7 @@ export const AddRoomDialog = ({ open, handleClose, handleAddRoom }) => {
     };
 
     // Handle the click event when the 'Add' button in the dialog is clicked
+    // TODO: More Frontend Restrictions
     const handleAddRoomClick = () => {
         if (Object.keys(roomToBeAdded).length === 0) {
             alert('Please select a room to add');
@@ -301,7 +302,7 @@ export const AddRoomDialog = ({ open, handleClose, handleAddRoom }) => {
                     <CloseIcon />
                 </IconButton>
                 <DialogTitle fontWeight="bold">
-                    Add Room
+                    Add Reservation
                 </DialogTitle>
                 <DialogContent>
                     <Grid container spacing={8}>
@@ -315,9 +316,14 @@ export const AddRoomDialog = ({ open, handleClose, handleAddRoom }) => {
                 </DialogContent>
                 <DialogActions>
                     <Button
+                        onClick={handleClose}
+                        color="primary"
+                    >
+                        Cancel
+                    </Button>
+                    <Button
                         onClick={handleAddRoomClick}
-                        startIcon={<QueueIcon />}
-                        variant={"outlined"}
+                        variant={"contained"}
                         color="primary"
                     >
                         Add
