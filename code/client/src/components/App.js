@@ -14,26 +14,36 @@ import { CreateGuest } from "./Guest/CreateGuest";
 import { AllBookings } from "./Guest/AllBookings";
 import Login from "./Login";
 import { Toaster } from "react-hot-toast";
-import { AuthProvider } from '../auth/AuthProvider';
+import { useAuth, AuthProvider } from "../auth/AuthProvider.js";
+import { Navigate } from "react-router-dom";
 
 export const AppRoutes = () => {
+  const { isAuthenticated } = useAuth();
+
   return (
     <Routes>
-      <Route exact path="/" element={<Dashboard />} />
-      <Route exact path="/login" element={<Login />} />
-      <Route exact path="/dashboard" element={<Dashboard />} />
-      <Route exact path="/calendar" element={<Calendar />} />
-      <Route exact path="/booking" element={<Booking />} />
-      <Route exact path="/room" element={<Room />} />
-      <Route exact path="/guest" element={<Guest />} />
-      <Route exact path="/room/createroom" element={<CreateRoom />} />
-      <Route exact path="/room/viewroom" element={<ViewRoom />} />
-      <Route exact path="/CreateBooking" element={<CreateBooking />} />
-      <Route exact path="/NewBooking" element={<NewBooking />} />
-      <Route exact path="/guest/edit-guest" element={<EditGuest />} />
-      <Route exact path="/guest/view-guest" element={<ViewGuest />} />
-      <Route exact path="/guest/create-guest" element={<CreateGuest />} />
-      <Route exact path="/guest/all-bookings" element={<AllBookings />} />
+      {isAuthenticated ? (
+        <>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/login" element={<Navigate to="/dashboard" />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/calendar" element={<Calendar />} />
+          <Route path="/booking" element={<Booking />} />
+          <Route path="/room" element={<Room />} />
+          <Route path="/guest" element={<Guest />} />
+          <Route path="/room/createroom" element={<CreateRoom />} />
+          <Route path="/room/viewroom" element={<ViewRoom />} />
+          <Route path="/CreateBooking" element={<CreateBooking />} />
+          <Route path="/NewBooking" element={<NewBooking />} />
+          <Route path="/guest/edit-guest" element={<EditGuest />} />
+          <Route path="/guest/view-guest" element={<ViewGuest />} />
+          <Route path="/guest/create-guest" element={<CreateGuest />} />
+          <Route path="/guest/all-bookings" element={<AllBookings />} />
+        </>
+      ) : (
+        <Route path="*" element={<Navigate to="/login" />} />
+      )}
+      <Route path="/login" element={<Login />} />
     </Routes>
   );
 };

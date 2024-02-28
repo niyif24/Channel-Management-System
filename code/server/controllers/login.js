@@ -33,4 +33,14 @@ const getSession = (req, res) => {
   }
 };
 
-module.exports = { loginImpl, getSession };
+const logOutImpl = (req, res) => {
+  req.session.destroy((err) => {
+    if (err) {
+      res.status(500).json({ message: err.message });
+      return;
+    }
+    res.status(200).json({ message: "Logged out" });
+  });
+};
+
+module.exports = { loginImpl, getSession, logOutImpl };

@@ -14,8 +14,9 @@ import logo from "../logo.png";
 import "../styles/layout.css";
 import serverUrl from "../config/host";
 import axios from "axios";
-import toast, { Toaster } from "react-hot-toast";
-import { useEffect } from "react";
+import toast from "react-hot-toast";
+import { useAuth } from "../auth/AuthProvider";
+
 
 function Copyright(props) {
   return (
@@ -35,11 +36,24 @@ function Copyright(props) {
   );
 }
 
-// TODO remove, this demo shouldn't need to reset the theme.
-
 const defaultTheme = createTheme();
 
 export default function Login() {
+  const { isAuthenticated } = useAuth();
+
+  // If the user is already authenticated, redirect them to the dashboard
+  // useEffect(() => {
+  //   console.log(isAuthenticated);
+  //   redirect();
+  // });
+
+  // const redirect = () => {
+  //   if (isAuthenticated) {
+  //     console.log("redirect");
+  //     return <Navigate to="/dashboard" replace />;
+  //   }
+  // };
+
   const handleSubmit = (event) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
@@ -59,7 +73,7 @@ export default function Login() {
         }
       })
       .catch((err) => {
-        if(err.status === 401){
+        if (err.status === 401) {
           toast.error("Invalid username or password");
           return;
         }
