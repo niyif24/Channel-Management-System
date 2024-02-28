@@ -12,6 +12,10 @@ import Typography from "@mui/material/Typography";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import logo from "../logo.png";
 import "../styles/layout.css";
+import serverUrl from "../config/host";
+import axios from "axios";
+import toast, { Toaster } from "react-hot-toast";
+import { useEffect } from "react";
 
 function Copyright(props) {
   return (
@@ -39,10 +43,27 @@ export default function Login() {
   const handleSubmit = (event) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    console.log({
+
+    const reqBody = {
       username: data.get("username"),
       password: data.get("password"),
-    });
+    };
+
+    axios
+      .post("http://" + serverUrl + ":8080/api/login", reqBody)
+      .then((res) => {
+        console.log(res);
+
+        if (res.status === 200) {
+          window.location.href = "/dashboard";
+        }
+      })
+      .catch((err) => {
+        if(err.status === 401){
+          toast.error("Invalid username or password");
+          return;
+        }
+      });
   };
 
   return (

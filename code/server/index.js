@@ -3,6 +3,8 @@ const cors = require("cors");
 const bodyParser = require("body-parser"); // For Form Posts
 const dotenv = require("dotenv");
 const db = require("./config/db");
+const session = require("express-session");
+const cookieParser = require("cookie-parser");
 
 // server setup
 const app = express();
@@ -12,26 +14,39 @@ dotenv.config();
 // Middleware
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: false }));
-
 const corsOptions = {
-  origin: "*",
-  credential: true,
+  origin: ["http://localhost:3000", "http://13.53.104.44:3000/"],
+  credentials: true,
   optionSuccessStatus: 200, // return status for success
 };
 app.use(cors(corsOptions));
+app.use(cookieParser());
+app.use(
+  session({
+    key: "userId",
+    secret: "REMOVED",
+    resave: false,
+    saveUnititialized: false,
+    cookie: {
+      expires: 60 * 60 * 4 * 1000, // expire in 4 hours
+    },
+  })
+);
 
 const testsRoutes = require("./routes/tests");
 const bookingsRoutes = require("./routes/bookings");
-const reservationRoutes =  require("./routes/reservations.js");
+const reservationRoutes = require("./routes/reservations.js");
 const roomRoutes = require("./routes/rooms.js");
 const guestsRoutes = require("./routes/guests");
+const loginRoutes = require("./routes/login");
 
 app.use("/api/tests", testsRoutes);
-app.use('/api/reservations', reservationRoutes);
-app.use('/api/rooms', roomRoutes);
+app.use("/api/reservations", reservationRoutes);
+app.use("/api/rooms", roomRoutes);
 app.use("/api/bookings", bookingsRoutes);
 app.use("/api/rooms", roomRoutes);
 app.use("/api/guests", guestsRoutes);
+app.use("/api/login", loginRoutes);
 
 // Connect to the database
 db.connect((err) => {

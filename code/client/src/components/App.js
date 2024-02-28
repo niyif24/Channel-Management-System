@@ -13,6 +13,8 @@ import { ViewGuest } from "./Guest/ViewGuest";
 import { CreateGuest } from "./Guest/CreateGuest";
 import { AllBookings } from "./Guest/AllBookings";
 import Login from "./Login";
+import { Toaster } from "react-hot-toast";
+import { AuthProvider } from '../auth/AuthProvider';
 
 export const AppRoutes = () => {
   return (
@@ -39,7 +41,10 @@ export const AppRoutes = () => {
 function App() {
   return (
     <BrowserRouter>
-      <AppRoutes />
+      <Toaster />
+      <AuthProvider>
+        <AppRoutes />
+      </AuthProvider>
     </BrowserRouter>
   );
 }

@@ -114,7 +114,6 @@ export function Dashboard() {
     const [message, setMessage] = useState("");
 
     const getQuote = () => {
-      console.log("Fetching quote...");
       axios
         .get("http://" + serverUrl + ":8080/api/tests")
         .then((res) => {
@@ -129,7 +128,6 @@ export function Dashboard() {
         });
     };
 
-    console.log("Message from backend: " + message); 
     useEffect(() => {
       getQuote();
     }, []);
