@@ -1,6 +1,6 @@
 # Backend API documentation
 
-Author: Jia Chau, Casey Cramp
+Author: Jia Chau, Casey Cramp, Oluniyi Fakoyede
 
 This document is intended specify clearly each API endpoint and their respective use cases.
 
@@ -40,6 +40,31 @@ All endpoints URL must be prefixed with the host IP and the port number, i.e. 80
 | RO3 | /api/rooms/create | POST | Create new room | Marquese | https://prnt.sc/c6tRagLfFcqE | https://prnt.sc/qLMS9Z_68dI5 |
 | RO4 | /api/rooms/edit | PUT | Edit room details based on room id | Marquese | https://prnt.sc/-xqpvB0-ANb5 | https://prnt.sc/-LL8LFM1woGY |
 | RO5 | /api/rooms/delete/:id | DELETE | Delete room based on room id | Marquese | https://prnt.sc/wzGWqYean8tq | https://prnt.sc/EeuZqZcFql1H |
+#### API Endpoint Reservations:
+`http://localhost:8080/api/reservations`
+
+| ID  | Endpoint                             | HTTP method | Description                                                                    | Contributor | Request body/ Params | Response |
+|-----|--------------------------------------|-------------|--------------------------------------------------------------------------------|-------------|----------------------|----------|
+| RE1 | /api/reservations/:id                | GET         | Select all reservations for a specific room id                                 | Niyi        | -                    |          |
+| RE2 | /api/reservations/:id/:date          | GET         | Select all reservations for a specific room id and date                        | Niyi        | -                    |          |
+| RE3 | /api/reservations/bookingDetails/:id | GET         | Select booking details (and associated reservations) for a specific booking id | Niyi        | -                    |          |
+
+#### API Endpoint Rooms:
+`http://localhost:8080/api/rooms`
+
+| ID  | Endpoint                   | HTTP method | Description          | Contributor | Request body/ Params | Response                     |
+|-----|----------------------------|-------------|----------------------|-------------|----------------------|------------------------------|
+| RO1 | /api/rooms/roomType/create | GET         | Create new room type | Niyi        | -                    | https://prnt.sc/wg8JxXj05i-L |
+
+
+
+
+
+
+
+
+
+
 
 **General Notes:** 
 - for `G1` no input body request required. API call returns all from database.

@@ -1,5 +1,5 @@
 import {Layout} from "../Layout";
-import {Button} from "@mui/material";
+import {Button, Typography} from "@mui/material";
 import React from "react";
 import {useNavigate} from "react-router-dom";
 
@@ -11,12 +11,16 @@ export function ViewGuest() {
 
     return (
         <Layout>
-            <h1>View Guest</h1>
+            <div className={"content"}>
+                <Typography variant="h4" fontWeight="bold" style={{margin:'25px 0px 25px 0px'}}>
+                    View Guest
+                </Typography>
 
-            <Button className="tab" variant="outlined"
-                    onClick={() => handleNavigation('/guest/all-bookings')}>All Bookings</Button>
-            <Button className="tab" variant="outlined"
-                    onClick={() => handleNavigation('/guest/edit-guest')}>Edit Guest</Button>
+                <Button className="tab" variant="outlined"
+                        onClick={() => handleNavigation('/guest/all-bookings')}>All Bookings</Button>
+                <Button className="tab" variant="outlined"
+                        onClick={() => handleNavigation('/guest/edit-guest')}>Edit Guest</Button>
+            </div>
         </Layout>
     )
 }

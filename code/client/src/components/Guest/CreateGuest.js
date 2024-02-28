@@ -1,9 +1,14 @@
 import {Layout} from "../Layout";
+import {Typography} from "@mui/material";
 
 export function CreateGuest() {
     return (
         <Layout>
-            <h1>Create Guest</h1>
+            <div className={"content"}>
+                <Typography variant="h4" fontWeight="bold" style={{margin:'25px 0px 25px 0px'}}>
+                    Create Guest
+                </Typography>
+            </div>
         </Layout>
     )
 }
