@@ -32,7 +32,6 @@ import serverUrl from "../../config/host";
 
 const dataColumns: GridColDef[] = [
     {field: 'bookingId', headerName: 'Booking ID', width: 150},
-    {field: 'guestId', headerName: 'Guest ID', width: 150},
     {field: 'dateBookingMade', headerName: 'Date Booking Made', width: 300},
     { field: 'name', headerName: 'Name', width: 150 },
     { field: 'telephone', headerName: 'Telephone', width: 150 },
@@ -84,7 +83,9 @@ export function Booking() {
                     const transformedData = res.data.map(booking => ({
                         id: booking.booking_id, // Add an 'id' property based on 'booking_id'\
                         bookingId: booking.booking_id,
-                        guestId: booking.guest_id,
+                        name: booking.first_name +" "+ booking.last_name,
+                        telephone: booking.phone_number,
+                        email: booking.email_address,
                         dateBookingMade: booking.date_booking_made,
                         channel: booking.channel,
                     }));
