@@ -138,7 +138,7 @@ export function Booking() {
                             </MenuItem>
                         ))}
                     </Select>
-                </FormControlp
+                </FormControl>
 
                 {/* Updated date option */}
                 <FormControl sx={{
