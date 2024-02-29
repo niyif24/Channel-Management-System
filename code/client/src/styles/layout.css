@@ -1,6 +1,6 @@
 .App {
-    background-color: #e8e8e8; /* Light grey background */
-    height: 100vh; /* Make the app fill the whole viewport height */
+    background-color: #f9f9ff; /* Light grey background */
+    height: 100%; /* Make the app fill the whole viewport height */
 }
 .Head {
     background-color: #e8e8e8;
@@ -10,6 +10,7 @@
     font-family: Arial, sans-serif; /* Use Arial font for the header text */
 }
 .HeadBar {
+    /*background: white;*/
     display: flex;
     flex-direction: row;
     justify-content: start;
@@ -54,13 +55,14 @@
 }
 
 .Sidebar {
-    width: 150px; /* Set width - all content is displayed */
+    min-width: 200px; /* Set width - all content is displayed */
     background-color: white;
-    border-radius: 15px;
+    border-radius: 8px;
     margin-right: 10px;
     margin-bottom: 2px;
     display: flex;
     flex-direction: column;
+    height: 100vh;
     justify-content: space-between;
 }
 
@@ -68,8 +70,9 @@
     width: calc(100vw - 230px);
     flex: 1; /* Fill the remaining space */
     background-color: white;
-    border-radius: 15px;
+    border-radius: 8px;
     margin-bottom: 2px;
+    height: 100vh;
     padding: 20px;
     display: flex;
     flex-direction: column;
