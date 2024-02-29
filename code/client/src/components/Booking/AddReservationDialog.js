@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {
     Box,
     Button,
@@ -23,30 +23,31 @@ import {LocalizationProvider} from "@mui/x-date-pickers";
 import {AdapterDayjs} from "@mui/x-date-pickers/AdapterDayjs";
 import {DatePicker} from "@mui/x-date-pickers/DatePicker";
 import CloseIcon from "@mui/icons-material/Close";
-import QueueIcon from "@mui/icons-material/Queue";
+import axios, {get} from "axios";
+import serverUrl from "../../config/host";
 
-/**
- * This is a dummy data for the rooms.
- * TODO: Data fetch from an API
- *
- * @type {[{price: number, channel: string, id: number, floor: string, type: string, room: string, status: string},{price: number, channel: string, id: number, floor: string, type: string, room: string, status: string},{price: number, channel: string, id: number, floor: string, type: string, room: string, status: string},{price: number, channel: string, id: number, floor: string, type: string, room: string, status: string},{price: number, channel: string, id: number, floor: string, type: string, room: string, status: string},null,null,null,null,null,null,null,null,null]}
- */
-const dummyRows = [
-    { id: 1, room: '1A', floor: '1', status: '0', type: 'Single', channel: 'Booking.com', price: 50 },
-    { id: 2, room: '2B', floor: '2', status: '1', type: 'Double', channel: 'Airbnb', price: 80 },
-    { id: 3, room: '3A', floor: '3', status: '0', type: 'Double', channel: 'Airbnb', price: 80 },
-    { id: 4, room: '3B', floor: '3', status: '1', type: 'Family', channel: 'Airbnb', price: 120 },
-    { id: 5, room: '3C', floor: '3', status: '1', type: 'Family', channel: 'Booking.com', price: 110 },
-    { id: 6, room: '3D', floor: '3', status: '1', type: 'Family', channel: 'Airbnb', price: 120 },
-    { id: 7, room: '3E', floor: '3', status: '1', type: 'Family', channel: 'Airbnb', price: 120 },
-    { id: 8, room: '1B', floor: '1', status: '1', type: 'Single', channel: 'Booking.com', price: 50 },
-    { id: 9, room: '2C', floor: '2', status: '1', type: 'Double', channel: 'Airbnb', price: 80 },
-    { id: 10, room: '3F', floor: '3', status: '1', type: 'Double', channel: 'Airbnb', price: 80 },
-    { id: 11, room: '3G', floor: '3', status: '2', type: 'Family', channel: 'Airbnb', price: 120 },
-    { id: 12, room: '3H', floor: '3', status: '2', type: 'Family', channel: 'Booking.com', price: 110 },
-    { id: 13, room: '3I', floor: '3', status: '2', type: 'Family', channel: 'Airbnb', price: 120 },
-    { id: 14, room: '3J', floor: '3', status: '2', type: 'Family', channel: 'Airbnb', price: 120 },
-];
+// /**
+//  * This is a dummy data for the rooms.
+//  * TODO: Data fetch from an API
+//  *
+//  * @type {[{price: number, channel: string, id: number, floor: string, type: string, room: string, status: string},{price: number, channel: string, id: number, floor: string, type: string, room: string, status: string},{price: number, channel: string, id: number, floor: string, type: string, room: string, status: string},{price: number, channel: string, id: number, floor: string, type: string, room: string, status: string},{price: number, channel: string, id: number, floor: string, type: string, room: string, status: string},null,null,null,null,null,null,null,null,null]}
+//  */
+// const dummyRows = [
+//     { id: 1, room: '1A', floor: '1', status: '0', type: 'Single', channel: 'Booking.com', price: 50 },
+//     { id: 2, room: '2B', floor: '2', status: '1', type: 'Double', channel: 'Airbnb', price: 80 },
+//     { id: 3, room: '3A', floor: '3', status: '0', type: 'Double', channel: 'Airbnb', price: 80 },
+//     { id: 4, room: '3B', floor: '3', status: '1', type: 'Family', channel: 'Airbnb', price: 120 },
+//     { id: 5, room: '3C', floor: '3', status: '1', type: 'Family', channel: 'Booking.com', price: 110 },
+//     { id: 6, room: '3D', floor: '3', status: '1', type: 'Family', channel: 'Airbnb', price: 120 },
+//     { id: 7, room: '3E', floor: '3', status: '1', type: 'Family', channel: 'Airbnb', price: 120 },
+//     { id: 8, room: '1B', floor: '1', status: '1', type: 'Single', channel: 'Booking.com', price: 50 },
+//     { id: 9, room: '2C', floor: '2', status: '1', type: 'Double', channel: 'Airbnb', price: 80 },
+//     { id: 10, room: '3F', floor: '3', status: '1', type: 'Double', channel: 'Airbnb', price: 80 },
+//     { id: 11, room: '3G', floor: '3', status: '2', type: 'Family', channel: 'Airbnb', price: 120 },
+//     { id: 12, room: '3H', floor: '3', status: '2', type: 'Family', channel: 'Booking.com', price: 110 },
+//     { id: 13, room: '3I', floor: '3', status: '2', type: 'Family', channel: 'Airbnb', price: 120 },
+//     { id: 14, room: '3J', floor: '3', status: '2', type: 'Family', channel: 'Airbnb', price: 120 },
+// ];
 
 /**
  * Text field for Room ID in the filter component
@@ -111,29 +112,22 @@ const FloorSelect = () => {
  * @constructor
  */
 const RoomTypeSelect = () => {
-    const [roomType, setRoomType] = React.useState('');
-
-    const handleChange = (event) => {
-        setRoomType(event.target.value);
-    };
-
     return (
         <FormControl fullWidth>
             <InputLabel id="room-type-select-label">Room Type</InputLabel>
             <Select
                 labelId="room-type-select-label"
                 id="room-type-select"
-                value={roomType}
                 label="Room Type"
-                onChange={handleChange}
             >
-                <MenuItem value="">
-                    <em>None</em>
-                </MenuItem>
-                <MenuItem value={0}>Single</MenuItem>
-                <MenuItem value={1}>Double</MenuItem>
-                <MenuItem value={2}>Twin</MenuItem>
-                <MenuItem value={3}>Family</MenuItem>
+                {/*<MenuItem value="">*/}
+                {/*    <em>None</em>*/}
+                {/*</MenuItem>*/}
+                {/*TODO: Fetch room types from the server*/}
+                <MenuItem value={0}>Type 0</MenuItem>
+                <MenuItem value={1}>Type 1</MenuItem>
+                <MenuItem value={2}>Type 2</MenuItem>
+                <MenuItem value={3}>Type 3</MenuItem>
             </Select>
         </FormControl>
     );
@@ -187,24 +181,36 @@ const DatePickers = ({ dateIn, handleDateInChange, dateOut, handleDateOutChange 
  * @param handleDateInChange
  * @param dateOut
  * @param handleDateOutChange
+ * @param getAvailableRooms
+ * @param getAvailableRooms
  * @returns {JSX.Element}
  * @constructor
  */
-const FilterComponent = ({ dateIn, handleDateInChange, dateOut, handleDateOutChange }) => {
+const FilterComponent = ({
+                             dateIn,
+                             handleDateInChange,
+                             dateOut,
+                             handleDateOutChange,
+                             getAvailableRooms,
+                         }) => {
     return (
         <Paper style={{padding: '20px'}}>
             <Box style={{marginTop: '10px'}}>
-                <RoomIdTextField />
+                <RoomIdTextField/>
             </Box>
             <Box style={{marginTop: '10px'}}>
-                <FloorSelect />
+                <FloorSelect/>
             </Box>
             <Box style={{marginTop: '10px'}}>
-                <RoomTypeSelect />
+                <RoomTypeSelect/>
             </Box>
             <Box>
-                <DatePickers dateIn={dateIn} handleDateInChange={handleDateInChange} dateOut={dateOut} handleDateOutChange={handleDateOutChange} />
+                <DatePickers dateIn={dateIn} handleDateInChange={handleDateInChange} dateOut={dateOut}
+                             handleDateOutChange={handleDateOutChange}/>
             </Box>
+            <Button onClick={getAvailableRooms}>
+                Search Available Rooms
+            </Button>
         </Paper>
     );
 }
@@ -230,10 +236,10 @@ const AvailableRoomsRadioGroup = ({ selectedRoom, handleRoomChange, rooms }) => 
             >
                 {rooms.map(room => (
                     <FormControlLabel
-                        key={room.id}
-                        value={room.id.toString()}
-                        control={<Radio />}
-                        label={`${room.room} - Floor ${room.floor} (${room.type})`}
+                        key={room.roomId}
+                        value={room.roomId.toString()}
+                        control={<Radio/>}
+                        label={`Room ${room.roomId} - Floor ${room.floor} (${room.type})`}
                     />
                 ))}
             </RadioGroup>
@@ -248,7 +254,7 @@ const AvailableRoomsRadioGroup = ({ selectedRoom, handleRoomChange, rooms }) => 
  * @returns {JSX.Element}
  * @constructor
  */
-export const AddRervationDialog = ({ open, handleClose, handleAddRoom }) => {
+export const AddReservationDialog = ({open, handleClose, handleAddRoom}) => {
 
     const [roomToBeAdded, setRoomToBeAdded] = useState({});
     const [selectedRoom, setSelectedRoom] = useState('');
@@ -258,7 +264,7 @@ export const AddRervationDialog = ({ open, handleClose, handleAddRoom }) => {
     // Handle the change when a room from 'Available Rooms' is selected
     const handleRoomChange = (event) => {
         setSelectedRoom(event.target.value);
-        const selectedRoomData = dummyRows.find(room => room.id.toString() === event.target.value);
+        const selectedRoomData = rooms.find(room => room.roomId.toString() === event.target.value);
         setRoomToBeAdded(selectedRoomData);
     };
 
@@ -295,24 +301,58 @@ export const AddRervationDialog = ({ open, handleClose, handleAddRoom }) => {
         handleAddRoom(roomWithDates);
     };
 
+    const [rooms, setRooms] = useState([]);
+    const getAvailableRooms = () => {
+        console.log("Fetching Available Rooms...");
+        console.log({
+            roomTypeID: 1,
+            dateIn: dateIn.format('YYYY-MM-DD'),
+            dateOut: dateOut.format('YYYY-MM-DD'),
+        });
+        axios
+            .post("http://" + serverUrl + ":8080/api/bookings/filterRooms", {
+                roomTypeID: 1,
+                dateIn: dateIn.format('YYYY-MM-DD'),
+                dateOut: dateOut.format('YYYY-MM-DD'),
+            })
+            .then((res) => {
+                if (res.data && Array.isArray(res.data)) {
+                    console.log(res.data);
+                    const transformedData = res.data.map(row => ({
+                        roomId: row.room_id,
+                        type: row.room_type_id,
+                        price: row.price_per_night,
+                        status: row.room_status,
+                        floor: row.floor,
+                    }));
+                    setRooms(transformedData);
+                } else {
+                    console.error('Unexpected response structure:', res.data);
+                    setRooms([]);
+                }
+            })
+            .catch((err) => {
+                console.log(err);
+            });
+    };
+
     return (
         <Dialog open={open} onClose={handleClose} style={{padding: '10px'}} maxWidth={"md"}>
             <Box style={{padding: '15px'}}>
-                <IconButton aria-label="close" onClick={handleClose} style={{ position: 'absolute', top: '10px', right: '10px' }}>
-                    <CloseIcon />
+                <IconButton aria-label="close" onClick={handleClose}
+                            style={{position: 'absolute', top: '10px', right: '10px'}}>
+                    <CloseIcon/>
                 </IconButton>
                 <DialogTitle fontWeight="bold">
                     Add Reservation
                 </DialogTitle>
                 <DialogContent>
-                    <Grid container spacing={8}>
-                        <Grid item xs={4}>
-                            <FilterComponent dateIn={dateIn} handleDateInChange={handleDateInChange} dateOut={dateOut} handleDateOutChange={handleDateOutChange} />
-                        </Grid>
-                        <Grid item xs={8}>
-                            <AvailableRoomsRadioGroup selectedRoom={selectedRoom} handleRoomChange={handleRoomChange} rooms={dummyRows} />
-                        </Grid>
-                    </Grid>
+                    <FilterComponent dateIn={dateIn} handleDateInChange={handleDateInChange}
+                                     dateOut={dateOut} handleDateOutChange={handleDateOutChange}
+                                     getAvailableRooms={getAvailableRooms}
+                    />
+                    <AvailableRoomsRadioGroup selectedRoom={selectedRoom} handleRoomChange={handleRoomChange}
+                                              rooms={rooms}/>
                 </DialogContent>
                 <DialogActions>
                     <Button

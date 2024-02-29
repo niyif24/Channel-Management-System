@@ -28,13 +28,13 @@ import PersonAddIcon from '@mui/icons-material/PersonAdd';
 import DeleteIcon from "@mui/icons-material/Delete";
 import EditIcon from "@mui/icons-material/Edit";
 import ArrowBackIcon from '@mui/icons-material/ArrowBackIosRounded';
-import {AddRervationDialog} from "./AddRervationDialog";
+import {AddReservationDialog} from "./AddReservationDialog";
 import axios from "axios";
 import serverUrl from "../../config/host";
 
 
 // Sample request body for creating a booking
-// const requestBody = {
+// const requestBodyTest = {
 //     newBooking: true, // or false, depending on the scenario
 //     // Include other properties as required by your API
 //     rooms: [
@@ -49,7 +49,7 @@ import serverUrl from "../../config/host";
 //             checkOutDate: "2024-03-04",
 //         }
 //     ],
-//     guestId: 11, // Sample data, replace with actual guest ID
+//     guestId: 12, // Sample data, replace with actual guest ID
 //     channel: "Shopify",
 //     notes: "Room with volcano scenery",
 //     // If it's not a new booking, you would also include bookingId here
@@ -60,7 +60,7 @@ export function CreateBooking() {
     const [reservation, setReservation] = useState([]);
     const [requestBody, setRequestBody] = useState({
         newBooking: true,
-        guestId: undefined,
+        guestId: 11, // Sample data, replace with actual guest ID when the attach guest feature is implemented
         rooms: [],
         channel: "Reception",
         notes: "",
@@ -83,7 +83,7 @@ export function CreateBooking() {
     const handleAddReservation = (row) => {
         // This Data will be used to display the rooms in the table
         setReservation(prevData => [...prevData, {
-            id: row.id,
+            id: row.roomId,
             floor: row.floor,
             type: row.type,
             checkInDate: row.checkInDate,
@@ -98,12 +98,14 @@ export function CreateBooking() {
             rooms: [
                 ...prevState.rooms, // Spread the existing rooms array to retain existing room data
                 {
-                    roomId: row.id,
+                    roomId: row.roomId,
                     checkInDate: row.checkInDate,
                     checkOutDate: row.checkOutDate,
                 }
             ]
         }));
+        console.log("Create Booking...");
+        console.log(requestBody);
         setOpen(false);
     };
 
@@ -180,7 +182,8 @@ export function CreateBooking() {
                                             </Button>
                                         </InputAdornment>
                                     }
-                                    label="John Roe"
+                                    defaultValue={"Jane Roe"}
+                                    label="Guest Name"
                                     disabled={true}
                                 />
                             </FormControl>
@@ -239,7 +242,7 @@ export function CreateBooking() {
                         </FormControl>
                     </Grid>
                 </Grid>
-                <AddRervationDialog open={open} handleClose={handleCloseDialog} handleAddRoom={handleAddReservation} />
+                <AddReservationDialog open={open} handleClose={handleCloseDialog} handleAddRoom={handleAddReservation} />
             </div>
         </Layout>
     );
