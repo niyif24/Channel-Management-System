@@ -4,10 +4,12 @@ import dayjs from 'dayjs';
 import {
     Button,
     FormControl,
-    Grid, IconButton,
+    Grid,
+    IconButton,
     InputAdornment,
     InputLabel,
-    MenuItem, OutlinedInput,
+    MenuItem,
+    OutlinedInput,
     Select,
     Table,
     TableBody,
@@ -150,21 +152,26 @@ export function CreateBooking() {
         navigate('/booking');
     };
 
+    const handleBack = () => {
+        navigate('/booking');
+    };
+
     return (
         <Layout>
             <div style={{margin: '0 20px 20px 20px' }}>
                 <div style={{display: 'flex', flexDirection: 'row', margin:'20px 0px 20px 0px'}}>
                     <IconButton
-                        variant={"outlined"}
+                        variant="outlined"
+                        onClick={handleBack}
                     >
-                        <ArrowBackIcon />
+                        <ArrowBackIcon /> {/* This is the icon for the back button */}
                     </IconButton>
                     <Typography variant="h4" fontWeight="bold">
                         Create Booking
                     </Typography>
                 </div>
 
-                <Button variant={"contained"} color={"primary"} onClick={handleSaveClick} startIcon={<SaveIcon />} style={{marginBottom: '10px'}}>
+                <Button variant={"contained"} color={"primary"} onClick={handleSaveClick} startIcon={<SaveIcon />} style={{marginBottom: '20px'}}>
                     Save
                 </Button>
 
