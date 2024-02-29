@@ -21,13 +21,15 @@
 /* Hover Style */
 .nav-tab:hover {
     background-color: #DDDEEB; /* Lighter grey on hover */
-    color: black; /* Keep text black */
     /* If you want a hover effect for the border, you can add it here */
 }
 
 /* Active Style */
 .nav-tab.active {
+    display: flex; /* Use flexbox for alignment */
     background-color: #D1E4FC; /* White background for active tab */
-    color: black; /* Black text for active tab */
-; /* Blue left border for active tab */
+}
+
+.nav-tab.active:hover {
+    background-color: #D1E4FC; /* White background for active tab */
 }

@@ -4,7 +4,7 @@ import "../styles/layout.css";
 import { useState, useEffect } from "react";
 import {Button, Drawer, FormControl, IconButton, useMediaQuery} from "@mui/material";
 import MenuRoundedIcon from '@mui/icons-material/MenuRounded';
-import CloseIcon from "@mui/icons-material/Close";
+import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 
 export function Layout({ children }) {
     const [isSidebarVisible, setIsSidebarVisible] = useState(true);
@@ -14,15 +14,14 @@ export function Layout({ children }) {
         setIsSidebarVisible(!isSidebarVisible);
     };
 
-    /**
-     * Optional： Effect to show sidebar if screen is not small
-     */
+    useEffect(() => {
+        if (isSmallScreen && isSidebarVisible) {
+            setIsSidebarVisible(false);
+        } else if (!isSmallScreen && !isSidebarVisible) {
+            setIsSidebarVisible(true);
+        }
+    }, [isSmallScreen]);
 
-    // useEffect(() => {
-    //     if (!isSmallScreen) {
-    //         setIsSidebarVisible(true);
-    //     }
-    // }, [isSmallScreen]);
 
     return (
         <div className="App">
@@ -43,16 +42,16 @@ export function Layout({ children }) {
                         open={isSidebarVisible}
                         onClose={toggleSidebar}
                         variant="temporary"
-                        // ModalProps={{
-                        //     keepMounted: true, // Better open performance on mobile.
-                        // }}
+                        ModalProps={{
+                            keepMounted: true, // Better open performance on mobile.
+                        }}
+                        transitionDuration={0}
                         sx={{
-                            width: '300px', // This sets the Drawer's width to 100% of the viewport width
-                            '& .MuiDrawer-paper': { width: '300px', boxSizing: 'border-box' }, // This targets the inner Paper component
+                            '& .MuiDrawer-paper': { width: '100%', boxSizing: 'border-box' }, // This targets the inner Paper component
                         }}
                     >
                         <Button onClick = {toggleSidebar}>
-                            <MenuRoundedIcon />
+                            <CloseRoundedIcon />
                         </Button>
                         <Sidebar />
                     </Drawer>
