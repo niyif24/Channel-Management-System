@@ -33,6 +33,7 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBackIosRounded';
 import {AddReservationDialog} from "./AddReservationDialog";
 import axios from "axios";
 import serverUrl from "../../config/host";
+import toast from "react-hot-toast";
 
 
 // Sample request body for creating a booking
@@ -62,9 +63,9 @@ export function CreateBooking() {
     const [reservation, setReservation] = useState([]);
     const [requestBody, setRequestBody] = useState({
         newBooking: true,
-        guestId: 11, // Sample data, replace with actual guest ID when the attach guest feature is implemented
+        guestId: undefined, // Sample data, replace with actual guest ID when the attach guest feature is implemented
         rooms: [],
-        channel: "Reception",
+        channel: "",
         notes: "",
     });
 
@@ -136,6 +137,21 @@ export function CreateBooking() {
 
     const handleSaveClick = () => {
         // TODO: If the guest is not attached, show an error message
+        if (requestBody.guestId === undefined) {
+            // Show an error message
+            toast.error("Please attach a guest to the booking.");
+            return;
+        }
+        if (requestBody.rooms.length === 0) {
+            // Show an error message
+            toast.error("Please add a room to the booking.");
+            return;
+        }
+        if (requestBody.channel === "") {
+            // Show an error message
+            toast.error("Please select a channel for the booking.");
+            return;
+        }
         // Make a POST request to the backend to create a new booking
         console.log("Posting...");
         console.log(requestBody);
@@ -209,7 +225,7 @@ export function CreateBooking() {
                                 <InputLabel id="source-label">Channel</InputLabel>
                                 <Select
                                     label="Channel"
-                                    defaultValue="AirBnb"
+                                    defaultValue={requestBody.channel}
                                     onChange={handleUpdateChannel}
                                 >
                                     <MenuItem value={"AirBnb"}>AirBnb</MenuItem>
