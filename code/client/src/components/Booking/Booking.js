@@ -23,7 +23,6 @@ import {DatePicker} from "@mui/x-date-pickers/DatePicker";
 import SearchIcon from "@mui/icons-material/Search";
 import axios from "axios";
 import serverUrl from "../../config/host";
-import PopupWindow from "../Booking/DeletePopUp";
 
 /**
  * The `main` function for booking search
@@ -32,7 +31,7 @@ import PopupWindow from "../Booking/DeletePopUp";
  * @constructor
  */
 export function Booking() {
-    const [openPopup, setOpenPopup] = useState(false);
+    const [open, setOpenPopup] = useState(false);
     const navigate = useNavigate();
     const [dataRows, setDataRows] = useState([]); // Step 2
     // Define dummy data for the source dropdown
@@ -105,10 +104,11 @@ export function Booking() {
         <Layout>
             {/* Create text boxes and dropdowns for each field */}
             <div style={{ margin: '0 20px 20px 20px' }}>
-                <PopupWindow>
-                    open = {openPopup}
-                    setOpen = {setOpenPopup()}
-                </PopupWindow>
+                <Dialog
+                    open={open}>
+                    <DialogTitle>{"Confirm deletion of record"}</DialogTitle>
+                    <DialogContent>Do you want to permanently delete .. </DialogContent>
+                </Dialog>
                 <Typography variant="h4" fontWeight="bold" style={{margin:'25px 0px 25px 0px'}}>
                     Booking Search
                 </Typography>
