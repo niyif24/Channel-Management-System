@@ -1,4 +1,5 @@
 const db = require("../config/db");
+const { io } = require("../index"); // Import io object
 const getCurrentDateTime = require("../lib/currentDateTime");
 
 // Select all bookings for display
@@ -304,6 +305,19 @@ const getBookingDetails = async (req, res) => {
   }
 };
 
+// simulating new bookings from external platforms, e.g. AirBnB, Booking.com, etc.
+const processBookingRequest = async (req, res, socket) => {
+  const { socketModule } = req;
+
+  // console.log(socketModule);
+  // console.log("Processing booking request...");
+
+  // emit event "bookingProcessed" to all connected clients
+  socketModule.emitEvent("bookingProcessed", { message: "Booking request processed!" });
+
+  res.json({ status: "success", message: "Booking request processed!" });
+};
+
 // Helper function to execute queries with a promise
 const query = (sql, values) => {
   return new Promise((resolve, reject) => {
@@ -374,4 +388,5 @@ module.exports = {
   deleteBooking,
   filterRooms,
   getBookingDetails,
+  processBookingRequest,
 };

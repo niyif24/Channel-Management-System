@@ -20,15 +20,28 @@ const corsOptions = {
 };
 app.use(cors(corsOptions));
 
+// Set up Socket.io server (imported from webSocket.js)
+const socketModule = require('./config/webSocket.js');
+// Create an HTTP server， bind app to server
+const http = require('http').Server(app);
+
+// Initialize Socket.IO
+socketModule.initializeSocket(http);
+
 const testsRoutes = require("./routes/tests");
 const bookingsRoutes = require("./routes/bookings");
-const reservationRoutes =  require("./routes/reservations.js");
+const reservationRoutes = require("./routes/reservations.js");
 const roomRoutes = require("./routes/rooms.js");
 const guestsRoutes = require("./routes/guests");
 
+// All APIs will receive the socket module
+app.use((req, res, next) => {
+  req.socketModule = socketModule; // Pass socket module to the controllers (whichever needs it)
+  next();
+});
 app.use("/api/tests", testsRoutes);
-app.use('/api/reservations', reservationRoutes);
-app.use('/api/rooms', roomRoutes);
+app.use("/api/reservations", reservationRoutes);
+app.use("/api/rooms", roomRoutes);
 app.use("/api/bookings", bookingsRoutes);
 app.use("/api/rooms", roomRoutes);
 app.use("/api/guests", guestsRoutes);
@@ -43,6 +56,6 @@ db.connect((err) => {
 });
 
 // Listen for requests
-app.listen(process.env.PORT, () => {
+http.listen(process.env.PORT, () => {
   console.log(`Server is running on port ${process.env.PORT}`);
 });
