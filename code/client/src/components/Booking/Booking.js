@@ -60,7 +60,7 @@ export function Booking() {
                 </Button>,
                 <Button
                     variant="text"
-                    onClick={()=>{setOpenPopup(true)}}
+                    onClick={(param)=>{setOpenPopup(true);console.log(param.id)}}
                     startIcon={<DeleteIcon />}
                 >
                     Delete
@@ -68,6 +68,7 @@ export function Booking() {
             ]
         }
     ];
+
     const getAllBookings = () => {
         console.log("Fetching bookings...");
         axios
@@ -95,6 +96,12 @@ export function Booking() {
             });
     };
 
+    const deleteValue = () => {
+        setOpenPopup(true);
+    };
+    const closePopup = () => {
+        setOpenPopup(false);
+    };
 
     useEffect(() => {
         getAllBookings();
@@ -107,7 +114,13 @@ export function Booking() {
                 <Dialog
                     open={open}>
                     <DialogTitle>{"Confirm deletion of record"}</DialogTitle>
-                    <DialogContent>Do you want to permanently delete .. </DialogContent>
+                    <DialogContent>Are you sure you want to permanently delete this Booking? </DialogContent>
+                    <DialogActions>
+                        <Button onClick = {deleteValue}> Yes </Button>
+                        <Button onClick = {closePopup}> No </Button>
+                    </DialogActions>
+
+
                 </Dialog>
                 <Typography variant="h4" fontWeight="bold" style={{margin:'25px 0px 25px 0px'}}>
                     Booking Search
