@@ -12,6 +12,7 @@ import {EditGuest} from "./Guest/EditGuest";
 import {ViewGuest} from "./Guest/ViewGuest";
 import {CreateGuest} from "./Guest/CreateGuest";
 import {AllBookings} from "./Guest/AllBookings";
+import {EditBooking} from "./Booking/EditBooking";
 
 export const AppRoutes = () => {
     return (
@@ -30,6 +31,7 @@ export const AppRoutes = () => {
             <Route exact path="/guest/view-guest" element={<ViewGuest />} />
             <Route exact path="/guest/create-guest" element={<CreateGuest />} />
             <Route exact path="/guest/all-bookings" element={<AllBookings />} />
+            <Route exact path="/EditBooking" element={<EditBooking />} />
         </Routes>
     )
 }

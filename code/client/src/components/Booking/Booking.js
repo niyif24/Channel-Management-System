@@ -23,14 +23,15 @@ import {DatePicker} from "@mui/x-date-pickers/DatePicker";
 import SearchIcon from "@mui/icons-material/Search";
 import axios from "axios";
 import serverUrl from "../../config/host";
-
+import {EditBooking} from "./EditBooking";
+import { useRoute } from '@react-navigation/native';
 /**
  * The `main` function for booking search
  * Basic in-line styles are temporarily used
  * @returns {JSX.Element}
  * @constructor
  */
-export function Booking() {
+export function Booking({navigation}) {
     const [open, setOpenPopup] = useState(false);
     const navigate = useNavigate();
     const [deleteId, setDeleteId] = useState(-1);
@@ -54,7 +55,7 @@ export function Booking() {
                 <Button
                     variant="text"
                     startIcon={<EditIcon />}
-                    onClick={()=> {}}
+                    onClick={() => {navigate('/EditBooking'); broadcastID(params.id);}}
                     style={{ marginRight: '5px' }}
                 >
                     Edit
@@ -69,7 +70,10 @@ export function Booking() {
             ]
         }
     ];
-
+    const broadcastID = (id) => {
+        localStorage.setItem('identification',id.toString())
+        console.log(id);
+    };
     const getAllBookings = () => {
         console.log("Fetching bookings...");
         axios
@@ -196,4 +200,4 @@ export function Booking() {
     );
 }
 
-
+export default Booking;
