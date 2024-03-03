@@ -33,6 +33,7 @@ import serverUrl from "../../config/host";
 export function Booking() {
     const [open, setOpenPopup] = useState(false);
     const navigate = useNavigate();
+    const [deleteId, setDeleteId] = useState(-1);
     const [dataRows, setDataRows] = useState([]); // Step 2
     // Define dummy data for the source dropdown
     const sourceOptions = ["Option 1", "Option 2", "Option 3"];
@@ -60,7 +61,7 @@ export function Booking() {
                 </Button>,
                 <Button
                     variant="text"
-                    onClick={(param)=>{setOpenPopup(true);console.log(param.id)}}
+                    onClick={()=>{setOpenPopup(true);console.log(params.id); setDeleteId(params.id)}}
                     startIcon={<DeleteIcon />}
                 >
                     Delete
@@ -97,7 +98,12 @@ export function Booking() {
     };
 
     const deleteValue = () => {
-        setOpenPopup(true);
+        console.log("Deleting booking");
+        console.log(deleteId);
+        axios
+            .delete("http://" + serverUrl + ":8080/api/bookings/delete/"+deleteId)
+            .then(r => getAllBookings())
+        setOpenPopup(false);
     };
     const closePopup = () => {
         setOpenPopup(false);
