@@ -177,7 +177,7 @@ export function CreateBooking() {
 
                 {/*TODO: Pass the guest id to this page from the 'Attach Guest' page*/}
                 <Grid container spacing={2} rowSpacing={2}>
-                    <Grid item xs={4}>
+                    <Grid item sm={12} md={4}>
                         <FormControl fullWidth>
                             <FormControl  style={{marginBottom: '20px'}}>
                                 <InputLabel>Guest Name</InputLabel>
@@ -233,7 +233,7 @@ export function CreateBooking() {
                         </FormControl>
                     </Grid>
 
-                    <Grid item xs="8">
+                    <Grid item sm={12} md={8} sx={{overflow: 'hidden'}}>
                         <div style={{display: 'flex'}}>
                             <Typography style={{marginRight: '10px'}}>
                                 <h3>Reservations</h3>
