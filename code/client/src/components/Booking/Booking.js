@@ -3,7 +3,7 @@ import {useNavigate} from "react-router-dom";
 import {DataTable} from "../DataTable";
 import {Layout} from "../Layout";
 import {
-    Button,
+    Button, Dialog, DialogActions, DialogContent, DialogTitle,
     FormControl,
     IconButton,
     InputLabel,
@@ -23,44 +23,7 @@ import {DatePicker} from "@mui/x-date-pickers/DatePicker";
 import SearchIcon from "@mui/icons-material/Search";
 import axios from "axios";
 import serverUrl from "../../config/host";
-
-/**
- * Define the columns for the booking search table
- * TODO: Edit and Delete actions should be implemented
- * @type {[{headerName: string, field: string, width: number},{headerName: string, field: string, width: number},{headerName: string, field: string, width: number},{headerName: string, field: string, width: number},{headerName: string, field: string, width: number},null,null,null]}
- */
-
-const dataColumns: GridColDef[] = [
-    {field: 'bookingId', headerName: 'Booking ID', width: 150},
-    {field: 'dateBookingMade', headerName: 'Date Booking Made', width: 300},
-    { field: 'name', headerName: 'Name', width: 150 },
-    { field: 'telephone', headerName: 'Telephone', width: 150 },
-    { field: 'email', headerName: 'Email', width: 200 },
-    { field: 'channel', headerName: 'Channel', width: 120 },
-    {
-        field: 'actions',
-        type: 'actions',
-        headerName: 'Actions',
-        width: 200,
-        getActions: (params: GridRowParams) => [
-            <Button
-                variant="text"
-                startIcon={<EditIcon />}
-                onClick={()=>{}}
-                style={{ marginRight: '5px' }}
-            >
-                Edit
-            </Button>,
-            <Button
-                variant="text"
-                onClick={()=>{}}
-                startIcon={<DeleteIcon />}
-            >
-                Delete
-            </Button>,
-        ]
-    },
-];
+import PopupWindow from "../Booking/DeletePopUp";
 
 /**
  * The `main` function for booking search
@@ -69,10 +32,43 @@ const dataColumns: GridColDef[] = [
  * @constructor
  */
 export function Booking() {
+    const [openPopup, setOpenPopup] = useState(false);
     const navigate = useNavigate();
     const [dataRows, setDataRows] = useState([]); // Step 2
     // Define dummy data for the source dropdown
     const sourceOptions = ["Option 1", "Option 2", "Option 3"];
+    const dataColumns: GridColDef[] = [
+        {field: 'bookingId', headerName: 'Booking ID', width: 150},
+        {field: 'guestId', headerName: 'Guest ID', width: 150},
+        {field: 'dateBookingMade', headerName: 'Date Booking Made', width: 300},
+        { field: 'name', headerName: 'Name', width: 150 },
+        { field: 'telephone', headerName: 'Telephone', width: 150 },
+        { field: 'email', headerName: 'Email', width: 200 },
+        { field: 'channel', headerName: 'Channel', width: 120 },
+        {
+            field: 'actions',
+            type: 'actions',
+            headerName: 'Actions',
+            width: 200,
+            getActions: (params: GridRowParams) => [
+                <Button
+                    variant="text"
+                    startIcon={<EditIcon />}
+                    onClick={()=> {}}
+                    style={{ marginRight: '5px' }}
+                >
+                    Edit
+                </Button>,
+                <Button
+                    variant="text"
+                    onClick={()=>{setOpenPopup(true)}}
+                    startIcon={<DeleteIcon />}
+                >
+                    Delete
+                </Button>
+            ]
+        }
+    ];
     const getAllBookings = () => {
         console.log("Fetching bookings...");
         axios
@@ -109,6 +105,10 @@ export function Booking() {
         <Layout>
             {/* Create text boxes and dropdowns for each field */}
             <div style={{ margin: '0 20px 20px 20px' }}>
+                <PopupWindow>
+                    open = {openPopup}
+                    setOpen = {setOpenPopup()}
+                </PopupWindow>
                 <Typography variant="h4" fontWeight="bold" style={{margin:'25px 0px 25px 0px'}}>
                     Booking Search
                 </Typography>
@@ -170,6 +170,8 @@ export function Booking() {
                 >
                     Create Booking
                 </Button>
+
+
             </div>
         </Layout>
     );
