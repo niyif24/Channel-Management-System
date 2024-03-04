@@ -33,13 +33,6 @@ import {Layout} from "../Layout";
     export function EditBooking() {
         const navigate = useNavigate();
         const [reservation, setReservation] = useState([]);
-        const [requestBody, setRequestBody] = useState({
-            newBooking: true,
-            guestId: 11, // Sample data, replace with actual guest ID when the attach guest feature is implemented
-            rooms: [],
-            channel: "Reception",
-            notes: "",
-        });
         const [editBookingID,setEditBookingID] = useState(-1);
 
         const handleAttachGuest = () => {
@@ -69,19 +62,18 @@ import {Layout} from "../Layout";
             }]);
 
             // Update the request body with the new room data
-            setRequestBody(prevState => ({
-                ...prevState, // Spread the existing state to retain other key-value pairs
-                rooms: [
-                    ...prevState.rooms, // Spread the existing rooms array to retain existing room data
-                    {
-                        roomId: row.roomId,
-                        checkInDate: row.checkInDate,
-                        checkOutDate: row.checkOutDate,
-                    }
-                ]
-            }));
+            // setRequestBody(prevState => ({
+            //     ...prevState, // Spread the existing state to retain other key-value pairs
+            //     rooms: [
+            //         ...prevState.rooms, // Spread the existing rooms array to retain existing room data
+            //         {
+            //             roomId: row.roomId,
+            //             checkInDate: row.checkInDate,
+            //             checkOutDate: row.checkOutDate,
+            //         }
+            //     ]
+            // }));
             console.log("Create Booking...");
-            console.log(requestBody);
             setOpen(false);
         };
 
@@ -94,12 +86,12 @@ import {Layout} from "../Layout";
             // }));
         };
 
-        const handleUpdateChannel = (event) => {
-            setRequestBody(prevState => ({
-                ...prevState,
-                channel: event.target.value,
-            }));
-        };
+        // const handleUpdateChannel = (event) => {
+        //     setRequestBody(prevState => ({
+        //         ...prevState,
+        //         _channel: event.target.value,
+        //     }));
+        // };
         //
         // const handleUpdateNotes = (event) => {
         //     setRequestBody(prevState => ({
@@ -112,7 +104,7 @@ import {Layout} from "../Layout";
         useEffect(() => {
             const fetchedID = localStorage.getItem('identification')
             setEditBookingID(fetchedID);
-            getBookingPreEdit();
+            getBookingPreEdit(fetchedID);
         },[]);
 
 
@@ -137,23 +129,24 @@ import {Layout} from "../Layout";
         //Constant to store the info on left side of screen
         const [currentBookingInfo, setCurrentBookingInfo] = useState([]);
         // API call to fetch data
-        const getBookingPreEdit = () =>{
+        const getBookingPreEdit = (id) =>{
             console.log("Fetching Booking & reservation ...")
             axios
-                .get("http://" + serverUrl + ":8080/api/bookings/bookingDetails/15")
+                .get("http://" + serverUrl + ":8080/api/bookings/bookingDetails/"+id)
                 .then((returnData) => {
-                        console.log(returnData.data);
                         const requiredData = (() => ({
                             bookingID: returnData.data.booking_id,
-                            channel: capitalize(returnData.data.channel),
+                            _channel: capitalize(returnData.data.channel),
                             notes: returnData.data.notes,
                             total_price : returnData.data.total_price,
                         }));
                         setCurrentBookingInfo(requiredData);
                         console.log(capitalize(returnData.data.channel));
+
                 }
                 )
         }
+
         return (
             <Layout>
                 <div style={{margin: '0 20px 20px 20px' }}>
@@ -177,11 +170,10 @@ import {Layout} from "../Layout";
                     {/*TODO: Pass the guest id to this page from the 'Attach Guest' page*/}
                     <Grid container spacing={2} rowSpacing={2}>
                         <Grid item xs={4}>
-                            <FormControl fullWidth>
+                        <FormControl>
                                 <FormControl  style={{marginBottom: '20px'}}>
                                     <InputLabel>Guest Name</InputLabel>
                                     <OutlinedInput
-                                        //TODO Use api call B6 to get data
                                         defaultValue={"Jane Roe"}
                                         label="Guest Name"
                                     />
@@ -197,20 +189,6 @@ import {Layout} from "../Layout";
                                     </LocalizationProvider>
                                 </FormControl>
                                 <FormControl fullWidth style={{marginBottom: '20px'}}>
-                                    <InputLabel id="source-label">Channel</InputLabel>
-                                    <Select
-                                        label="Channel"
-                                        defaultValue= {currentBookingInfo.channel}
-                                        onChange={handleUpdateChannel}
-                                    >
-                                        <MenuItem value={"AirBnb"}>AirBnb</MenuItem>
-                                        <MenuItem value={"Booking.com"}>Booking.com</MenuItem>
-                                        <MenuItem value={"Shopify"}>Shopify</MenuItem>
-                                        <MenuItem value={"Telephone"}>Telephone</MenuItem>
-                                        <MenuItem value={"Reception"}>Reception</MenuItem>
-                                    </Select>
-                                </FormControl>
-                                <FormControl fullWidth style={{marginBottom: '20px'}}>
                                     <TextField
                                         id="outlined-multiline-static"
                                         label="Notes"
@@ -221,9 +199,21 @@ import {Layout} from "../Layout";
                                         //onChange={handleUpdateNotes}
                                     />
                                 </FormControl>
-                            </FormControl>
+                                <FormControl fullWidth style={{marginBottom: '20px'}}>
+                                    <Select
+                                        label="Channel"
+                                        defaultValue= {currentBookingInfo._channel}
+                                        //onChange={handleUpdateChannel}
+                                    >
+                                        <MenuItem value={"AirBnb"}>AirBnb</MenuItem>
+                                        <MenuItem value={"Booking.com"}>Booking.com</MenuItem>
+                                        <MenuItem value={"Shopify"}>Shopify</MenuItem>
+                                        <MenuItem value={"Telephone"}>Telephone</MenuItem>
+                                        <MenuItem value={"Reception"}>Reception</MenuItem>
+                                    </Select>
+                                </FormControl>
+                        </FormControl>
                         </Grid>
-
                         <Grid item xs="8">
                             <div style={{display: 'flex'}}>
                                 <Typography style={{marginRight: '10px'}}>
