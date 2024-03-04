@@ -13,7 +13,7 @@ All endpoints URL must be prefixed with the host IP and the port number, i.e. 80
 	
 | ID | Endpoint | HTTP method | Description | Contributor | Request body/ Params | Response |
 | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
-| B1 | /api/bookings | GET | Select all rooms for display | Jay | - | https://prnt.sc/73jfVMPoLcDg |
+| B1 | /api/bookings | GET | Select all bookings for display | Jay | - | https://prnt.sc/73jfVMPoLcDg |
 | B2 | /api/bookings/create | POST | Create a new booking after adding rooms | Jay | https://prnt.sc/XTVOlSRxodA0 | https://prnt.sc/8g3JQWEmdcZe |
 | B3 | /api/bookings/edit | PUT | Edit an existing booking | Jay | https://prnt.sc/EAnWGAhUBLZQ | https://prnt.sc/esLs7Muuo0iE |
 | B4 | /api/bookings/delete/:id | DELETE | Delete an existing booking (and all reservations) | Jay | - | https://prnt.sc/6Z8f0uVHTCc7 |
