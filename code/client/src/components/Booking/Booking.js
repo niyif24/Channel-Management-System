@@ -3,7 +3,7 @@ import {useNavigate} from "react-router-dom";
 import {DataTable} from "../DataTable";
 import {Layout} from "../Layout";
 import {
-    Button,
+    Button, Dialog, DialogActions, DialogContent, DialogTitle,
     FormControl,
     IconButton,
     InputLabel,
@@ -25,54 +25,51 @@ import axios from "axios";
 import serverUrl from "../../config/host";
 
 /**
- * Define the columns for the booking search table
- * TODO: Edit and Delete actions should be implemented
- * @type {[{headerName: string, field: string, width: number},{headerName: string, field: string, width: number},{headerName: string, field: string, width: number},{headerName: string, field: string, width: number},{headerName: string, field: string, width: number},null,null,null]}
- */
-
-const dataColumns: GridColDef[] = [
-    {field: 'bookingId', headerName: 'Booking ID', width: 150},
-    {field: 'dateBookingMade', headerName: 'Date Booking Made', width: 300},
-    { field: 'name', headerName: 'Name', width: 150 },
-    { field: 'telephone', headerName: 'Telephone', width: 150 },
-    { field: 'email', headerName: 'Email', width: 200 },
-    { field: 'channel', headerName: 'Channel', width: 120 },
-    {
-        field: 'actions',
-        type: 'actions',
-        headerName: 'Actions',
-        width: 200,
-        getActions: (params: GridRowParams) => [
-            <Button
-                variant="text"
-                startIcon={<EditIcon />}
-                onClick={()=>{}}
-                style={{ marginRight: '5px' }}
-            >
-                Edit
-            </Button>,
-            <Button
-                variant="text"
-                onClick={()=>{}}
-                startIcon={<DeleteIcon />}
-            >
-                Delete
-            </Button>,
-        ]
-    },
-];
-
-/**
  * The `main` function for booking search
  * Basic in-line styles are temporarily used
  * @returns {JSX.Element}
  * @constructor
  */
 export function Booking() {
+    const [open, setOpenPopup] = useState(false);
     const navigate = useNavigate();
+    const [deleteId, setDeleteId] = useState(-1);
     const [dataRows, setDataRows] = useState([]); // Step 2
     // Define dummy data for the source dropdown
     const sourceOptions = ["Option 1", "Option 2", "Option 3"];
+    const dataColumns: GridColDef[] = [
+        {field: 'bookingId', headerName: 'Booking ID', width: 150},
+        {field: 'guestId', headerName: 'Guest ID', width: 150},
+        {field: 'dateBookingMade', headerName: 'Date Booking Made', width: 300},
+        { field: 'name', headerName: 'Name', width: 150 },
+        { field: 'telephone', headerName: 'Telephone', width: 150 },
+        { field: 'email', headerName: 'Email', width: 200 },
+        { field: 'channel', headerName: 'Channel', width: 120 },
+        {
+            field: 'actions',
+            type: 'actions',
+            headerName: 'Actions',
+            width: 200,
+            getActions: (params: GridRowParams) => [
+                <Button
+                    variant="text"
+                    startIcon={<EditIcon />}
+                    onClick={()=> {}}
+                    style={{ marginRight: '5px' }}
+                >
+                    Edit
+                </Button>,
+                <Button
+                    variant="text"
+                    onClick={()=>{setOpenPopup(true);console.log(params.id); setDeleteId(params.id)}}
+                    startIcon={<DeleteIcon />}
+                >
+                    Delete
+                </Button>
+            ]
+        }
+    ];
+
     const getAllBookings = () => {
         console.log("Fetching bookings...");
         axios
@@ -100,6 +97,17 @@ export function Booking() {
             });
     };
 
+    const deleteValue = () => {
+        console.log("Deleting booking");
+        console.log(deleteId);
+        axios
+            .delete("http://" + serverUrl + ":8080/api/bookings/delete/"+deleteId)
+            .then(r => getAllBookings())
+        setOpenPopup(false);
+    };
+    const closePopup = () => {
+        setOpenPopup(false);
+    };
 
     useEffect(() => {
         getAllBookings();
@@ -109,6 +117,17 @@ export function Booking() {
         <Layout>
             {/* Create text boxes and dropdowns for each field */}
             <div style={{ margin: '0 20px 20px 20px' }}>
+                <Dialog
+                    open={open}>
+                    <DialogTitle>{"Confirm deletion of record"}</DialogTitle>
+                    <DialogContent>Are you sure you want to permanently delete this Booking? </DialogContent>
+                    <DialogActions>
+                        <Button onClick = {deleteValue}> Yes </Button>
+                        <Button onClick = {closePopup}> No </Button>
+                    </DialogActions>
+
+
+                </Dialog>
                 <Typography variant="h4" fontWeight="bold" style={{margin:'25px 0px 25px 0px'}}>
                     Booking Search
                 </Typography>
@@ -170,6 +189,8 @@ export function Booking() {
                 >
                     Create Booking
                 </Button>
+
+
             </div>
         </Layout>
     );
