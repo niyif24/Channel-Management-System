@@ -1,32 +1,29 @@
 import React, {useEffect, useState} from "react";
 import {useNavigate} from "react-router-dom";
-import {DataTable} from "../DataTable";
-import {Text} from 'react-native';
 import {Layout} from "../Layout";
     import dayjs from 'dayjs';
     import {
-        Button,
-        FormControl,
-        Grid, IconButton,
-        InputAdornment,
-        InputLabel,
-        MenuItem, OutlinedInput,
-        Select,
-        Table,
-        TableBody,
-        TableCell,
-        TableContainer,
-        TableHead,
-        TableRow,
-        TextField,
-        Typography
-    } from "@mui/material";
+    Button, capitalize,
+    FormControl,
+    Grid, IconButton,
+    InputAdornment,
+    InputLabel,
+    MenuItem, OutlinedInput,
+    Select,
+    Table,
+    TableBody,
+    TableCell,
+    TableContainer,
+    TableHead,
+    TableRow,
+    TextField,
+    Typography
+} from "@mui/material";
     import {LocalizationProvider} from '@mui/x-date-pickers';
     import {AdapterDayjs} from '@mui/x-date-pickers/AdapterDayjs'
     import {DatePicker} from '@mui/x-date-pickers/DatePicker';
     import SaveIcon from '@mui/icons-material/Save';
     import QueueIcon from '@mui/icons-material/Queue';
-    import PersonAddIcon from '@mui/icons-material/PersonAdd';
     import DeleteIcon from '@mui/icons-material/Delete';
     import EditIcon from '@mui/icons-material/Edit';
     import ArrowBackIcon from '@mui/icons-material/ArrowBackIosRounded';
@@ -43,6 +40,7 @@ import {Layout} from "../Layout";
             channel: "Reception",
             notes: "",
         });
+        const [editBookingID,setEditBookingID] = useState(-1);
 
         const handleAttachGuest = () => {
             // Navigate to 'Attach Guest' page
@@ -102,39 +100,60 @@ import {Layout} from "../Layout";
                 channel: event.target.value,
             }));
         };
-
-        const handleUpdateNotes = (event) => {
-            setRequestBody(prevState => ({
-                ...prevState,
-                notes: event.target.value,
-            }));
-        };
+        //
+        // const handleUpdateNotes = (event) => {
+        //     setRequestBody(prevState => ({
+        //         ...prevState,
+        //         notes: event.target.value,
+        //     }));
+        // };
 
 
         useEffect(() => {
             const fetchedID = localStorage.getItem('identification')
-            console.log(fetchedID);
+            setEditBookingID(fetchedID);
+            getBookingPreEdit();
         },[]);
 
 
         const handleSaveClick = () => {
-            // TODO: If the guest is not attached, show an error message
-            // Make a POST request to the backend to create a new booking
-            console.log("Posting...");
-            console.log(requestBody);
-            axios
-                .post("http://" + serverUrl + ":8080/api/bookings/create", requestBody)
-                .then((res) => {
-                    // if get successful response from api call
-                    console.log(res.data);
-                })
-                .catch((err) => {
-                    console.log(err);
-                    // setMessage("Unable to fetch from backend.");
-                });
-            navigate('/booking');
+            // // TODO: If the guest is not attached, show an error message
+            // // Make a POST request to the backend to create a new booking
+            // console.log("Posting...");
+            // console.log(requestBody);
+            // axios
+            //     .post("http://" + serverUrl + ":8080/api/bookings/create", requestBody)
+            //     .then((res) => {
+            //         // if get successful response from api call
+            //         console.log(res.data);
+            //     })
+            //     .catch((err) => {
+            //         console.log(err);
+            //         // setMessage("Unable to fetch from backend.");
+            //     });
+            // navigate('/booking');
         };
 
+        //Constant to store the info on left side of screen
+        const [currentBookingInfo, setCurrentBookingInfo] = useState([]);
+        // API call to fetch data
+        const getBookingPreEdit = () =>{
+            console.log("Fetching Booking & reservation ...")
+            axios
+                .get("http://" + serverUrl + ":8080/api/bookings/bookingDetails/15")
+                .then((returnData) => {
+                        console.log(returnData.data);
+                        const requiredData = (() => ({
+                            bookingID: returnData.data.booking_id,
+                            channel: capitalize(returnData.data.channel),
+                            notes: returnData.data.notes,
+                            total_price : returnData.data.total_price,
+                        }));
+                        setCurrentBookingInfo(requiredData);
+                        console.log(capitalize(returnData.data.channel));
+                }
+                )
+        }
         return (
             <Layout>
                 <div style={{margin: '0 20px 20px 20px' }}>
@@ -153,7 +172,7 @@ import {Layout} from "../Layout";
                         Save
                     </Button>
                     <Typography variant="h6" fontWeight="bold">
-                        Booking ID :
+                        Booking ID : {editBookingID}
                     </Typography>
                     {/*TODO: Pass the guest id to this page from the 'Attach Guest' page*/}
                     <Grid container spacing={2} rowSpacing={2}>
@@ -162,6 +181,7 @@ import {Layout} from "../Layout";
                                 <FormControl  style={{marginBottom: '20px'}}>
                                     <InputLabel>Guest Name</InputLabel>
                                     <OutlinedInput
+                                        //TODO Use api call B6 to get data
                                         defaultValue={"Jane Roe"}
                                         label="Guest Name"
                                     />
@@ -180,7 +200,7 @@ import {Layout} from "../Layout";
                                     <InputLabel id="source-label">Channel</InputLabel>
                                     <Select
                                         label="Channel"
-                                        defaultValue="AirBnb"
+                                        defaultValue= {currentBookingInfo.channel}
                                         onChange={handleUpdateChannel}
                                     >
                                         <MenuItem value={"AirBnb"}>AirBnb</MenuItem>
@@ -196,9 +216,9 @@ import {Layout} from "../Layout";
                                         label="Notes"
                                         multiline
                                         rows={4}
-                                        defaultValue=""
+                                        defaultValue={currentBookingInfo.notes}
                                         variant="outlined"
-                                        onChange={handleUpdateNotes}
+                                        //onChange={handleUpdateNotes}
                                     />
                                 </FormControl>
                             </FormControl>
