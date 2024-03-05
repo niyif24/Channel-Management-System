@@ -130,6 +130,7 @@ import {Layout} from "../Layout";
 
         //Constant to store the info on left side of screen
         const [currentBookingInfo, setCurrentBookingInfo] = useState([]);
+        const [currentName, setCurrentName] = useState();
         // API call to fetch data
         const getBookingPreEdit = (id) =>{
             console.log("Fetching Booking & reservation ...")
@@ -188,8 +189,8 @@ import {Layout} from "../Layout";
                                 <FormControl  style={{marginBottom: '20px'}}>
                                     <InputLabel>Guest Name</InputLabel>
                                     <OutlinedInput
-                                        defaultValue={currentBookingInfo.name}
                                         label="Guest Name"
+                                        value={currentBookingInfo.name || ''}
                                     />
                                 </FormControl>
                                 <FormControl fullWidth style={{marginBottom: '20px'}}>
@@ -198,7 +199,7 @@ import {Layout} from "../Layout";
                                         label="Notes"
                                         multiline
                                         rows={4}
-                                        defaultValue={currentBookingInfo.notes}
+                                        value={currentBookingInfo.notes || ''}
                                         variant="outlined"
                                         //onChange={handleUpdateNotes}
                                     />
