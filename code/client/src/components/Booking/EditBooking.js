@@ -57,6 +57,7 @@ import {GridColDef} from "@mui/x-data-grid";
                     status: booking.reservation_status,
                 }));
                 setReservationInfoTable(transformedData);
+                console.log(reservationInfo);
             setOpen(false);
         };
 
