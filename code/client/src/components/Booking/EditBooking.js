@@ -141,9 +141,10 @@ import {Layout} from "../Layout";
                             _channel: capitalize(returnData.data.channel),
                             notes: returnData.data.notes,
                             total_price : returnData.data.total_price,
+                            name : returnData.data.first_name + " " + returnData.data.last_name,
                         }));
                         setCurrentBookingInfo(requiredData);
-                        console.log(capitalize(returnData.data.channel));
+                        console.log(capitalize(returnData.data.first_name + " " + returnData.data.last_name,));
                         console.log(returnData);
 
                 }
@@ -174,22 +175,22 @@ import {Layout} from "../Layout";
                     <Grid container spacing={2} rowSpacing={2}>
                         <Grid item xs={4}>
                         <FormControl>
+                                <FormControl style={{marginBottom: '20px',marginTop: '20px'}}>
+                                <LocalizationProvider dateAdapter={AdapterDayjs}>
+                                    <DatePicker
+                                        readOnly
+                                        defaultValue={dayjs(new Date())}
+                                        format={'DD/MM/YYYY'}
+                                        label="Date Booking Made"
+                                    />
+                                </LocalizationProvider>
+                                </FormControl>
                                 <FormControl  style={{marginBottom: '20px'}}>
                                     <InputLabel>Guest Name</InputLabel>
                                     <OutlinedInput
-                                        defaultValue={"Jane Roe"}
+                                        defaultValue={currentBookingInfo.name}
                                         label="Guest Name"
                                     />
-                                </FormControl>
-                                <FormControl style={{marginBottom: '20px'}}>
-                                    <LocalizationProvider dateAdapter={AdapterDayjs}>
-                                        <DatePicker
-                                            readOnly
-                                            defaultValue={dayjs(new Date())}
-                                            format={'DD/MM/YYYY'}
-                                            label="Date Booking Made"
-                                        />
-                                    </LocalizationProvider>
                                 </FormControl>
                                 <FormControl fullWidth style={{marginBottom: '20px'}}>
                                     <TextField
