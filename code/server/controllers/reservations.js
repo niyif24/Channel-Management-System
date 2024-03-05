@@ -15,12 +15,12 @@ const reservationRoom = async (req, res) => {
           .json({ error: "An error occurred while querying the database" });
         return;
       }
+
       // Handle success by sending query results as response
       res.json(result);
     });
 };
 
-// TO DO: Implement way to differentiate from checkin_date and checkout_date
 const reservationDateRoom = async (req, res) => {
   // Getting the URL and storing them in variables
   const id = req.params.id;
