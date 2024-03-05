@@ -260,7 +260,7 @@ const getBookingDetails = async (req, res) => {
 
   // select the booking details and all associated reservations
   const sql =
-    "SELECT * FROM booking, reservation, guest WHERE booking.booking_id = ? AND reservation.booking_id = ? AND booking.guest_id = guest.guest_id";
+    "SELECT * FROM booking, reservation, guest, room, room_type WHERE booking.booking_id = ? AND reservation.booking_id = ? AND booking.guest_id = guest.guest_id AND room.room_id = reservation.room_id";
   const params = [bookingId, bookingId];
 
   // Start a transaction
@@ -289,6 +289,8 @@ const getBookingDetails = async (req, res) => {
           return {
             reservation_id: entry.reservation_id,
             room_id: entry.room_id,
+            room_floor: entry.floor,
+            room_type: entry.room_type_name,
             checkin_date: entry.checkin_date,
             checkout_date: entry.checkout_date,
             price: entry.price,
