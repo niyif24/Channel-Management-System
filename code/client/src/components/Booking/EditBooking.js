@@ -186,7 +186,7 @@ import {GridColDef} from "@mui/x-data-grid";
                     {/*TODO: Pass the guest id to this page from the 'Attach Guest' page*/}
                     <Grid container spacing={2} rowSpacing={2}>
                         <Grid item xs={4}>
-                        <FormControl>
+                        <FormControl fullWidth>
                                 <FormControl style={{marginBottom: '20px',marginTop: '20px'}}>
                                 <LocalizationProvider dateAdapter={AdapterDayjs}>
                                     <DatePicker
