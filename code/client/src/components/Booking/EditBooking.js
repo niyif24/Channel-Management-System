@@ -10,12 +10,6 @@ import {Layout} from "../Layout";
     InputLabel,
     MenuItem, OutlinedInput,
     Select,
-    Table,
-    TableBody,
-    TableCell,
-    TableContainer,
-    TableHead,
-    TableRow,
     TextField,
     Typography
 } from "@mui/material";
@@ -30,9 +24,10 @@ import {Layout} from "../Layout";
     import {AddReservationDialog} from './AddReservationDialog';
     import axios from 'axios';
     import serverUrl from '../../config/host';
+import {DataTable} from "../DataTable";
+import {GridColDef} from "@mui/x-data-grid";
     export function EditBooking() {
         const navigate = useNavigate();
-        const [reservation, setReservation] = useState([]);
         const [editBookingID,setEditBookingID] = useState(-1);
 
         const handleAttachGuest = () => {
@@ -49,41 +44,20 @@ import {Layout} from "../Layout";
             setOpen(false);
         };
 
-        const handleAddReservation = (row) => {
+        const updateReservationTable = () => {
             // This Data will be used to display the rooms in the table
-            setReservation(prevData => [...prevData, {
-                id: row.roomId,
-                floor: row.floor,
-                type: row.type,
-                checkInDate: row.checkInDate,
-                checkOutDate: row.checkOutDate,
-                price: row.price,
-                status: row.status,
-            }]);
-
-            // Update the request body with the new room data
-            // setRequestBody(prevState => ({
-            //     ...prevState, // Spread the existing state to retain other key-value pairs
-            //     rooms: [
-            //         ...prevState.rooms, // Spread the existing rooms array to retain existing room data
-            //         {
-            //             roomId: row.roomId,
-            //             checkInDate: row.checkInDate,
-            //             checkOutDate: row.checkOutDate,
-            //         }
-            //     ]
-            // }));
-            console.log("Create Booking...");
+                const transformedData = reservationInfo.map(booking => ({
+                    id: booking.reservation_id,
+                    room_id: booking.room_id,
+                    floor: 1,
+                    type: 'single',
+                    checkInDate: booking.checkin_date,
+                    checkOutDate: booking.checkout_date,
+                    price: booking.price,
+                    status: booking.reservation_status,
+                }));
+                setReservationInfoTable(transformedData);
             setOpen(false);
-        };
-
-        const handleRemoveReservation = (row) => {
-            // Remove the room from the table
-            // setReservation(reservation.filter((room) => room.id !== row.id));
-            // setRequestBody(prevState => ({
-            //     ...prevState,
-            //     rooms: prevState.rooms.filter((room) => room.roomId !== row.id)
-            // }));
         };
 
         const handleUpdateGuest = (event) => {
@@ -118,8 +92,6 @@ import {Layout} from "../Layout";
                 name : currentBookingInfo.name,
             }
             setCurrentBookingInfo(requiredData);
-            console.log(requiredData);
-            console.log(currentBookingInfo);
         };
 
 
@@ -127,6 +99,7 @@ import {Layout} from "../Layout";
             const fetchedID = localStorage.getItem('identification')
             setEditBookingID(fetchedID);
             getBookingPreEdit(fetchedID);
+            updateReservationTable();
         },[]);
 
 
@@ -148,8 +121,22 @@ import {Layout} from "../Layout";
             // navigate('/booking');
         };
 
+        const handleAddReservation = () =>{
+            //
+        }
         //Constant to store the info on left side of screen
         const [currentBookingInfo, setCurrentBookingInfo] = useState([]);
+        const [reservationInfo, setReservationInfo] = useState([]);
+        const [reservationInfoTable, setReservationInfoTable] = useState([]);
+        const dataColumns: GridColDef[] = [
+            {field: 'room_id', headerName: 'RoomID', width: 150},
+            {field: 'floor', headerName: 'Floor', width: 150},
+            {field: 'type', headerName: 'Type', width: 150},
+            { field: 'checkInDate', headerName: 'CheckInDate', width: 150 },
+            { field: 'checkOutDate', headerName: 'CheckoutDate', width: 150 },
+            { field: 'price', headerName: 'Price', width: 200 },
+            { field: 'status', headerName: 'Status', width: 120 },
+        ]
         // API call to fetch data
         const getBookingPreEdit = (id) =>{
             console.log("Fetching Booking & reservation ...")
@@ -160,14 +147,12 @@ import {Layout} from "../Layout";
                             bookingID: returnData.data.booking_id,
                             _channel: capitalize(returnData.data.channel),
                             notes: returnData.data.notes,
-                            total_price : returnData.data.total_price,
-                            name : returnData.data.first_name + " " + returnData.data.last_name,
+                            total_price: returnData.data.total_price,
+                            name: returnData.data.first_name + " " + returnData.data.last_name,
                         }));
+                        setReservationInfo(returnData.data.reservations);
                         setCurrentBookingInfo(requiredData);
-                        console.log(capitalize(returnData.data.first_name + " " + returnData.data.last_name,));
-                        console.log(returnData);
-
-                }
+                    }
                 )
         }
 
@@ -251,7 +236,11 @@ import {Layout} from "../Layout";
                             </div>
 
                             <FormControl fullWidth>
-                                <RoomTable roomsData={reservation} handleRemoveReservation={handleRemoveReservation} style={{marginBottom: '10px'}}/>
+                                <DataTable
+                                    rows={reservationInfoTable}
+                                    columns={dataColumns}
+                                    getRowId={(row) => row.id} // Use 'booking_id' as the unique row identifier
+                                />
                                 <FormControl fullWidth>
                                     <TextField
                                         id="outlined-read-only-input"
@@ -274,61 +263,4 @@ import {Layout} from "../Layout";
         );
     }
 
-
-
-    const RoomTable = ({ roomsData, handleRemoveReservation }) => {
-        return (
-            <TableContainer>
-                <Table>
-                    <TableHead>
-                        <TableRow>
-                            <TableCell>RoomId</TableCell>
-                            <TableCell>Floor</TableCell>
-                            <TableCell>Type</TableCell>
-                            <TableCell>Checkin Date</TableCell>
-                            <TableCell>Checkout Date</TableCell>
-                            <TableCell>Price</TableCell>
-                            <TableCell>Status</TableCell>
-                            <TableCell>Actions</TableCell>
-                        </TableRow>
-                    </TableHead>
-                    {/*If no rooms are selected display message in the center of the table*/}
-                    {roomsData.length > 0 ? (
-                        <TableBody>
-                            {roomsData.map((room, index) => (
-                                <TableRow key={index}>
-                                    <TableCell>{room.id}</TableCell>
-                                    <TableCell>{room.floor}</TableCell>
-                                    <TableCell>{room.type}</TableCell>
-                                    <TableCell>{room.checkInDate}</TableCell>
-                                    <TableCell>{room.checkOutDate}</TableCell>
-                                    <TableCell>{room.price}</TableCell>
-                                    <TableCell>
-                                        <Select defaultValue={room.status} style={{width: '160px'}}>
-                                            <MenuItem value={0}>Not Checked In</MenuItem>
-                                            <MenuItem value={1}>Checked In</MenuItem>
-                                            <MenuItem value={2}>Checked Out</MenuItem>
-                                        </Select>
-                                    </TableCell>
-                                    <TableCell>
-                                        <Button margin="dense" onClick={() => {}} startIcon={<EditIcon />} style={{marginRight: '5px'}}>
-                                            Edit
-                                        </Button>
-                                        <Button margin="dense" onClick={handleRemoveReservation(room)} startIcon={<DeleteIcon />}>
-                                            Remove
-                                        </Button>
-                                    </TableCell>
-                                </TableRow>
-                            ))}
-                        </TableBody>) : (
-                        <TableHead>
-                            <Typography>
-                                <p>No room selected.</p>
-                            </Typography>
-                        </TableHead>
-                    )}
-                </Table>
-            </TableContainer>
-        );
-    };
 
