@@ -6,7 +6,7 @@ const loginImpl = (req, res) => {
 
   // using SHA256 hashing algorithm
   const passwordHash = crypto.createHash('sha256');
-  passwordHash.update(password);
+  passwordHash.update(password); // applying hash to password
 
   // generate the hashed value as a hexadecimal string
   const hashedPassword = passwordHash.digest('hex');
