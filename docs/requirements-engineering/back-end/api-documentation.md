@@ -18,7 +18,7 @@ All endpoints URL must be prefixed with the host IP and the port number, i.e. 80
 | B3 | /api/bookings/edit | PUT | Edit an existing booking | Jay | https://prnt.sc/esLs7Muuo0iE | https://prnt.sc/EAnWGAhUBLZQ |
 | B4 | /api/bookings/delete/:id | DELETE | Delete an existing booking (and all reservations) | Jay | - | https://prnt.sc/6Z8f0uVHTCc7 |
 | B5 | /api/bookings/filterRooms | POST | Added api for filtering available rooms based on room type and date range | Jay | https://prnt.sc/NVIeEQFWt8AI | https://prnt.sc/V2cZrWvOYM9x |
-| B6 | /api/bookings/bookingDetails/:id | GET | Select booking details (and associated reservations) for a specific booking id (for auto-input when editing) | Jay | - | https://prnt.sc/VS4aA-GYWUYb |
+| B6 | /api/bookings/bookingDetails/:id | GET | Select booking details (and associated reservations) for a specific booking id (for auto-input when editing) | Jay | - | https://prnt.sc/nmfhx0KJs_ft |
 
 #### API Endpoint Guests:
 `http://localhost:8080/api/bookings`
