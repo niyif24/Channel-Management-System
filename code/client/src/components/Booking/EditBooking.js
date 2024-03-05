@@ -87,6 +87,8 @@ import {Layout} from "../Layout";
         };
 
         // const handleUpdateChannel = (event) => {
+        //     setState({value: event.target.value});
+        // };
         //     setRequestBody(prevState => ({
         //         ...prevState,
         //         _channel: event.target.value,
@@ -142,6 +144,7 @@ import {Layout} from "../Layout";
                         }));
                         setCurrentBookingInfo(requiredData);
                         console.log(capitalize(returnData.data.channel));
+                        console.log(returnData);
 
                 }
                 )
@@ -199,19 +202,6 @@ import {Layout} from "../Layout";
                                         //onChange={handleUpdateNotes}
                                     />
                                 </FormControl>
-                                <FormControl fullWidth style={{marginBottom: '20px'}}>
-                                    <Select
-                                        label="Channel"
-                                        defaultValue= {currentBookingInfo._channel}
-                                        //onChange={handleUpdateChannel}
-                                    >
-                                        <MenuItem value={"AirBnb"}>AirBnb</MenuItem>
-                                        <MenuItem value={"Booking.com"}>Booking.com</MenuItem>
-                                        <MenuItem value={"Shopify"}>Shopify</MenuItem>
-                                        <MenuItem value={"Telephone"}>Telephone</MenuItem>
-                                        <MenuItem value={"Reception"}>Reception</MenuItem>
-                                    </Select>
-                                </FormControl>
                         </FormControl>
                         </Grid>
                         <Grid item xs="8">
@@ -226,7 +216,19 @@ import {Layout} from "../Layout";
 
                             <FormControl fullWidth>
                                 <RoomTable roomsData={reservation} handleRemoveReservation={handleRemoveReservation} style={{marginBottom: '10px'}}/>
-                                <TotalPrice roomsData={reservation} />
+                                <FormControl fullWidth>
+                                    <TextField
+                                        id="outlined-read-only-input"
+                                        label="Total Price"
+                                        value={currentBookingInfo.total_price}
+                                        InputProps={{
+                                            readOnly: true,
+                                            startAdornment: <InputAdornment position="start">£</InputAdornment>,
+                                        }}
+                                        variant="standard"
+                                        margin="dense"
+                                    />
+                                </FormControl>
                             </FormControl>
                         </Grid>
                     </Grid>
@@ -236,25 +238,7 @@ import {Layout} from "../Layout";
         );
     }
 
-    const TotalPrice = ({ roomsData }) => {
-        // Calculate total price based on room data
-        const totalPrice = roomsData.reduce((sum, room) => sum + room.price, 0);
-        return (
-            <FormControl fullWidth>
-                <TextField
-                    id="outlined-read-only-input"
-                    label="Total Price"
-                    value={totalPrice}
-                    InputProps={{
-                        readOnly: true,
-                        startAdornment: <InputAdornment position="start">£</InputAdornment>,
-                    }}
-                    variant="standard"
-                    margin="dense"
-                />
-            </FormControl>
-        );
-    };
+
 
     const RoomTable = ({ roomsData, handleRemoveReservation }) => {
         return (
