@@ -86,23 +86,41 @@ import {Layout} from "../Layout";
             // }));
         };
 
+        const handleUpdateGuest = (event) => {
+            const requiredData = {
+                bookingID: currentBookingInfo.bookingID,
+                _channel: currentBookingInfo._channel,
+                notes: currentBookingInfo.notes,
+                total_price : currentBookingInfo.total_price,
+                name : event.target.value,
+            }
+            setCurrentBookingInfo(requiredData);
+            console.log(requiredData);
+        };
         const handleUpdateChannel = (event) => {
-            const requiredData = (() => ({
-                bookingID: currentBookingInfo.booking_id,
+            const requiredData = {
+                bookingID: currentBookingInfo.bookingID,
                 _channel: event.target.value,
                 notes: currentBookingInfo.notes,
                 total_price : currentBookingInfo.total_price,
                 name : currentBookingInfo.name,
-            }))
+            }
             setCurrentBookingInfo(requiredData);
+            console.log(requiredData);
         };
-        //
-        // const handleUpdateNotes = (event) => {
-        //     setRequestBody(prevState => ({
-        //         ...prevState,
-        //         notes: event.target.value,
-        //     }));
-        // };
+
+        const handleUpdateNotes = (event) => {
+            const requiredData = {
+                bookingID: currentBookingInfo.bookingID,
+                _channel: currentBookingInfo._channel,
+                notes: event.target.value,
+                total_price : currentBookingInfo.total_price,
+                name : currentBookingInfo.name,
+            }
+            setCurrentBookingInfo(requiredData);
+            console.log(requiredData);
+            console.log(currentBookingInfo);
+        };
 
 
         useEffect(() => {
@@ -132,7 +150,6 @@ import {Layout} from "../Layout";
 
         //Constant to store the info on left side of screen
         const [currentBookingInfo, setCurrentBookingInfo] = useState([]);
-        const [currentName, setCurrentName] = useState();
         // API call to fetch data
         const getBookingPreEdit = (id) =>{
             console.log("Fetching Booking & reservation ...")
@@ -193,6 +210,7 @@ import {Layout} from "../Layout";
                                     <OutlinedInput
                                         label="Guest Name"
                                         value={currentBookingInfo.name || ''}
+                                        onChange={handleUpdateGuest}
                                     />
                                 </FormControl>
                             <FormControl  style={{marginBottom: '20px'}}>
@@ -217,7 +235,7 @@ import {Layout} from "../Layout";
                                         rows={4}
                                         value={currentBookingInfo.notes || ''}
                                         variant="outlined"
-                                        //onChange={handleUpdateNotes}
+                                        onChange={handleUpdateNotes}
                                     />
                                 </FormControl>
                         </FormControl>
