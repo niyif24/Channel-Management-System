@@ -29,6 +29,7 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import EditIcon from "@mui/icons-material/Edit";
 import ArrowBackIcon from '@mui/icons-material/ArrowBackIosRounded';
 import {AddReservationDialog} from "./AddReservationDialog";
+import {EditReservationDialog} from "./EditReservationDialog";
 import axios from "axios";
 import serverUrl from "../../config/host";
 
@@ -269,6 +270,53 @@ const TotalPrice = ({ roomsData }) => {
 };
 
 const RoomTable = ({ roomsData, handleRemoveReservation }) => {
+    const [reservation, setReservation] = useState([]);
+    const [requestBody, setRequestBody] = useState({
+        newBooking: true,
+        guestId: 11, // Sample data, replace with actual guest ID when the attach guest feature is implemented
+        rooms: [],
+        channel: "Reception",
+        notes: "",
+    });
+    const [open, setOpen] = useState(false);
+
+    const handleOpenDialog = () => {
+        setOpen(true);
+    };
+
+    const handleCloseDialog = () => {
+        setOpen(false);
+    };
+
+    const handleEditReservation = (row) => {
+        // This Data will be used to display the rooms in the table
+        setReservation(prevData => [...prevData, {
+            id: row.roomId,
+            floor: row.floor,
+            type: row.type,
+            checkInDate: row.checkInDate,
+            checkOutDate: row.checkOutDate,
+            price: row.price,
+            status: row.status,
+        }]);
+
+        // Update the request body with the new room data
+        setRequestBody(prevState => ({
+            ...prevState, // Spread the existing state to retain other key-value pairs
+            rooms: [
+                ...prevState.rooms, // Spread the existing rooms array to retain existing room data
+                {
+                    roomId: row.roomId,
+                    checkInDate: row.checkInDate,
+                    checkOutDate: row.checkOutDate,
+                }
+            ]
+        }));
+        console.log("Create Booking...");
+        console.log(requestBody);
+        setOpen(false);
+    };
+
     return (
         <TableContainer>
             <Table>
@@ -303,7 +351,7 @@ const RoomTable = ({ roomsData, handleRemoveReservation }) => {
                                     </Select>
                                 </TableCell>
                                 <TableCell>
-                                    <Button margin="dense" onClick={() => {}} startIcon={<EditIcon />} style={{marginRight: '5px'}}>
+                                    <Button margin="dense" onClick={handleOpenDialog} startIcon={<EditIcon />} style={{marginRight: '5px'}}>
                                         Edit
                                     </Button>
                                     <Button margin="dense" onClick={handleRemoveReservation(room)} startIcon={<DeleteIcon />}>
@@ -320,6 +368,7 @@ const RoomTable = ({ roomsData, handleRemoveReservation }) => {
                     </TableHead>
                 )}
             </Table>
+            <EditReservationDialog open={open} handleClose={handleCloseDialog} handleEditRoom={handleEditReservation} />
         </TableContainer>
     );
 };
