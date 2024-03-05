@@ -86,14 +86,16 @@ import {Layout} from "../Layout";
             // }));
         };
 
-        // const handleUpdateChannel = (event) => {
-        //     setState({value: event.target.value});
-        // };
-        //     setRequestBody(prevState => ({
-        //         ...prevState,
-        //         _channel: event.target.value,
-        //     }));
-        // };
+        const handleUpdateChannel = (event) => {
+            const requiredData = (() => ({
+                bookingID: currentBookingInfo.booking_id,
+                _channel: event.target.value,
+                notes: currentBookingInfo.notes,
+                total_price : currentBookingInfo.total_price,
+                name : currentBookingInfo.name,
+            }))
+            setCurrentBookingInfo(requiredData);
+        };
         //
         // const handleUpdateNotes = (event) => {
         //     setRequestBody(prevState => ({
@@ -193,6 +195,20 @@ import {Layout} from "../Layout";
                                         value={currentBookingInfo.name || ''}
                                     />
                                 </FormControl>
+                            <FormControl  style={{marginBottom: '20px'}}>
+                            <Select
+                                value= {currentBookingInfo._channel || 'Loading'}
+                                onChange={handleUpdateChannel}
+                                label="Channel"
+                            >
+                                <MenuItem value={"AirBnB"}>AirBnB</MenuItem>
+                                <MenuItem value={"Booking.com"}>Booking.com</MenuItem>
+                                <MenuItem value={"Shopify"}>Shopify</MenuItem>
+                                <MenuItem value={"Telephone"}>Telephone</MenuItem>
+                                <MenuItem value={"Reception"}>Reception</MenuItem>
+                                <MenuItem value={"Loading"}>Loading</MenuItem>
+                            </Select>
+                            </FormControl>
                                 <FormControl fullWidth style={{marginBottom: '20px'}}>
                                     <TextField
                                         id="outlined-multiline-static"
