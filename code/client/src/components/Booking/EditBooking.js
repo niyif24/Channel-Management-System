@@ -49,8 +49,8 @@ import {GridColDef} from "@mui/x-data-grid";
                 const transformedData = reservationInfo.map(booking => ({
                     id: booking.reservation_id,
                     room_id: booking.room_id,
-                    floor: 1,
-                    type: 'single',
+                    floor: booking.room_floor,
+                    type: booking.room_type,
                     checkInDate: booking.checkin_date,
                     checkOutDate: booking.checkout_date,
                     price: booking.price,
