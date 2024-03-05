@@ -1,10 +1,20 @@
 const db = require("../config/db");
+const crypto = require('crypto');
 
 const loginImpl = (req, res) => {
   const { username, password } = req.body;
 
+  // using SHA256 hashing algorithm
+  const passwordHash = crypto.createHash('sha256');
+
+  // update the hash object with the data to be hashed
+  passwordHash.update(password);
+
+  // generate the hashed value as a hexadecimal string
+  const hashedPassword = passwordHash.digest('hex');
+
   const sql = "SELECT * FROM staff WHERE username = ? AND password = ?";
-  db.query(sql, [username, password], (err, result) => {
+  db.query(sql, [username, hashedPassword], (err, result) => {
     if (err) {
       res.status(500).json({ message: err.message });
       return;
