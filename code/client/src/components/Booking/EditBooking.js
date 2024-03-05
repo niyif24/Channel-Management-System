@@ -26,6 +26,12 @@ import {Layout} from "../Layout";
     import serverUrl from '../../config/host';
 import {DataTable} from "../DataTable";
 import {GridColDef} from "@mui/x-data-grid";
+
+
+// NOTES For Implementing save
+// Reservations are stored in reservationInfoTable
+// Booking details (updated as user updates the input boxes) are stored in currentBookingInfo
+
     export function EditBooking() {
         const navigate = useNavigate();
         const [editBookingID,setEditBookingID] = useState(-1);
