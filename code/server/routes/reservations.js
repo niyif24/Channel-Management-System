@@ -14,7 +14,4 @@ router.get('/:id', reservationRoom);
 // TO BE LOOKED AT HOW TO PARSE MULTIPLE URL PARAMS
 router.get('/:id/:date', reservationDateRoom);
 
-// Select booking details (and associated reservations) for a specific booking id (for auto-input when editing).
-router.get('/bookingDetails/:id', bookingDetails);
-
 module.exports = router;

@@ -15,6 +15,12 @@ const reservationRoom = async (req, res) => {
           .json({ error: "An error occurred while querying the database" });
         return;
       }
+
+      if (result.length === 0) {
+        res.status(404).json({ error: "No reservations found for this ID" });
+        return;
+      }
+
       // Handle success by sending query results as response
       res.json(result);
     });
@@ -39,16 +45,17 @@ const reservationDateRoom = async (req, res) => {
       return;
     }
 
+    if (results.length === 0) {
+      res.status(404).json({ error: "No reservations found for this date" });
+      return;
+    }
+
     // Handle success by sending query results as response
     res.json(results);
   });
 };
 
-// Select booking details (and associated reservations) for a specific booking id (for auto-input when editing).
-const bookingDetails = (req, res) => {}
-
 module.exports = {
   reservationRoom,
   reservationDateRoom,
-  bookingDetails,
 };
