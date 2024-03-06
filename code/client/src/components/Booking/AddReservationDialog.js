@@ -8,7 +8,6 @@ import {
     DialogTitle,
     FormControl,
     FormControlLabel,
-    FormLabel,
     Grid,
     IconButton,
     InputLabel,
@@ -17,13 +16,15 @@ import {
     Radio,
     RadioGroup,
     Select,
-    TextField
+    TextField,
+    Typography
 } from "@mui/material";
 import {LocalizationProvider} from "@mui/x-date-pickers";
 import {AdapterDayjs} from "@mui/x-date-pickers/AdapterDayjs";
 import {DatePicker} from "@mui/x-date-pickers/DatePicker";
 import CloseIcon from "@mui/icons-material/Close";
-import axios, {get} from "axios";
+import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
+import axios from "axios";
 import serverUrl from "../../config/host";
 import toast from "react-hot-toast";
 
@@ -32,11 +33,10 @@ import toast from "react-hot-toast";
  * @returns {JSX.Element}
  * @constructor
  */
-const RoomIdTextField = () => {
-    const [roomId, setRoomId] = React.useState('');
+const RoomIdTextField = (props) => {
 
     const handleChange = (event) => {
-        setRoomId(event.target.value);
+        props.setRoomId(event.target.value);
     };
 
     return (
@@ -44,7 +44,7 @@ const RoomIdTextField = () => {
             fullWidth
             id="room-id"
             label="Room ID"
-            value={roomId}
+            value={props.roomId}
             onChange={handleChange}
         />
     );
@@ -55,11 +55,10 @@ const RoomIdTextField = () => {
  * @returns {JSX.Element}
  * @constructor
  */
-const FloorSelect = () => {
-    const [floor, setFloor] = React.useState('');
+const FloorSelect = (props) => {
 
     const handleChange = (event) => {
-        setFloor(event.target.value);
+        props.setFloor(event.target.value);
     };
 
     return (
@@ -68,17 +67,17 @@ const FloorSelect = () => {
             <Select
                 labelId="floor-select-label"
                 id="floor-select"
-                value={floor}
+                value={props.floor}
                 label="Floor"
                 onChange={handleChange}
             >
                 <MenuItem value="">
                     <em>None</em>
                 </MenuItem>
-                <MenuItem value={0}>0</MenuItem>
-                <MenuItem value={1}>1</MenuItem>
-                <MenuItem value={2}>2</MenuItem>
-                <MenuItem value={3}>3</MenuItem>
+                <MenuItem value={"0"}>0</MenuItem>
+                <MenuItem value={"1"}>1</MenuItem>
+                <MenuItem value={"2"}>2</MenuItem>
+                <MenuItem value={"3"}>3</MenuItem>
             </Select>
         </FormControl>
     );
@@ -188,22 +187,22 @@ const DatePickers = (props) => {
  */
 const FilterComponent = (props) => {
     return (
-        <Paper style={{padding: '20px'}}>
-            <Box style={{marginTop: '10px'}}>
-                <RoomIdTextField/>
+        <Paper style={{padding: '20px', marginBottom: '10px'}}>
+            <Box style={{marginTop: '10px', marginBottom: '10px'}}>
+                <RoomIdTextField roomId={props.roomId} setRoomId={props.setRoomId}/>
             </Box>
-            <Box style={{marginTop: '10px'}}>
-                <FloorSelect/>
+            <Box style={{marginBottom: '10px'}}>
+                <FloorSelect floor={props.floor} setFloor={props.setFloor}/>
             </Box>
-            <Box style={{marginTop: '10px'}}>
+            <Box style={{marginBottom: '10px'}}>
                 <RoomTypeSelect selectedRoomTypeId={props.selectedRoomTypeId} setSelectedRoomTypeId={props.setSelectedRoomTypeId}/>
             </Box>
-            <Box>
+            <Box style={{marginBottom: '10px'}}>
                 <DatePickers dateIn={props.dateIn} handleDateInChange={props.handleDateInChange} dateOut={props.dateOut}
                              handleDateOutChange={props.handleDateOutChange}/>
             </Box>
-            <Button onClick={props.getAvailableRooms}>
-                Search Available Rooms
+            <Button onClick={props.getAvailableRooms} variant={"contained"} startIcon={<SearchRoundedIcon />} fullWidth>
+                Search
             </Button>
         </Paper>
     );
@@ -217,24 +216,32 @@ const FilterComponent = (props) => {
  */
 const AvailableRoomsRadioGroup = (props) => {
     return (
+
         <FormControl component="fieldset">
-            <FormLabel component="legend">Available Rooms</FormLabel>
-            <RadioGroup
-                aria-label="rooms"
-                name="rooms"
-                value={props.selectedRoom}
-                onChange={props.handleRoomChange}
-                sx={{padding: '20px', overflowY: 'auto', maxHeight: '330px'}}
-            >
-                {props.rooms.map(room => (
-                    <FormControlLabel
-                        key={room.roomId}
-                        value={room.roomId.toString()}
-                        control={<Radio/>}
-                        label={`Room ${room.roomId} - Floor ${room.floor} (${room.type})`}
-                    />
-                ))}
-            </RadioGroup>
+            <Typography variant="h5">
+                Available Rooms
+            </Typography>
+            {props.rooms.length === 0 ? (
+                <Typography style={{marginTop: '20px'}}>
+                    No Data.
+                </Typography>
+            ) : (
+                <RadioGroup
+                    aria-label="rooms"
+                    name="rooms"
+                    value={props.selectedRoom}
+                    onChange={props.handleRoomChange}
+                    sx={{padding: '20px', overflowY: 'auto', maxHeight: '330px'}}
+                >
+                    {props.rooms.map(room => (
+                        <FormControlLabel
+                            key={room.roomId}
+                            value={room.roomId.toString()}
+                            control={<Radio/>}
+                            label={`Room ${room.roomId} - Floor ${room.floor} (${room.type})`}
+                        />
+                    ))}
+                </RadioGroup>)}
         </FormControl>
     );
 }
@@ -252,6 +259,8 @@ export const AddReservationDialog = (props) => {
     const [dateOut, setDateOut] = React.useState('');
     const [availableRooms, setAvailableRooms] = useState([]);
     const [selectedRoom, setSelectedRoom] = useState('');
+    const [roomId, setRoomId] = React.useState('');
+    const [floor, setFloor] = React.useState('');
 
     // Handle the change when a room from 'Available Rooms' is selected
     const handleRoomChange = (event) => {
@@ -314,13 +323,21 @@ export const AddReservationDialog = (props) => {
             .then((res) => {
                 if (res.data && Array.isArray(res.data)) {
                     console.log(res.data);
-                    const transformedData = res.data.map(row => ({
+                    let transformedData = res.data.map(row => ({
                         roomId: row.room_id,
                         type: row.room_type_id,
                         price: row.price_per_night,
                         status: row.room_status,
                         floor: row.floor,
                     }));
+                    // Filter by roomId if roomId is not an empty string
+                    if (roomId !== '') {
+                        transformedData = transformedData.filter(row => row.roomId.toString().includes(roomId));
+                    }
+                    // Filter by floor if floor is not an empty string
+                    if (floor !== '') {
+                        transformedData = transformedData.filter(row => row.floor.toString() === floor);
+                    }
                     setAvailableRooms(transformedData);
                     if (transformedData.length === 0) {
                         toast.error('No available rooms found', { duration: 1000 });
@@ -335,6 +352,18 @@ export const AddReservationDialog = (props) => {
             });
     };
 
+    const handleClose = () => {
+        setSelectedRoom('');
+        setDateIn('');
+        setDateOut('');
+        setAvailableRooms([]);
+        setReservedRooms({});
+        setSelectedRoomTypeId(1);
+        setRoomId('');
+        setFloor('');
+        props.handleClose();
+    };
+
     return (
         <Dialog open={props.open} onClose={props.handleClose} style={{padding: '10px'}} maxWidth={"md"}>
             <Box style={{padding: '15px'}}>
@@ -346,17 +375,27 @@ export const AddReservationDialog = (props) => {
                     Add Reservation
                 </DialogTitle>
                 <DialogContent>
-                    <FilterComponent dateIn={dateIn} handleDateInChange={handleDateInChange}
-                                     dateOut={dateOut} handleDateOutChange={handleDateOutChange}
-                                     getAvailableRooms={getAvailableRooms} selectedRoomTypeId={selectedRoomTypeId}
-                                     setSelectedRoomTypeId={setSelectedRoomTypeId}
-                    />
-                    <AvailableRoomsRadioGroup selectedRoom={selectedRoom} handleRoomChange={handleRoomChange}
-                                              rooms={availableRooms}/>
+                    <Grid container spacing={2} rowSpacing={2}>
+                        <Grid item sm={12} md={5}>
+                            <FilterComponent dateIn={dateIn} handleDateInChange={handleDateInChange}
+                                             dateOut={dateOut} handleDateOutChange={handleDateOutChange}
+                                             getAvailableRooms={getAvailableRooms} selectedRoomTypeId={selectedRoomTypeId}
+                                             setSelectedRoomTypeId={setSelectedRoomTypeId}
+                                             roomId={roomId} setRoomId={setRoomId} floor={floor} setFloor={setFloor}
+                            />
+                        </Grid>
+                        <Grid item sm={12} md={7} sx={{overflow: 'hidden'}}>
+                            <AvailableRoomsRadioGroup selectedRoom={selectedRoom} handleRoomChange={handleRoomChange}
+                                                      rooms={availableRooms} roomId={roomId} setRoomId={setRoomId}
+                                                      floor={floor} setFloor={setFloor}
+                            />
+                        </Grid>
+                    </Grid>
+
                 </DialogContent>
                 <DialogActions>
                     <Button
-                        onClick={props.handleClose}
+                        onClick={handleClose}
                         color="primary"
                     >
                         Cancel
