@@ -11,16 +11,16 @@
 # Screen 0: Booking Search
 
 - [ ]  **search/ filter the table** not done
-- [x]  navigation to view booking
+- [ ]  navigation to view booking
 - [x]  navigation to edit bookings
 - [x]  delete from table (use DELETE api) not done
-- [x]  Modify Styling and Layout according to Figma not done
+- [ ]  Modify Styling and Layout according to Figma not done
 - [x]  Confirmation of delete needs to be done (Needs to be discussed) not done
     - Option 1: Pop up and Confirm Button
     - Option 2: Confirm Button in the table
     - Option 3: Save Button on the pag
 - [x]  use GET API to list all the bookings with guest information done
-- [ ]  Bug: Delay of displaying data after create a booking
+- [x]  Bug: Delay of displaying data after create a booking
 
 # Screen 1: Create Booking
 
@@ -29,15 +29,17 @@
 - [ ]  Edit Reservation (Local)
 - [ ]  Delete Reservation (Local)
 - [x]  Back Button that navigates to the last screen
-- [ ]  Bug: total price should be nights * price?
+- [ ]  Bug: total price should be nights * price_per_night
 - [x]  Save and exit (API)
 
 # Pop-up 0: Add Reservation Pop-up
 
 - [x]  Get all Rooms
 - [x]  Confirm and Update Data in the table when adding a reservation
-- [ ]  Room Filter and selects
+- [x]  Fetch all the room types for select
+- [x]  Room Filter and selects
 - [x]  Cancel Button or Close
+- [x]  Bug: Date Selection, date in later than date out
 
 # Pop-up 1: Edit Reservation Pop-up
 
