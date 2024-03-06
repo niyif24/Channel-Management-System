@@ -11,7 +11,7 @@
 # Screen 0: Booking Search
 
 - [ ]  **search/ filter the table** not done
-- [ ]  navigation to view booking
+- [x]  navigation to view booking
 - [x]  navigation to edit bookings
 - [x]  delete from table (use DELETE api) not done
 - [x]  Modify Styling and Layout according to Figma not done
@@ -20,13 +20,14 @@
     - Option 2: Confirm Button in the table
     - Option 3: Save Button on the pag
 - [x]  use GET API to list all the bookings with guest information done
+- [ ]  Bug: Delay of displaying data after create a booking
 
 # Screen 1: Create Booking
 
 - [x]  Layout
 - [x]  Responsive
-- [ ]  Edit Reservation
-- [ ]  Delete Reservation
+- [ ]  Edit Reservation (Local)
+- [ ]  Delete Reservation (Local)
 - [x]  Back Button that navigates to the last screen
 - [ ]  Bug: total price should be nights * price?
 - [x]  Save and exit (API)
@@ -49,7 +50,7 @@
 # Screen 2: Edit Booking
 
 - [x]  Display All data displayed for edit
-    - [ ]  Bug fix: Delay of Reservation Data
+    - [x]  Bug fix: Delay of Reservation Data
     - [ ]  Bug fix: Wrong Total Price
 - [x]  Layout
 - [x]  Responsive UI
