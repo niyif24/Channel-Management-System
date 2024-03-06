@@ -291,6 +291,12 @@ export const AddReservationDialog = (props) => {
     const getAvailableRooms = () => {
         if (dateIn.length === 0 || dateOut.length === 0) {
             toast.error('Please select check-in and check-out dates', { duration: 1000 });
+            setSelectedRoom('')
+            return;
+        }
+        if (dateIn.isAfter(dateOut) || dateIn.isSame(dateOut)) {
+            toast.error('Check-out date should be later than check-in date', { duration: 1000 });
+            setSelectedRoom('')
             return;
         }
         console.log("Fetching Available Rooms...");
