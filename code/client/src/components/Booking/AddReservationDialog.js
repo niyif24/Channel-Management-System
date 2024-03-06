@@ -89,7 +89,38 @@ const FloorSelect = () => {
  * @returns {JSX.Element}
  * @constructor
  */
-const RoomTypeSelect = () => {
+const RoomTypeSelect = (props) => {
+
+    const [roomTypes, setRoomTypes] = React.useState([]);
+    const getRoomTypes = () => {
+        axios
+            .get("http://" + serverUrl + ":8080/api/rooms/roomtype")
+            .then((res) => {
+                if (res.data && Array.isArray(res.data)) {
+                    const transformedData = res.data.map(res => ({
+                        roomTypeId: res.room_type_id,
+                        roomTypeName: res.room_type_name,
+                        bedType: res.bed_type,
+                    }));
+                    console.log(transformedData);
+                    setRoomTypes(transformedData);
+                } else {
+                    console.error('Unexpected response structure:', res.data);
+                    setRoomTypes([]);
+                }
+            })
+            .catch((err) => {
+                console.log(err);
+            });
+    }
+
+    const handleRoomTypeIdChange = (event) => {
+        props.setSelectedRoomTypeId(event.target.value);
+        console.log(props.selectedRoomTypeId);
+    };
+    useEffect(() => {
+        getRoomTypes();
+    }, []);
     return (
         <FormControl fullWidth>
             <InputLabel id="room-type-select-label">Room Type</InputLabel>
@@ -97,15 +128,14 @@ const RoomTypeSelect = () => {
                 labelId="room-type-select-label"
                 id="room-type-select"
                 label="Room Type"
+                defaultValue={1}
+                onChange={handleRoomTypeIdChange}
             >
-                {/*<MenuItem value="">*/}
-                {/*    <em>None</em>*/}
-                {/*</MenuItem>*/}
-                {/*TODO: Fetch room types from the server*/}
-                <MenuItem value={0}>Type 0</MenuItem>
-                <MenuItem value={1}>Type 1</MenuItem>
-                <MenuItem value={2}>Type 2</MenuItem>
-                <MenuItem value={3}>Type 3</MenuItem>
+                {roomTypes.map((roomType) => (
+                    <MenuItem key={roomType.roomTypeId} value={roomType.roomTypeId}>
+                        {roomType.roomTypeName} - {roomType.bedType}
+                    </MenuItem>
+                ))}
             </Select>
         </FormControl>
     );
@@ -166,7 +196,7 @@ const FilterComponent = (props) => {
                 <FloorSelect/>
             </Box>
             <Box style={{marginTop: '10px'}}>
-                <RoomTypeSelect/>
+                <RoomTypeSelect selectedRoomTypeId={props.selectedRoomTypeId} setSelectedRoomTypeId={props.setSelectedRoomTypeId}/>
             </Box>
             <Box>
                 <DatePickers dateIn={props.dateIn} handleDateInChange={props.handleDateInChange} dateOut={props.dateOut}
@@ -216,16 +246,18 @@ const AvailableRoomsRadioGroup = (props) => {
  */
 export const AddReservationDialog = (props) => {
 
-    const [roomToBeAdded, setRoomToBeAdded] = useState({});
+    const [reservedRooms, setReservedRooms] = useState({});
+    const [selectedRoomTypeId, setSelectedRoomTypeId] = useState(1);
+    const [dateIn, setDateIn] = React.useState('');
+    const [dateOut, setDateOut] = React.useState('');
+    const [availableRooms, setAvailableRooms] = useState([]);
     const [selectedRoom, setSelectedRoom] = useState('');
-    const [dateIn, setDateIn] = React.useState(null);
-    const [dateOut, setDateOut] = React.useState(null);
 
     // Handle the change when a room from 'Available Rooms' is selected
     const handleRoomChange = (event) => {
         setSelectedRoom(event.target.value);
-        const selectedRoomData = rooms.find(room => room.roomId.toString() === event.target.value);
-        setRoomToBeAdded(selectedRoomData);
+        const selectedRoomData = availableRooms.find(room => room.roomId.toString() === event.target.value);
+        setReservedRooms(selectedRoomData);
     };
 
     // Handle the change when check in date is selected
@@ -241,14 +273,14 @@ export const AddReservationDialog = (props) => {
     // Handle the click event when the 'Add' button in the dialog is clicked
     // TODO: More Frontend Restrictions
     const handleAddRoomClick = () => {
-        if (Object.keys(roomToBeAdded).length === 0) {
+        if (Object.keys(reservedRooms).length === 0) {
             toast.error('Please select a room to add', { duration: 1000 });
             return;
         }
 
         // Handle adding the room with selected dates
         const roomWithDates = {
-            ...roomToBeAdded,
+            ...reservedRooms,
             checkInDate: dateIn.format('YYYY-MM-DD'),
             checkOutDate: dateOut.format('YYYY-MM-DD'),
         };
@@ -256,8 +288,11 @@ export const AddReservationDialog = (props) => {
         toast.success("Add Room Successful");
     };
 
-    const [rooms, setRooms] = useState([]);
     const getAvailableRooms = () => {
+        if (dateIn.length === 0 || dateOut.length === 0) {
+            toast.error('Please select check-in and check-out dates', { duration: 1000 });
+            return;
+        }
         console.log("Fetching Available Rooms...");
         console.log({
             roomTypeID: 1,
@@ -266,7 +301,7 @@ export const AddReservationDialog = (props) => {
         });
         axios
             .post("http://" + serverUrl + ":8080/api/bookings/filterRooms", {
-                roomTypeID: 1,
+                roomTypeID: selectedRoomTypeId,
                 dateIn: dateIn.format('YYYY-MM-DD'),
                 dateOut: dateOut.format('YYYY-MM-DD'),
             })
@@ -280,10 +315,13 @@ export const AddReservationDialog = (props) => {
                         status: row.room_status,
                         floor: row.floor,
                     }));
-                    setRooms(transformedData);
+                    setAvailableRooms(transformedData);
+                    if (transformedData.length === 0) {
+                        toast.error('No available rooms found', { duration: 1000 });
+                    }
                 } else {
                     console.error('Unexpected response structure:', res.data);
-                    setRooms([]);
+                    setAvailableRooms([]);
                 }
             })
             .catch((err) => {
@@ -304,10 +342,11 @@ export const AddReservationDialog = (props) => {
                 <DialogContent>
                     <FilterComponent dateIn={dateIn} handleDateInChange={handleDateInChange}
                                      dateOut={dateOut} handleDateOutChange={handleDateOutChange}
-                                     getAvailableRooms={getAvailableRooms}
+                                     getAvailableRooms={getAvailableRooms} selectedRoomTypeId={selectedRoomTypeId}
+                                     setSelectedRoomTypeId={setSelectedRoomTypeId}
                     />
                     <AvailableRoomsRadioGroup selectedRoom={selectedRoom} handleRoomChange={handleRoomChange}
-                                              rooms={rooms}/>
+                                              rooms={availableRooms}/>
                 </DialogContent>
                 <DialogActions>
                     <Button
