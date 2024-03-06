@@ -52,18 +52,18 @@ import {GridColDef} from "@mui/x-data-grid";
 
         const updateReservationTable = () => {
             // This Data will be used to display the rooms in the table
-                const transformedData = reservationInfo.map(booking => ({
-                    id: booking.reservation_id,
-                    room_id: booking.room_id,
-                    floor: booking.room_floor,
-                    type: booking.room_type,
-                    checkInDate: booking.checkin_date,
-                    checkOutDate: booking.checkout_date,
-                    price: booking.price,
-                    status: booking.reservation_status,
-                }));
-                setReservationInfoTable(transformedData);
-                console.log(reservationInfo);
+            //     const transformedData = reservationInfo.map(booking => ({
+            //         id: booking.reservation_id,
+            //         room_id: booking.room_id,
+            //         floor: booking.room_floor,
+            //         type: booking.room_type,
+            //         checkInDate: booking.checkin_date,
+            //         checkOutDate: booking.checkout_date,
+            //         price: booking.price,
+            //         status: booking.reservation_status,
+            //     }));
+            //     setReservationInfoTable(transformedData);
+            //     console.log(reservationInfo);
             setOpen(false);
         };
 
@@ -157,7 +157,17 @@ import {GridColDef} from "@mui/x-data-grid";
                             total_price: returnData.data.total_price,
                             name: returnData.data.first_name + " " + returnData.data.last_name,
                         }));
-                        setReservationInfo(returnData.data.reservations);
+                        const transformedData = returnData.data.reservations.map(booking => ({
+                            id: booking.reservation_id,
+                            room_id: booking.room_id,
+                            floor: booking.room_floor,
+                            type: booking.room_type,
+                            checkInDate: booking.checkin_date,
+                            checkOutDate: booking.checkout_date,
+                            price: booking.price,
+                            status: booking.reservation_status,
+                        }));
+                        setReservationInfoTable(transformedData);
                         setCurrentBookingInfo(requiredData);
                     }
                 )
@@ -241,13 +251,12 @@ import {GridColDef} from "@mui/x-data-grid";
                                     Add Reservation
                                 </Button>
                             </div>
-
+                            <DataTable
+                                rows={reservationInfoTable}
+                                columns={dataColumns}
+                                getRowId={(row) => row.id} // Use 'booking_id' as the unique row identifier
+                            />
                             <FormControl fullWidth>
-                                <DataTable
-                                    rows={reservationInfoTable}
-                                    columns={dataColumns}
-                                    getRowId={(row) => row.id} // Use 'booking_id' as the unique row identifier
-                                />
                                 <FormControl fullWidth>
                                     <TextField
                                         id="outlined-read-only-input"
