@@ -76,7 +76,7 @@ export function Booking({navigation}) {
     const getAllBookings = () => {
         console.log("Fetching bookings...");
         axios
-            .get("http://" + serverUrl + ":8080/api/bookings")
+            .get(serverUrl + "/api/bookings")
             .then((res) => {
                 if (res.data && Array.isArray(res.data)) {
                     console.log(res.data);
@@ -104,7 +104,7 @@ export function Booking({navigation}) {
         console.log("Deleting booking");
         console.log(deleteId);
         axios
-            .delete("http://" + serverUrl + ":8080/api/bookings/delete/"+deleteId)
+            .delete(serverUrl + "/api/bookings/delete/"+deleteId)
             .then(r => getAllBookings())
         setOpenPopup(false);
     };

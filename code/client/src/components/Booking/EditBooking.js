@@ -116,7 +116,7 @@ import {GridColDef} from "@mui/x-data-grid";
             // console.log("Posting...");
             // console.log(requestBody);
             // axios
-            //     .post("http://" + serverUrl + ":8080/api/bookings/create", requestBody)
+            //     .post(serverUrl + "api/bookings/create", requestBody)
             //     .then((res) => {
             //         // if get successful response from api call
             //         console.log(res.data);
@@ -148,7 +148,7 @@ import {GridColDef} from "@mui/x-data-grid";
         const getBookingPreEdit = (id) =>{
             console.log("Fetching Booking & reservation ...")
             axios
-                .get("http://" + serverUrl + ":8080/api/bookings/bookingDetails/"+id)
+                .get(serverUrl + "/api/bookings/bookingDetails/"+id)
                 .then((returnData) => {
                         const requiredData = (() => ({
                             bookingID: returnData.data.booking_id,
