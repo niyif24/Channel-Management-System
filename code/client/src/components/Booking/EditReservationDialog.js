@@ -21,6 +21,7 @@ import {
 } from "@mui/material";
 import {LocalizationProvider} from "@mui/x-date-pickers";
 import {AdapterDayjs} from "@mui/x-date-pickers/AdapterDayjs";
+import "dayjs/locale/en-gb";
 import {DatePicker} from "@mui/x-date-pickers/DatePicker";
 import CloseIcon from "@mui/icons-material/Close";
 import axios, {get} from "axios";
@@ -149,7 +150,7 @@ const DatePickers = ({ dateIn, handleDateInChange, dateOut, handleDateOutChange 
         <Box style={{marginTop: '10px'}}>
             <FormControl fullWidth>
                 {/* Datepicker for Search */}
-                <LocalizationProvider dateAdapter={AdapterDayjs}>
+                <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale={"en-gb"}>
                     <DatePicker
                         label="Date in"
                         value={dateIn}
@@ -161,7 +162,7 @@ const DatePickers = ({ dateIn, handleDateInChange, dateOut, handleDateOutChange 
             </FormControl>
             <FormControl fullWidth style={{marginTop: '10px'}}>
                 {/* Datepicker for Search */}
-                <LocalizationProvider dateAdapter={AdapterDayjs}>
+                <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale={"en-gb"}>
                     <DatePicker
                         label="Date Out"
                         value={dateOut}
@@ -252,15 +253,16 @@ const AvailableRoomsRadioGroup = ({ selectedRoom, handleRoomChange, rooms }) => 
  * @param handleClose
  * @param handleEditRoom
  * @param defDateIn
+ * @param defDateOut
  * @returns {JSX.Element}
  * @constructor
  */
-export const EditReservationDialog = ({open, handleClose, handleEditRoom, defDateIn}) => {
+export const EditReservationDialog = ({open, handleClose, handleEditRoom, defDateIn, defDateOut}) => {
 
     const [roomToBeAdded, setRoomToBeAdded] = useState({});
     const [selectedRoom, setSelectedRoom] = useState('');
     const [dateIn, setDateIn] = React.useState(defDateIn);
-    const [dateOut, setDateOut] = React.useState(null);
+    const [dateOut, setDateOut] = React.useState(defDateOut);
     // const [defDateIn, setDefDateIn] = React.useState(currentDateIn);
 
     // Handle the change when a room from 'Available Rooms' is selected

@@ -384,6 +384,7 @@ const RoomTable = ({ roomsData, handleRemoveReservation }) => {
                                         handleClose={handleCloseDialog}
                                         handleEditRoom={handleEditReservation}
                                         defDateIn={dayjs(room.checkInDate)}
+                                        defDateOut={dayjs(room.checkOutDate)}
                                     />
                                     <Button margin="dense" onClick={handleRemoveReservation(room)} startIcon={<DeleteIcon/>}>
                                         Remove
