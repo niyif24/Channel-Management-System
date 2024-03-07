@@ -4,10 +4,12 @@ import dayjs from 'dayjs';
 import {
     Button,
     FormControl,
-    Grid, IconButton,
+    Grid,
+    IconButton,
     InputAdornment,
     InputLabel,
-    MenuItem, OutlinedInput,
+    MenuItem,
+    OutlinedInput,
     Select,
     Table,
     TableBody,
@@ -31,6 +33,7 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBackIosRounded';
 import {AddReservationDialog} from "./AddReservationDialog";
 import axios from "axios";
 import serverUrl from "../../config/host";
+import toast from "react-hot-toast";
 
 
 // Sample request body for creating a booking
@@ -60,9 +63,9 @@ export function CreateBooking() {
     const [reservation, setReservation] = useState([]);
     const [requestBody, setRequestBody] = useState({
         newBooking: true,
-        guestId: 11, // Sample data, replace with actual guest ID when the attach guest feature is implemented
+        guestId: undefined, // Sample data, replace with actual guest ID when the attach guest feature is implemented
         rooms: [],
-        channel: "Reception",
+        channel: "",
         notes: "",
     });
 
@@ -134,6 +137,21 @@ export function CreateBooking() {
 
     const handleSaveClick = () => {
         // TODO: If the guest is not attached, show an error message
+        if (requestBody.guestId === undefined) {
+            // Show an error message
+            toast.error("Please attach a guest to the booking.");
+            return;
+        }
+        if (requestBody.rooms.length === 0) {
+            // Show an error message
+            toast.error("Please add a room to the booking.");
+            return;
+        }
+        if (requestBody.channel === "") {
+            // Show an error message
+            toast.error("Please select a channel for the booking.");
+            return;
+        }
         // Make a POST request to the backend to create a new booking
         console.log("Posting...");
         console.log(requestBody);
@@ -150,27 +168,32 @@ export function CreateBooking() {
         navigate('/booking');
     };
 
+    const handleBack = () => {
+        navigate('/booking');
+    };
+
     return (
         <Layout>
             <div style={{margin: '0 20px 20px 20px' }}>
                 <div style={{display: 'flex', flexDirection: 'row', margin:'20px 0px 20px 0px'}}>
                     <IconButton
-                        variant={"outlined"}
+                        variant="outlined"
+                        onClick={handleBack}
                     >
-                        <ArrowBackIcon />
+                        <ArrowBackIcon /> {/* This is the icon for the back button */}
                     </IconButton>
                     <Typography variant="h4" fontWeight="bold">
                         Create Booking
                     </Typography>
                 </div>
 
-                <Button variant={"contained"} color={"primary"} onClick={handleSaveClick} startIcon={<SaveIcon />} style={{marginBottom: '10px'}}>
+                <Button variant={"contained"} color={"primary"} onClick={handleSaveClick} startIcon={<SaveIcon />} style={{marginBottom: '20px'}}>
                     Save
                 </Button>
 
                 {/*TODO: Pass the guest id to this page from the 'Attach Guest' page*/}
                 <Grid container spacing={2} rowSpacing={2}>
-                    <Grid item xs={4}>
+                    <Grid item sm={12} md={4}>
                         <FormControl fullWidth>
                             <FormControl  style={{marginBottom: '20px'}}>
                                 <InputLabel>Guest Name</InputLabel>
@@ -202,7 +225,7 @@ export function CreateBooking() {
                                 <InputLabel id="source-label">Channel</InputLabel>
                                 <Select
                                     label="Channel"
-                                    defaultValue="AirBnb"
+                                    defaultValue={requestBody.channel}
                                     onChange={handleUpdateChannel}
                                 >
                                     <MenuItem value={"AirBnb"}>AirBnb</MenuItem>
@@ -226,7 +249,7 @@ export function CreateBooking() {
                         </FormControl>
                     </Grid>
 
-                    <Grid item xs="8">
+                    <Grid item sm={12} md={8} sx={{overflow: 'hidden'}}>
                         <div style={{display: 'flex'}}>
                             <Typography style={{marginRight: '10px'}}>
                                 <h3>Reservations</h3>
