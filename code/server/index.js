@@ -14,7 +14,7 @@ app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: false }));
 
 const corsOptions = {
-  origin: ["http://localhost:3000", "https://team-29-project.vercel.app/"],
+  origin: ["http://localhost:3000", "https://team-29-project.vercel.app"],
   credential: true,
   optionSuccessStatus: 200, // return status for success
 };
