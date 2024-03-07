@@ -251,15 +251,17 @@ const AvailableRoomsRadioGroup = ({ selectedRoom, handleRoomChange, rooms }) => 
  * @param open
  * @param handleClose
  * @param handleEditRoom
+ * @param defDateIn
  * @returns {JSX.Element}
  * @constructor
  */
-export const EditReservationDialog = ({open, handleClose, handleEditRoom}) => {
+export const EditReservationDialog = ({open, handleClose, handleEditRoom, defDateIn}) => {
 
     const [roomToBeAdded, setRoomToBeAdded] = useState({});
     const [selectedRoom, setSelectedRoom] = useState('');
-    const [dateIn, setDateIn] = React.useState(null);
+    const [dateIn, setDateIn] = React.useState(defDateIn);
     const [dateOut, setDateOut] = React.useState(null);
+    // const [defDateIn, setDefDateIn] = React.useState(currentDateIn);
 
     // Handle the change when a room from 'Available Rooms' is selected
     const handleRoomChange = (event) => {

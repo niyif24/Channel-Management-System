@@ -57,8 +57,18 @@ import serverUrl from "../../config/host";
 // };
 
 export function CreateBooking() {
+    const defaultRoom = {
+        id: 0,
+        floor: 1,
+        type: 'Standard',
+        checkInDate: dayjs().format('YYYY-MM-DD'), // Current date as default
+        checkOutDate: dayjs().add(1, 'day').format('YYYY-MM-DD'), // Next day as default checkout
+        price: 100, // Example price
+        status: 0, // Assuming 0 is for 'Not Checked In'
+    };
+    const [reservation, setReservation] = useState([defaultRoom]);
     const navigate = useNavigate();
-    const [reservation, setReservation] = useState([]);
+    // const [reservation, setReservation] = useState([]);
     const [requestBody, setRequestBody] = useState({
         newBooking: true,
         guestId: 11, // Sample data, replace with actual guest ID when the attach guest feature is implemented
@@ -278,10 +288,22 @@ const RoomTable = ({ roomsData, handleRemoveReservation }) => {
         channel: "Reception",
         notes: "",
     });
+    const today = new Date();
+    let dateString = `${today.getFullYear()}-${('0' + (today.getMonth() + 1)).slice(-2)}-${('0' + today.getDate()).slice(-2)}`;
+    const [defDateIn, setDefDateIn] = React.useState(dayjs());
     const [open, setOpen] = useState(false);
 
-    const handleOpenDialog = () => {
+    const handleOpenDialog = (date) => {
         setOpen(true);
+        setDefDateIn(dayjs(date));
+    };
+
+    const handleDefDates = (date) => {
+
+        console.log(typeof date);
+        console.log("Setting default date as " + date);
+        setDefDateIn(dayjs(date));
+        console.log(defDateIn);
     };
 
     const handleCloseDialog = () => {
@@ -335,7 +357,7 @@ const RoomTable = ({ roomsData, handleRemoveReservation }) => {
                 {/*If no rooms are selected display message in the center of the table*/}
                 {roomsData.length > 0 ? (
                     <TableBody>
-                        {roomsData.map((room, index) => (
+                        {roomsData.map((room, index) =>  (
                             <TableRow key={index}>
                                 <TableCell>{room.id}</TableCell>
                                 <TableCell>{room.floor}</TableCell>
@@ -351,10 +373,19 @@ const RoomTable = ({ roomsData, handleRemoveReservation }) => {
                                     </Select>
                                 </TableCell>
                                 <TableCell>
-                                    <Button margin="dense" onClick={handleOpenDialog} startIcon={<EditIcon />} style={{marginRight: '5px'}}>
+                                    <Button margin="dense" onClick={() => {
+                                        handleOpenDialog(room.checkInDate);
+                                        // handleDefDates(room.checkInDate);
+                                    }} startIcon={<EditIcon />} style={{marginRight: '5px'}}>
                                         Edit
                                     </Button>
-                                    <Button margin="dense" onClick={handleRemoveReservation(room)} startIcon={<DeleteIcon />}>
+                                    <EditReservationDialog
+                                        open={open}
+                                        handleClose={handleCloseDialog}
+                                        handleEditRoom={handleEditReservation}
+                                        defDateIn={dayjs(room.checkInDate)}
+                                    />
+                                    <Button margin="dense" onClick={handleRemoveReservation(room)} startIcon={<DeleteIcon/>}>
                                         Remove
                                     </Button>
                                 </TableCell>
@@ -368,7 +399,6 @@ const RoomTable = ({ roomsData, handleRemoveReservation }) => {
                     </TableHead>
                 )}
             </Table>
-            <EditReservationDialog open={open} handleClose={handleCloseDialog} handleEditRoom={handleEditReservation} />
         </TableContainer>
     );
 };
