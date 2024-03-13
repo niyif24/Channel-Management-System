@@ -83,10 +83,8 @@ export function CreateBooking() {
         setOpen(false);
     };
 
-
     const handleAddReservation = (row) => {
         try {
-            console.log("Before dup")
             if (reservation.length == 0)
             {
                 console.log("Not arrat");
@@ -101,23 +99,26 @@ export function CreateBooking() {
         // Validation check to ensure no items are added
         // Check all items in reservation data structure.
         const duplicate = reservation.map((item,index) => {
-            if (item.id == row.roomId && item.floor == row.floor){
-                if (item.checkInDate == row.checkInDate || item.checkOutDate == row.checkOutDate){
+            if (item.id == row.roomId && item.floor == row.floor) {
+                if (item.checkInDate == row.checkInDate || item.checkOutDate == row.checkOutDate) {
                     setOpen(false);
-                    toast.error("Add Room Unsuccessful - Booking Overlap");
+                    toast.error("Add Room Unsuccessful - Room Overlap");
                     throw new Error("Duplicate booking");
-                }
-                else
-                {
-                    console.log("Different");
-                }
-            }
-            else {
-            }
+                } else {
+                    const startBooking = new Date(item.checkInDate);
+                    const endBooking = new Date(item.checkOutDate);
+                    const newStartBooking = new Date(row.checkInDate);
+                    const newEndBooking = new Date(row.checkOutDate);
 
+                    if ((newStartBooking >= startBooking && newStartBooking <= endBooking) || (newEndBooking >= startBooking && newEndBooking <= endBooking)) {
+                        setOpen(false);
+                        toast.error("Add Room Unsuccessful - Date Overlap");
+                        throw new Error("Date overlap in booking");
+                    }
+                }
+            }
         });
 
-        console.log(reservation);
         // This Data will be used to display the rooms in the table
         setReservation(prevData => [...prevData, {
             id: row.roomId,
