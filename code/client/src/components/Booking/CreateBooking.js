@@ -99,22 +99,16 @@ export function CreateBooking() {
         // Validation check to ensure no items are added
         // Check all items in reservation data structure.
         const duplicate = reservation.map((item,index) => {
-            if (item.id == row.roomId && item.floor == row.floor) {
-                if (item.checkInDate == row.checkInDate || item.checkOutDate == row.checkOutDate) {
-                    setOpen(false);
-                    toast.error("Add Room Unsuccessful - Room Overlap");
-                    throw new Error("Duplicate booking");
-                } else {
-                    const startBooking = new Date(item.checkInDate);
-                    const endBooking = new Date(item.checkOutDate);
-                    const newStartBooking = new Date(row.checkInDate);
-                    const newEndBooking = new Date(row.checkOutDate);
+            if (item.id === row.roomId && item.floor === row.floor) {
+                const startBooking = new Date(item.checkInDate);
+                const endBooking = new Date(item.checkOutDate);
+                const newStartBooking = new Date(row.checkInDate);
+                const newEndBooking = new Date(row.checkOutDate);
 
-                    if ((newStartBooking >= startBooking && newStartBooking <= endBooking) || (newEndBooking >= startBooking && newEndBooking <= endBooking)) {
-                        setOpen(false);
-                        toast.error("Add Room Unsuccessful - Date Overlap");
-                        throw new Error("Date overlap in booking");
-                    }
+                if ((newStartBooking >= startBooking && newStartBooking < endBooking) || (newEndBooking > startBooking && newEndBooking <= endBooking)) {
+                    setOpen(false);
+                    toast.error("Add Room Unsuccessful - Date Overlap");
+                    throw new Error("Date overlap in booking");
                 }
             }
         });
@@ -182,11 +176,11 @@ export function CreateBooking() {
             toast.error("Please add a room to the booking.");
             return;
         }
-        if (requestBody.channel === "") {
-            // Show an error message
-            toast.error("Please select a channel for the booking.");
-            return;
-        }
+        // if (requestBody.channel === "") {
+        //     // Show an error message
+        //     toast.error("Please select a channel for the booking.");
+        //     return;
+        // }
         // Make a POST request to the backend to create a new booking
         console.log("Posting...");
         console.log(requestBody);
@@ -307,8 +301,14 @@ export function CreateBooking() {
 }
 
 const TotalPrice = ({ roomsData }) => {
-    // Calculate total price based on room data
-    const totalPrice = roomsData.reduce((sum, room) => sum + room.price, 0);
+    // Calculate total price based on room data and the number of days booked for each room
+    const totalPrice = roomsData.reduce((sum, room) => {
+        const checkInDate = dayjs(room.checkInDate);
+        const checkOutDate = dayjs(room.checkOutDate);
+        const duration = checkOutDate.diff(checkInDate, 'day');
+        return sum + (room.price * duration);
+    }, 0);
+
     return (
         <FormControl fullWidth>
             <TextField
@@ -337,8 +337,8 @@ const RoomTable = ({ roomsData, handleRemoveReservation }) => {
                         <TableCell>Type</TableCell>
                         <TableCell>Checkin Date</TableCell>
                         <TableCell>Checkout Date</TableCell>
-                        <TableCell>Price</TableCell>
-                        <TableCell>Status</TableCell>
+                        <TableCell>Price Per Night</TableCell>
+                        {/*<TableCell>Status</TableCell>*/}
                         <TableCell>Actions</TableCell>
                     </TableRow>
                 </TableHead>
@@ -353,13 +353,13 @@ const RoomTable = ({ roomsData, handleRemoveReservation }) => {
                                 <TableCell>{room.checkInDate}</TableCell>
                                 <TableCell>{room.checkOutDate}</TableCell>
                                 <TableCell>{room.price}</TableCell>
-                                <TableCell>
-                                    <Select defaultValue={room.status} style={{width: '160px'}}>
-                                        <MenuItem value={0}>Not Checked In</MenuItem>
-                                        <MenuItem value={1}>Checked In</MenuItem>
-                                        <MenuItem value={2}>Checked Out</MenuItem>
-                                    </Select>
-                                </TableCell>
+                                {/*<TableCell>*/}
+                                {/*    <Select defaultValue={room.status} style={{width: '160px'}}>*/}
+                                {/*        <MenuItem value={0}>Not Checked In</MenuItem>*/}
+                                {/*        <MenuItem value={1}>Checked In</MenuItem>*/}
+                                {/*        <MenuItem value={2}>Checked Out</MenuItem>*/}
+                                {/*    </Select>*/}
+                                {/*</TableCell>*/}
                                 <TableCell>
                                     <Button margin="dense" onClick={() => {}} startIcon={<EditIcon />} style={{marginRight: '5px'}}>
                                         Edit
