@@ -293,8 +293,12 @@ export const AddReservationDialog = (props) => {
             checkInDate: dateIn.format('YYYY-MM-DD'),
             checkOutDate: dateOut.format('YYYY-MM-DD'),
         };
-        props.handleAddRoom(roomWithDates);
-        toast.success("Add Room Successful");
+        try {
+            props.handleAddRoom(roomWithDates);
+        }
+        catch (e) {
+            console.log("Duplicate booking entered")
+        }
     };
 
     const getAvailableRooms = () => {

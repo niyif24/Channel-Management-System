@@ -83,7 +83,41 @@ export function CreateBooking() {
         setOpen(false);
     };
 
+
     const handleAddReservation = (row) => {
+        try {
+            console.log("Before dup")
+            if (reservation.length == 0)
+            {
+                console.log("Not arrat");
+            }
+            else{
+                duplicate();
+            }}
+        catch (error){
+            console.log("Error caught");
+        }
+
+        // Validation check to ensure no items are added
+        // Check all items in reservation data structure.
+        const duplicate = reservation.map((item,index) => {
+            if (item.id == row.roomId && item.floor == row.floor){
+                if (item.checkInDate == row.checkInDate || item.checkOutDate == row.checkOutDate){
+                    setOpen(false);
+                    toast.error("Add Room Unsuccessful - Booking Overlap");
+                    throw new Error("Duplicate booking");
+                }
+                else
+                {
+                    console.log("Different");
+                }
+            }
+            else {
+            }
+
+        });
+
+        console.log(reservation);
         // This Data will be used to display the rooms in the table
         setReservation(prevData => [...prevData, {
             id: row.roomId,
