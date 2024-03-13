@@ -292,14 +292,15 @@ const RoomTable = ({ roomsData, handleRemoveReservation }) => {
     let dateString = `${today.getFullYear()}-${('0' + (today.getMonth() + 1)).slice(-2)}-${('0' + today.getDate()).slice(-2)}`;
     const [defDateIn, setDefDateIn] = React.useState(dayjs());
     const [open, setOpen] = useState(false);
+    const [dates, setDates] = useState({});
 
-    const handleOpenDialog = (date) => {
+    const handleOpenDialog = (checkInDate, checkOutDate) => {
+        // setCheckInDate(checkInDate);
+        // setCheckOutDate(checkOutDate);
         setOpen(true);
-        setDefDateIn(dayjs(date));
     };
 
     const handleDefDates = (date) => {
-
         console.log(typeof date);
         console.log("Setting default date as " + date);
         setDefDateIn(dayjs(date));
@@ -310,29 +311,10 @@ const RoomTable = ({ roomsData, handleRemoveReservation }) => {
         setOpen(false);
     };
 
-    const handleEditReservation = (row) => {
-        // This Data will be used to display the rooms in the table
-        setReservation(prevData => [...prevData, {
-            id: row.roomId,
-            floor: row.floor,
-            type: row.type,
-            checkInDate: row.checkInDate,
-            checkOutDate: row.checkOutDate,
-            price: row.price,
-            status: row.status,
-        }]);
-
-        // Update the request body with the new room data
-        setRequestBody(prevState => ({
-            ...prevState, // Spread the existing state to retain other key-value pairs
-            rooms: [
-                ...prevState.rooms, // Spread the existing rooms array to retain existing room data
-                {
-                    roomId: row.roomId,
-                    checkInDate: row.checkInDate,
-                    checkOutDate: row.checkOutDate,
-                }
-            ]
+    const handleEditReservation = (roomId, newCheckInDate, newCheckOutDate) => {
+        setDates(prevDates => ({
+            ...prevDates,
+            [roomId]: { checkInDate: newCheckInDate, checkOutDate: newCheckOutDate }
         }));
         console.log("Create Booking...");
         console.log(requestBody);
@@ -358,40 +340,42 @@ const RoomTable = ({ roomsData, handleRemoveReservation }) => {
                 {roomsData.length > 0 ? (
                     <TableBody>
                         {roomsData.map((room, index) =>  (
-                            <TableRow key={index}>
-                                <TableCell>{room.id}</TableCell>
-                                <TableCell>{room.floor}</TableCell>
-                                <TableCell>{room.type}</TableCell>
-                                <TableCell>{room.checkInDate}</TableCell>
-                                <TableCell>{room.checkOutDate}</TableCell>
-                                <TableCell>{room.price}</TableCell>
-                                <TableCell>
-                                    <Select defaultValue={room.status} style={{width: '160px'}}>
-                                        <MenuItem value={0}>Not Checked In</MenuItem>
-                                        <MenuItem value={1}>Checked In</MenuItem>
-                                        <MenuItem value={2}>Checked Out</MenuItem>
-                                    </Select>
-                                </TableCell>
-                                <TableCell>
-                                    <Button margin="dense" onClick={() => {
-                                        handleOpenDialog(room.checkInDate);
-                                        // handleDefDates(room.checkInDate);
-                                    }} startIcon={<EditIcon />} style={{marginRight: '5px'}}>
-                                        Edit
-                                    </Button>
-                                    <EditReservationDialog
-                                        open={open}
-                                        handleClose={handleCloseDialog}
-                                        handleEditRoom={handleEditReservation}
-                                        defDateIn={dayjs(room.checkInDate)}
-                                        defDateOut={dayjs(room.checkOutDate)}
-                                    />
-                                    <Button margin="dense" onClick={handleRemoveReservation(room)} startIcon={<DeleteIcon/>}>
-                                        Remove
-                                    </Button>
-                                </TableCell>
-                            </TableRow>
-                        ))}
+                                <TableRow key={index}>
+                                    <TableCell>{room.id}</TableCell>
+                                    <TableCell>{room.floor}</TableCell>
+                                    <TableCell>{room.type}</TableCell>
+                                    <TableCell>{dates[room.id] ? dates[room.id].checkInDate : room.checkInDate}</TableCell>
+                                    <TableCell>{dates[room.id] ? dates[room.id].checkOutDate : room.checkOutDate}</TableCell>
+                                    <TableCell>{room.price}</TableCell>
+                                    <TableCell>
+                                        <Select defaultValue={room.status} style={{width: '160px'}}>
+                                            <MenuItem value={0}>Not Checked In</MenuItem>
+                                            <MenuItem value={1}>Checked In</MenuItem>
+                                            <MenuItem value={2}>Checked Out</MenuItem>
+                                        </Select>
+                                    </TableCell>
+                                    <TableCell>
+                                        <Button margin="dense" onClick={() => {
+                                            handleOpenDialog(room.checkInDate, room.checkOutDate);
+                                            // handleDefDates(room.checkInDate);
+                                        }} startIcon={<EditIcon />} style={{marginRight: '5px'}}>
+                                            Edit
+                                        </Button>
+                                        <EditReservationDialog
+                                            open={open}
+                                            handleClose={handleCloseDialog}
+                                            handleEditRoom={(newCheckInDate, newCheckOutDate) => {
+                                                handleEditReservation(room.id, newCheckInDate, newCheckOutDate)
+                                            }}
+                                            defDateIn={dayjs(room.checkInDate)}
+                                            defDateOut={dayjs(room.checkOutDate)}
+                                        />
+                                        <Button margin="dense" onClick={handleRemoveReservation(room)} startIcon={<DeleteIcon/>}>
+                                            Remove
+                                        </Button>
+                                    </TableCell>
+                                </TableRow>
+                            ))}
                     </TableBody>) : (
                     <TableHead>
                         <Typography>

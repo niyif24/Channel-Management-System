@@ -302,7 +302,7 @@ export const EditReservationDialog = ({open, handleClose, handleEditRoom, defDat
             checkOutDate: dateOut.format('YYYY-MM-DD'),
         };
 
-        handleEditRoom(roomWithDates);
+        handleEditRoom(roomWithDates.checkInDate, roomWithDates.checkOutDate);
     };
 
     const [rooms, setRooms] = useState([]);
