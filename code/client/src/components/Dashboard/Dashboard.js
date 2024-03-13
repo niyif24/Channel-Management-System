@@ -1,13 +1,19 @@
 import { Layout } from "../Layout";
 import React, { useState, useEffect } from "react";
-import { Typography } from "@mui/material";
+import {
+  Select,
+  MenuItem,
+  FormControl,
+  InputLabel,
+  Typography,
+} from "@mui/material";
 import Box from "@mui/material/Box";
-import InputLabel from "@mui/material/InputLabel";
-import MenuItem from "@mui/material/MenuItem";
-import Select, { SelectChangeEvent } from "@mui/material/Select";
 import serverUrl from "../../config/host";
 import axios from "axios";
 import useMediaQuery from "@mui/material/useMediaQuery";
+import "../../styles/dashboard.css";
+import TopDealBox from "./TopDealBox";
+import StatBox from "./StatBox";
 
 export function Dashboard() {
   const [message, setMessage] = useState("");
@@ -72,36 +78,50 @@ export function Dashboard() {
   useEffect(() => {
     getQuote();
     generateMonths();
-    setMonth(monthsList.length > 0 ? monthsList[0].value : ""); // Set default to the first month in the list
   }, []);
 
   return (
     <Layout>
       <div data-testid="dashboard-title" className="section-title">
-        <div style={{ display: "flex", justifyContent: "space-between" }}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
           <Typography
             variant="h4"
             fontWeight="bold"
-            style={{ margin: "25px 0px 15px 0px" }}
+            style={{
+              margin: "25px 30px 15px 0px",
+              fontSize: isSmallScreen ? "30px" : "38px",
+            }}
           >
             Dashboard
           </Typography>
           <Box sx={{ minWidth: 120, width: isSmallScreen ? "180px" : "240px" }}>
-            <InputLabel
-              id="demo-simple-select-label"
-              style={{ fontSize: isSmallScreen ? "16px" : "18px" }}
-            >
+            <InputLabel style={{ fontSize: isSmallScreen ? "16px" : "18px" }}>
               Month
             </InputLabel>
             <Select
               labelId="demo-simple-select-label"
               id="demo-simple-select"
+              displayEmpty
               value={month}
               label="Month"
               onChange={handleChange}
               style={{
-                width: "100%",
+                width: isSmallScreen ? "180px" : "240px",
                 fontSize: isSmallScreen ? "12px" : "16px",
+              }}
+              renderValue={(value) => {
+                const selectedOption = monthsList.find(
+                  (option) => option.value === value
+                );
+                return selectedOption
+                  ? selectedOption.label
+                  : monthsList[0]?.label || "";
               }}
             >
               {monthsList.map((option) => (
@@ -116,7 +136,17 @@ export function Dashboard() {
             </Select>
           </Box>
         </div>
-        <p>{message}.</p>
+        <p>{message} </p>
+        <div className="main-grid">
+          <div className="box box1">
+            <TopDealBox />
+          </div>
+          <div className="box box2"><StatBox /></div>
+          <div className="box box3"><StatBox /></div>
+          <div className="box box4"><StatBox /></div>
+          <div className="box box5">Box5</div>
+          <div className="box box6">Box6</div>
+        </div>
       </div>
     </Layout>
   );
