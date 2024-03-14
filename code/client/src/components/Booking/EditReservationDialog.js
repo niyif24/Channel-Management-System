@@ -348,7 +348,7 @@ export const EditReservationDialog = ({open, handleClose, handleEditRoom, defDat
                     <CloseIcon/>
                 </IconButton>
                 <DialogTitle fontWeight="bold">
-                    Add Reservation
+                    Edit Reservation
                 </DialogTitle>
                 <DialogContent>
                     <FilterComponent dateIn={dateIn} handleDateInChange={handleDateInChange}
