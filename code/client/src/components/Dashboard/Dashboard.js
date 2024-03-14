@@ -116,7 +116,7 @@ export function Dashboard() {
     const getQuote = () => {
       console.log("Fetching quote...");
       axios
-        .get("http://" + serverUrl + ":8080/api/tests")
+        .get(serverUrl + "/api/tests")
         .then((res) => {
           // if get successful response from api call
           const message = res.data.message;

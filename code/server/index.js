@@ -14,7 +14,7 @@ app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: false }));
 
 const corsOptions = {
-  origin: "*",
+  origin: ["http://localhost:3000", "https://team-29-project.vercel.app"],
   credential: true,
   optionSuccessStatus: 200, // return status for success
 };
@@ -22,13 +22,13 @@ app.use(cors(corsOptions));
 
 const testsRoutes = require("./routes/tests");
 const bookingsRoutes = require("./routes/bookings");
-const reservationRoutes =  require("./routes/reservations.js");
+const reservationRoutes = require("./routes/reservations.js");
 const roomRoutes = require("./routes/rooms.js");
 const guestsRoutes = require("./routes/guests");
 
 app.use("/api/tests", testsRoutes);
-app.use('/api/reservations', reservationRoutes);
-app.use('/api/rooms', roomRoutes);
+app.use("/api/reservations", reservationRoutes);
+app.use("/api/rooms", roomRoutes);
 app.use("/api/bookings", bookingsRoutes);
 app.use("/api/rooms", roomRoutes);
 app.use("/api/guests", guestsRoutes);

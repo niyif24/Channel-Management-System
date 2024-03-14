@@ -12,6 +12,9 @@ import {EditGuest} from "./Guest/EditGuest";
 import {ViewGuest} from "./Guest/ViewGuest";
 import {CreateGuest} from "./Guest/CreateGuest";
 import {AllBookings} from "./Guest/AllBookings";
+import {Toaster} from "react-hot-toast";
+import {EditBooking} from "./Booking/EditBooking";
+import {ViewBooking} from "./Booking/ViewBooking";
 
 export const AppRoutes = () => {
     return (
@@ -30,12 +33,15 @@ export const AppRoutes = () => {
             <Route exact path="/guest/view-guest" element={<ViewGuest />} />
             <Route exact path="/guest/create-guest" element={<CreateGuest />} />
             <Route exact path="/guest/all-bookings" element={<AllBookings />} />
+            <Route exact path="/EditBooking" element={<EditBooking />} />
+            <Route exact path="/ViewBooking" element={<ViewBooking />} />
         </Routes>
     )
 }
 function App() {
   return (
       <BrowserRouter>
+          <Toaster/>
           <AppRoutes />
       </BrowserRouter>
   );

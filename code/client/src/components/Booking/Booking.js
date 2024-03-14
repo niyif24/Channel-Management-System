@@ -3,26 +3,27 @@ import {useNavigate} from "react-router-dom";
 import {DataTable} from "../DataTable";
 import {Layout} from "../Layout";
 import {
-    Button, Dialog, DialogActions, DialogContent, DialogTitle,
+    Button,
+    Dialog,
+    DialogActions,
+    DialogContent,
+    DialogTitle,
     FormControl,
-    IconButton,
     InputLabel,
     MenuItem,
-    Paper,
     Select,
     TextField,
     Typography
 } from "@mui/material";
-import AddIcon from '@mui/icons-material/Add';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import {GridColDef, GridRowParams} from "@mui/x-data-grid";
 import {LocalizationProvider} from "@mui/x-date-pickers";
 import {AdapterDayjs} from "@mui/x-date-pickers/AdapterDayjs";
 import {DatePicker} from "@mui/x-date-pickers/DatePicker";
-import SearchIcon from "@mui/icons-material/Search";
 import axios from "axios";
 import serverUrl from "../../config/host";
+import { format } from 'date-fns';
 
 /**
  * The `main` function for booking search
@@ -30,7 +31,7 @@ import serverUrl from "../../config/host";
  * @returns {JSX.Element}
  * @constructor
  */
-export function Booking() {
+export function Booking({navigation}) {
     const [open, setOpenPopup] = useState(false);
     const navigate = useNavigate();
     const [deleteId, setDeleteId] = useState(-1);
@@ -38,12 +39,18 @@ export function Booking() {
     // Define dummy data for the source dropdown
     const sourceOptions = ["Option 1", "Option 2", "Option 3"];
     const dataColumns: GridColDef[] = [
-        {field: 'bookingId', headerName: 'Booking ID', width: 150},
-        {field: 'guestId', headerName: 'Guest ID', width: 150},
-        {field: 'dateBookingMade', headerName: 'Date Booking Made', width: 300},
+        {field: 'bookingId', headerName: 'Booking ID', width: 150, renderCell: (params) => (
+                <Button
+                    variant="text"
+                    onClick={() => {navigate('/ViewBooking'); broadcastID(params.id);}}
+                >
+                    {params.value}
+                </Button>
+            )},
+        {field: 'dateBookingMade', headerName: 'Date Booking Made', width: 200},
         { field: 'name', headerName: 'Name', width: 150 },
         { field: 'telephone', headerName: 'Telephone', width: 150 },
-        { field: 'email', headerName: 'Email', width: 200 },
+        { field: 'email', headerName: 'Email', width: 300 },
         { field: 'channel', headerName: 'Channel', width: 120 },
         {
             field: 'actions',
@@ -54,7 +61,7 @@ export function Booking() {
                 <Button
                     variant="text"
                     startIcon={<EditIcon />}
-                    onClick={()=> {}}
+                    onClick={() => {navigate('/EditBooking'); broadcastID(params.id);}}
                     style={{ marginRight: '5px' }}
                 >
                     Edit
@@ -69,11 +76,14 @@ export function Booking() {
             ]
         }
     ];
-
+    const broadcastID = (id) => {
+        localStorage.setItem('identification',id.toString())
+        console.log(id);
+    };
     const getAllBookings = () => {
         console.log("Fetching bookings...");
         axios
-            .get("http://" + serverUrl + ":8080/api/bookings")
+            .get(serverUrl + "/api/bookings")
             .then((res) => {
                 if (res.data && Array.isArray(res.data)) {
                     console.log(res.data);
@@ -83,7 +93,7 @@ export function Booking() {
                         name: booking.first_name +" "+ booking.last_name,
                         telephone: booking.phone_number,
                         email: booking.email_address,
-                        dateBookingMade: booking.date_booking_made,
+                        dateBookingMade: format(new Date(booking.date_booking_made), 'dd-MM-yyyy'),
                         channel: booking.channel,
                     }));
                     setDataRows(transformedData);
@@ -101,7 +111,7 @@ export function Booking() {
         console.log("Deleting booking");
         console.log(deleteId);
         axios
-            .delete("http://" + serverUrl + ":8080/api/bookings/delete/"+deleteId)
+            .delete(serverUrl + "/api/bookings/delete/"+deleteId)
             .then(r => getAllBookings())
         setOpenPopup(false);
     };
@@ -196,4 +206,4 @@ export function Booking() {
     );
 }
 
-
+export default Booking;

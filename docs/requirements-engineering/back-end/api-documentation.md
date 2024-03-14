@@ -15,10 +15,10 @@ All endpoints URL must be prefixed with the host IP and the port number, i.e. 80
 | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
 | B1 | /api/bookings | GET | Select all bookings for display | Jay | - | https://prnt.sc/73jfVMPoLcDg |
 | B2 | /api/bookings/create | POST | Create a new booking after adding rooms | Jay | https://prnt.sc/XTVOlSRxodA0 | https://prnt.sc/8g3JQWEmdcZe |
-| B3 | /api/bookings/edit | PUT | Edit an existing booking | Jay | https://prnt.sc/EAnWGAhUBLZQ | https://prnt.sc/esLs7Muuo0iE |
+| B3 | /api/bookings/edit | PUT | Edit an existing booking | Jay | https://prnt.sc/esLs7Muuo0iE | https://prnt.sc/EAnWGAhUBLZQ |
 | B4 | /api/bookings/delete/:id | DELETE | Delete an existing booking (and all reservations) | Jay | - | https://prnt.sc/6Z8f0uVHTCc7 |
 | B5 | /api/bookings/filterRooms | POST | Added api for filtering available rooms based on room type and date range | Jay | https://prnt.sc/NVIeEQFWt8AI | https://prnt.sc/V2cZrWvOYM9x |
-| B6 | /api/bookings/bookingDetails/:id | GET | Select booking details (and associated reservations) for a specific booking id (for auto-input when editing) | Jay | - | https://prnt.sc/lgepj5Oymmpy |
+| B6 | /api/bookings/bookingDetails/:id | GET | Select booking details (and associated reservations) for a specific booking id (for auto-input when editing) | Jay | - | https://prnt.sc/nmfhx0KJs_ft |
 
 #### API Endpoint Guests:
 `http://localhost:8080/api/bookings`
