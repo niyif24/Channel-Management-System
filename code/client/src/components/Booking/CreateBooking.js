@@ -61,7 +61,7 @@ import toast from "react-hot-toast";
 
 export function CreateBooking() {
     const navigate = useNavigate();
-    const [reservation, setReservation] = useState([]);
+    const [reservations, setReservations] = useState([]);
     const [requestBody, setRequestBody] = useState({
         newBooking: true,
         guestId: 11, // Sample data, replace with actual guest ID when the attach guest feature is implemented
@@ -86,7 +86,7 @@ export function CreateBooking() {
 
     const handleAddReservation = (row) => {
         try {
-            if (reservation.length == 0)
+            if (reservations.length === 0)
             {
                 console.log("Not arrat");
             }
@@ -98,8 +98,8 @@ export function CreateBooking() {
         }
 
         // Validation check to ensure no items are added
-        // Check all items in reservation data structure.
-        const duplicate = reservation.map((item,index) => {
+        // Check all items in reservations data structure.
+        const duplicate = reservations.map((item,index) => {
             if (item.id === row.roomId && item.floor === row.floor) {
                 const startBooking = new Date(item.checkInDate);
                 const endBooking = new Date(item.checkOutDate);
@@ -115,7 +115,7 @@ export function CreateBooking() {
         });
 
         // This Data will be used to display the rooms in the table
-        setReservation(prevData => [...prevData, {
+        setReservations(prevData => [...prevData, {
             id: row.roomId,
             floor: row.floor,
             type: row.type,
@@ -142,9 +142,37 @@ export function CreateBooking() {
         setOpen(false);
     };
 
+    const handleEditReservation = (newReservation, oldReservation) => {
+        // Update the reservation in the table
+        console.log("Old Reservation: ", oldReservation.roomId);
+        console.log("New Reservation: ", newReservation);
+        const updatedReservations = reservations.map((item) => {
+            console.log(dayjs(item.checkInDate).format('DD/MM/YYYY') === dayjs(oldReservation.checkInDate).format('DD/MM/YYYY'));
+            if (
+                item.id === oldReservation.roomId &&
+                dayjs(item.checkInDate).format('DD/MM/YYYY') === dayjs(oldReservation.checkInDate).format('DD/MM/YYYY') &&
+                dayjs(item.checkOutDate).format('DD/MM/YYYY') === dayjs(oldReservation.checkOutDate).format('DD/MM/YYYY')) {
+                return {
+                    ...item,
+                    id: newReservation.roomId,
+                    floor: newReservation.floor,
+                    type: newReservation.type,
+                    checkInDate: dayjs(newReservation.checkInDate).format('DD/MM/YYYY'),
+                    checkOutDate: dayjs(newReservation.checkOutDate).format('DD/MM/YYYY'),
+                    price: newReservation.price,
+                    status: newReservation.status,
+                };
+            } else {
+                return item;
+            }
+        });
+        setReservations(updatedReservations);
+        console.log("Updated Reservations: ", updatedReservations);
+    };
+
     const handleRemoveReservation = (row) => {
         // Remove the room from the table
-        // setReservation(reservation.filter((room) => room.id !== row.id));
+        // setReservation(reservations.filter((room) => room.id !== row.id));
         // setRequestBody(prevState => ({
         //     ...prevState,
         //     rooms: prevState.rooms.filter((room) => room.roomId !== row.id)
@@ -290,20 +318,20 @@ export function CreateBooking() {
                         </div>
 
                         <FormControl fullWidth>
-                            <RoomTable roomsData={reservation} handleRemoveReservation={handleRemoveReservation} style={{marginBottom: '10px'}}/>
-                            <TotalPrice roomsData={reservation} />
+                            <RoomTable reservations={reservations} handleEditReservation={handleEditReservation} handleRemoveReservation={handleRemoveReservation} style={{marginBottom: '10px'}}/>
+                            <TotalPrice reservations={reservations} />
                         </FormControl>
                     </Grid>
                 </Grid>
-                <AddReservationDialog open={open} handleClose={handleCloseDialog} handleAddRoom={handleAddReservation} />
+                <AddReservationDialog open={open} handleClose={handleCloseDialog} handleAddRoom={handleAddReservation}/>
             </div>
         </Layout>
     );
 }
 
-const TotalPrice = ({ roomsData }) => {
+const TotalPrice = (props) => {
     // Calculate total price based on room data and the number of days booked for each room
-    const totalPrice = roomsData.reduce((sum, room) => {
+    const totalPrice = props.reservations.reduce((sum, room) => {
         const checkInDate = dayjs(room.checkInDate);
         const checkOutDate = dayjs(room.checkOutDate);
         const duration = checkOutDate.diff(checkInDate, 'day');
@@ -327,21 +355,12 @@ const TotalPrice = ({ roomsData }) => {
     );
 };
 
-const RoomTable = ({ roomsData, handleRemoveReservation }) => {
-    const [reservation, setReservation] = useState([]);
-    const [requestBody, setRequestBody] = useState({
-        newBooking: true,
-        guestId: 11, // Sample data, replace with actual guest ID when the attach guest feature is implemented
-        rooms: [],
-        channel: "Reception",
-        notes: "",
-    });
+const RoomTable = (props) => {
     const today = new Date();
     let dateString = `${today.getFullYear()}-${('0' + (today.getMonth() + 1)).slice(-2)}-${('0' + today.getDate()).slice(-2)}`;
     const [defDateIn, setDefDateIn] = React.useState(dayjs());
     const [open, setOpen] = useState(false);
     const [dates, setDates] = useState({});
-
     const handleOpenDialog = () => {
         setOpen(true);
     };
@@ -356,25 +375,6 @@ const RoomTable = ({ roomsData, handleRemoveReservation }) => {
     const handleCloseDialog = () => {
         setOpen(false);
     };
-
-    const handleEditReservation = (room, newCheckInDate, newCheckOutDate) => {
-        setDates(prevDates => ({
-            ...prevDates,
-            [room.id]: {
-                checkInDate: newCheckInDate,
-                checkOutDate: newCheckOutDate
-            }
-        }));
-        console.log("Editing Booking...");
-        console.log(room.id);
-        console.log(room.checkInDate);
-        console.log(room.checkOutDate);
-        // console.log(dates[room.id].checkInDate);
-        // console.log(dates[room.id].checkOutDate);
-        console.log(requestBody);
-        setOpen(false);
-    };
-
     return (
         <TableContainer>
             <Table>
@@ -391,16 +391,16 @@ const RoomTable = ({ roomsData, handleRemoveReservation }) => {
                     </TableRow>
                 </TableHead>
                 {/*If no rooms are selected display message in the center of the table*/}
-                {roomsData.length > 0 ? (
+                {props.reservations.length > 0 ? (
                     <TableBody>
-                        {roomsData.map((room, index) =>  (
+                        {props.reservations.map((reservation, index) =>  (
                                 <TableRow key={index}>
-                                    <TableCell>{room.id}</TableCell>
-                                    <TableCell>{room.floor}</TableCell>
-                                    <TableCell>{room.type}</TableCell>
-                                    <TableCell>{dates[room.id] ? dates[room.id].checkInDate : room.checkInDate}</TableCell>
-                                    <TableCell>{dates[room.id] ? dates[room.id].checkOutDate : room.checkOutDate}</TableCell>
-                                    <TableCell>{room.price}</TableCell>
+                                    <TableCell>{reservation.id}</TableCell>
+                                    <TableCell>{reservation.floor}</TableCell>
+                                    <TableCell>{reservation.type}</TableCell>
+                                    <TableCell>{reservation.checkInDate}</TableCell>
+                                    <TableCell>{reservation.checkOutDate}</TableCell>
+                                    <TableCell>{reservation.price}</TableCell>
                                     <TableCell>
                                         <Button margin="dense" onClick={handleOpenDialog} startIcon={<EditIcon />} style={{marginRight: '5px'}}>
                                             Edit
@@ -408,13 +408,14 @@ const RoomTable = ({ roomsData, handleRemoveReservation }) => {
                                         <EditReservationDialog
                                             open={open}
                                             handleClose={handleCloseDialog}
-                                            handleEditRoom={(newCheckInDate, newCheckOutDate) => {
-                                                handleEditReservation(room, newCheckInDate, newCheckOutDate)
+                                            handleEditReservation={props.handleEditReservation}
+                                            reservationToEdit={{
+                                                roomId: reservation.id,
+                                                checkInDate: dayjs(new Date(reservation.checkInDate)),
+                                                checkOutDate: dayjs(new Date(reservation.checkOutDate)),
                                             }}
-                                            defDateIn={dayjs(room.checkInDate)}
-                                            defDateOut={dayjs(room.checkOutDate)}
                                         />
-                                        <Button margin="dense" onClick={handleRemoveReservation(room)} startIcon={<DeleteIcon/>}>
+                                        <Button margin="dense" onClick={props.handleRemoveReservation(reservation)} startIcon={<DeleteIcon/>}>
                                             Remove
                                         </Button>
                                     </TableCell>

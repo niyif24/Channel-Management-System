@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useState} from 'react';
 import {
     Box,
     Button,
@@ -9,7 +9,6 @@ import {
     FormControl,
     FormControlLabel,
     FormLabel,
-    Grid,
     IconButton,
     InputLabel,
     MenuItem,
@@ -24,7 +23,7 @@ import {AdapterDayjs} from "@mui/x-date-pickers/AdapterDayjs";
 import "dayjs/locale/en-gb";
 import {DatePicker} from "@mui/x-date-pickers/DatePicker";
 import CloseIcon from "@mui/icons-material/Close";
-import axios, {get} from "axios";
+import axios from "axios";
 import serverUrl from "../../config/host";
 
 // /**
@@ -247,27 +246,18 @@ const AvailableRoomsRadioGroup = ({ selectedRoom, handleRoomChange, rooms }) => 
         </FormControl>
     );
 }
-/**
- * The dialog component for adding a room
- * @param open
- * @param handleClose
- * @param handleEditRoom
- * @param defDateIn
- * @param defDateOut
- * @returns {JSX.Element}
- * @constructor
- */
-export const EditReservationDialog = ({open, handleClose, handleEditRoom, defDateIn, defDateOut}) => {
 
-    const [roomToBeAdded, setRoomToBeAdded] = useState({});
-    const [selectedRoom, setSelectedRoom] = useState('');
-    const [dateIn, setDateIn] = React.useState(defDateIn);
-    const [dateOut, setDateOut] = React.useState(defDateOut);
-    // const [defDateIn, setDefDateIn] = React.useState(currentDateIn);
+
+export const EditReservationDialog = (props) => {
+
+    const [roomToBeAdded, setRoomToBeAdded] = useState({}); // The room to be added to the reservation
+    const [selectedRoomInRadioGroup, setSelectedRoomInRadioGroup] = useState(props.reservationToEdit.roomId); // The selected room from the 'Available Rooms' radio group
+    const [dateIn, setDateIn] = React.useState(props.reservationToEdit.checkInDate);
+    const [dateOut, setDateOut] = React.useState(props.reservationToEdit.checkOutDate);
 
     // Handle the change when a room from 'Available Rooms' is selected
     const handleRoomChange = (event) => {
-        setSelectedRoom(event.target.value);
+        setSelectedRoomInRadioGroup(event.target.value);
         const selectedRoomData = rooms.find(room => room.roomId.toString() === event.target.value);
         setRoomToBeAdded(selectedRoomData);
     };
@@ -297,12 +287,13 @@ export const EditReservationDialog = ({open, handleClose, handleEditRoom, defDat
 
         // Handle adding the room with selected dates
         const roomWithDates = {
-            ...roomToBeAdded,
+            ...roomToBeAdded, // This is a room object
             checkInDate: dateIn.format('YYYY-MM-DD'),
             checkOutDate: dateOut.format('YYYY-MM-DD'),
         };
 
-        handleEditRoom(roomWithDates.checkInDate, roomWithDates.checkOutDate);
+        props.handleEditReservation(roomWithDates, props.reservationToEdit);
+        props.handleClose();
     };
 
     const [rooms, setRooms] = useState([]);
@@ -341,26 +332,27 @@ export const EditReservationDialog = ({open, handleClose, handleEditRoom, defDat
     };
 
     return (
-        <Dialog open={open} onClose={handleClose} style={{padding: '10px'}} maxWidth={"md"}>
+        <Dialog open={props.open} onClose={props.handleClose} style={{padding: '10px'}} maxWidth={"md"}>
             <Box style={{padding: '15px'}}>
-                <IconButton aria-label="close" onClick={handleClose}
+                <IconButton aria-label="close" onClick={props.handleClose}
                             style={{position: 'absolute', top: '10px', right: '10px'}}>
                     <CloseIcon/>
                 </IconButton>
                 <DialogTitle fontWeight="bold">
-                    Edit Reservation
+                    Edit Reservation: Room {props.reservationToEdit.roomId}
                 </DialogTitle>
+
                 <DialogContent>
                     <FilterComponent dateIn={dateIn} handleDateInChange={handleDateInChange}
                                      dateOut={dateOut} handleDateOutChange={handleDateOutChange}
                                      getAvailableRooms={getAvailableRooms}
                     />
-                    <AvailableRoomsRadioGroup selectedRoom={selectedRoom} handleRoomChange={handleRoomChange}
+                    <AvailableRoomsRadioGroup selectedRoom={selectedRoomInRadioGroup} handleRoomChange={handleRoomChange}
                                               rooms={rooms}/>
                 </DialogContent>
                 <DialogActions>
                     <Button
-                        onClick={handleClose}
+                        onClick={props.handleClose}
                         color="primary"
                     >
                         Cancel
@@ -370,7 +362,7 @@ export const EditReservationDialog = ({open, handleClose, handleEditRoom, defDat
                         variant={"contained"}
                         color="primary"
                     >
-                        Add
+                        Confirm
                     </Button>
                 </DialogActions>
             </Box>
