@@ -361,20 +361,19 @@ const RoomTable = (props) => {
     const [defDateIn, setDefDateIn] = React.useState(dayjs());
     const [open, setOpen] = useState(false);
     const [dates, setDates] = useState({});
-    const handleOpenDialog = () => {
-        setOpen(true);
-    };
+    const [selectedReservation, setSelectedReservation] = useState(null); // Add state for selected reservation
 
-    const handleDefDates = (date) => {
-        console.log(typeof date);
-        console.log("Setting default date as " + date);
-        setDefDateIn(dayjs(date));
-        console.log(defDateIn);
+    const handleOpenDialog = (reservation) => {
+        setSelectedReservation(reservation); // Set selected reservation when opening dialog
+        console.log("Reservation: ", reservation);
+        console.log("Selected Reservation: ", selectedReservation);
+        setOpen(true);
     };
 
     const handleCloseDialog = () => {
         setOpen(false);
     };
+
     return (
         <TableContainer>
             <Table>
@@ -386,42 +385,32 @@ const RoomTable = (props) => {
                         <TableCell>Checkin Date</TableCell>
                         <TableCell>Checkout Date</TableCell>
                         <TableCell>Price Per Night</TableCell>
-                        {/*<TableCell>Status</TableCell>*/}
                         <TableCell>Actions</TableCell>
                     </TableRow>
                 </TableHead>
                 {/*If no rooms are selected display message in the center of the table*/}
                 {props.reservations.length > 0 ? (
                     <TableBody>
-                        {props.reservations.map((reservation, index) =>  (
-                                <TableRow key={index}>
-                                    <TableCell>{reservation.id}</TableCell>
-                                    <TableCell>{reservation.floor}</TableCell>
-                                    <TableCell>{reservation.type}</TableCell>
-                                    <TableCell>{reservation.checkInDate}</TableCell>
-                                    <TableCell>{reservation.checkOutDate}</TableCell>
-                                    <TableCell>{reservation.price}</TableCell>
-                                    <TableCell>
-                                        <Button margin="dense" onClick={handleOpenDialog} startIcon={<EditIcon />} style={{marginRight: '5px'}}>
-                                            Edit
-                                        </Button>
-                                        <EditReservationDialog
-                                            open={open}
-                                            handleClose={handleCloseDialog}
-                                            handleEditReservation={props.handleEditReservation}
-                                            reservationToEdit={{
-                                                roomId: reservation.id,
-                                                checkInDate: dayjs(new Date(reservation.checkInDate)),
-                                                checkOutDate: dayjs(new Date(reservation.checkOutDate)),
-                                            }}
-                                        />
-                                        <Button margin="dense" onClick={props.handleRemoveReservation(reservation)} startIcon={<DeleteIcon/>}>
-                                            Remove
-                                        </Button>
-                                    </TableCell>
-                                </TableRow>
-                            ))}
-                    </TableBody>) : (
+                        {props.reservations.map((reservation, index) => (
+                            <TableRow key={index}>
+                                <TableCell>{reservation.id}</TableCell>
+                                <TableCell>{reservation.floor}</TableCell>
+                                <TableCell>{reservation.type}</TableCell>
+                                <TableCell>{reservation.checkInDate}</TableCell>
+                                <TableCell>{reservation.checkOutDate}</TableCell>
+                                <TableCell>{reservation.price}</TableCell>
+                                <TableCell>
+                                    <Button margin="dense" onClick={() => handleOpenDialog(reservation)} startIcon={<EditIcon />} style={{marginRight: '5px'}}>
+                                        Edit
+                                    </Button>
+                                    <Button margin="dense" onClick={() => props.handleRemoveReservation(reservation)} startIcon={<DeleteIcon/>}>
+                                        Remove
+                                    </Button>
+                                </TableCell>
+                            </TableRow>
+                        ))}
+                    </TableBody>
+                ) : (
                     <TableHead>
                         <Typography>
                             <p>No room selected.</p>
@@ -429,6 +418,20 @@ const RoomTable = (props) => {
                     </TableHead>
                 )}
             </Table>
+
+            {selectedReservation && (
+                <EditReservationDialog
+                    open={open}
+                    handleClose={handleCloseDialog}
+                    handleEditReservation={props.handleEditReservation}
+                    reservationToEdit={{
+                        roomId: selectedReservation.id,
+                        checkInDate: dayjs(new Date(selectedReservation.checkInDate)),
+                        checkOutDate: dayjs(new Date(selectedReservation.checkOutDate)),
+                    }}
+                />
+            )}
         </TableContainer>
     );
 };
+
