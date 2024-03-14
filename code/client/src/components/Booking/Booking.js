@@ -39,7 +39,14 @@ export function Booking({navigation}) {
     // Define dummy data for the source dropdown
     const sourceOptions = ["Option 1", "Option 2", "Option 3"];
     const dataColumns: GridColDef[] = [
-        {field: 'bookingId', headerName: 'Booking ID', width: 150},
+        {field: 'bookingId', headerName: 'Booking ID', width: 150, renderCell: (params) => (
+                <Button
+                    variant="text"
+                    onClick={() => {navigate('/ViewBooking'); broadcastID(params.id);}}
+                >
+                    {params.value}
+                </Button>
+            )},
         {field: 'dateBookingMade', headerName: 'Date Booking Made', width: 200},
         { field: 'name', headerName: 'Name', width: 150 },
         { field: 'telephone', headerName: 'Telephone', width: 150 },
