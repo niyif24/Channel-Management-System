@@ -314,7 +314,7 @@ export const EditReservationDialog = ({open, handleClose, handleEditRoom, defDat
             dateOut: dateOut.format('YYYY-MM-DD'),
         });
         axios
-            .post("http://" + serverUrl + ":8080/api/bookings/filterRooms", {
+            .post(serverUrl + "/api/bookings/filterRooms", {
                 roomTypeID: 1,
                 dateIn: dateIn.format('YYYY-MM-DD'),
                 dateOut: dateOut.format('YYYY-MM-DD'),

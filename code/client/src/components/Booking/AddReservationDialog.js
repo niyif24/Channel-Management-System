@@ -93,7 +93,7 @@ const RoomTypeSelect = (props) => {
     const [roomTypes, setRoomTypes] = React.useState([]);
     const getRoomTypes = () => {
         axios
-            .get("http://" + serverUrl + ":8080/api/rooms/roomtype")
+            .get(serverUrl + "/api/rooms/roomtype")
             .then((res) => {
                 if (res.data && Array.isArray(res.data)) {
                     const transformedData = res.data.map(res => ({
