@@ -13,7 +13,9 @@ import axios from "axios";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import "../../styles/dashboard.css";
 import TopDealBox from "./TopDealBox";
-import StatBox from "./StatBox";
+import BookingStatBox from "./BookingStatBox";
+import OccupancyStatBox from "./OccupancyStatBox";
+import RevenueStatBox from "./RevenueStatBox";
 
 export function Dashboard() {
   const [message, setMessage] = useState("");
@@ -141,9 +143,9 @@ export function Dashboard() {
           <div className="box box1">
             <TopDealBox />
           </div>
-          <div className="box box2"><StatBox /></div>
-          <div className="box box3"><StatBox /></div>
-          <div className="box box4"><StatBox /></div>
+          <div className="box box2"><RevenueStatBox /></div>
+          <div className="box box3"><OccupancyStatBox /></div>
+          <div className="box box4"><BookingStatBox /></div>
           <div className="box box5">Box5</div>
           <div className="box box6">Box6</div>
         </div>
