@@ -6,6 +6,7 @@ import {Button, Drawer, FormControl, IconButton, useMediaQuery} from "@mui/mater
 import MenuRoundedIcon from '@mui/icons-material/MenuRounded';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 
+
 export function Layout({ children }) {
     const [isSidebarVisible, setIsSidebarVisible] = useState(true);
     const isSmallScreen = useMediaQuery('(max-width:900px)');
