@@ -65,6 +65,10 @@
     .box2 {
         grid-column: span 2;
     }
+
+    .statBoxTitle h5{
+        font-size: 13px;
+    }
 }
 
 .userDiv{
@@ -87,7 +91,7 @@
     width: 100%;
 }
 
-.statBoxTitle {
+.statBoxTitle, .barChartBoxTitle, .pieChartBoxTitle {
     display: flex;
     justify-content: start;
     gap: 5px;
@@ -115,4 +119,41 @@
     flex: 2;
     flex-direction: column;
     justify-content: space-between;
+}
+
+.barChartContent {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.pieChartContent {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.pieChart{
+    margin-top: -15px;
+}
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    gap: 10px;
+}
+
+.option {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+.title{
+    display: flex;
 }

@@ -68,7 +68,6 @@ function OccupancyStatBox() {
               style={{
                 display: "inline",
                 margin: "0",
-                fontSize: "15px",
                 color: "#07285e",
               }}
             >
@@ -91,6 +90,7 @@ function OccupancyStatBox() {
                 bottom: 5,
               }}
             >
+              <Tooltip contentStyle={{ background: "transparent", border: "none"}} labelStyle={{display: "none"}}/>
               <Line
                 type="monotone"
                 dataKey="pv"

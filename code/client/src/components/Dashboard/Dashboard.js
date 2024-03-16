@@ -16,6 +16,8 @@ import TopDealBox from "./TopDealBox";
 import BookingStatBox from "./BookingStatBox";
 import OccupancyStatBox from "./OccupancyStatBox";
 import RevenueStatBox from "./RevenueStatBox";
+import BarChartBox from "./BarChartBox";
+import PieChartBox from "./PieChartBox";
 
 export function Dashboard() {
   const [message, setMessage] = useState("");
@@ -146,8 +148,8 @@ export function Dashboard() {
           <div className="box box2"><RevenueStatBox /></div>
           <div className="box box3"><OccupancyStatBox /></div>
           <div className="box box4"><BookingStatBox /></div>
-          <div className="box box5">Box5</div>
-          <div className="box box6">Box6</div>
+          <div className="box box5"><BarChartBox /></div>
+          <div className="box box6"><PieChartBox /></div>
         </div>
       </div>
     </Layout>

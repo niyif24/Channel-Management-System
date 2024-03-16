@@ -68,7 +68,6 @@ function BookingStatBox() {
               style={{
                 display: "inline",
                 margin: "0",
-                fontSize: "15px",
                 color: "#07285e",
               }}
             >
@@ -81,7 +80,8 @@ function BookingStatBox() {
         <div className="statBoxRight">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart
-              width={600}
+            
+              width={1000}
               height={200}
               data={data}
               margin={{
@@ -91,6 +91,7 @@ function BookingStatBox() {
                 bottom: 5,
               }}
             >
+              <Tooltip contentStyle={{ background: "transparent", border: "none"}} labelStyle={{display: "none"}} /> 
               <Line
                 type="monotone"
                 dataKey="pv"
