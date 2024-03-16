@@ -33,7 +33,14 @@
     .main-grid {
         display: flex;
         flex-direction: column;
-        min-height: 100px;
+    }
+
+    .box5 {
+        height: 250px;
+    }
+
+    .barChartContent{
+        height: 200%;
     }
 
     .statBoxLeft h1 {
