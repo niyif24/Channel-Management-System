@@ -21,6 +21,7 @@ import {
 } from "@mui/material";
 import {LocalizationProvider} from "@mui/x-date-pickers";
 import {AdapterDayjs} from "@mui/x-date-pickers/AdapterDayjs";
+import "dayjs/locale/en-gb";
 import {DatePicker} from "@mui/x-date-pickers/DatePicker";
 import CloseIcon from "@mui/icons-material/Close";
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
@@ -153,7 +154,7 @@ const DatePickers = (props) => {
         <Box style={{marginTop: '10px'}}>
             <FormControl fullWidth>
                 {/* Datepicker for Search */}
-                <LocalizationProvider dateAdapter={AdapterDayjs}>
+                <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale={"en-gb"}>
                     <DatePicker
                         label="Date in"
                         value={props.dateIn}
@@ -165,7 +166,7 @@ const DatePickers = (props) => {
             </FormControl>
             <FormControl fullWidth style={{marginTop: '10px'}}>
                 {/* Datepicker for Search */}
-                <LocalizationProvider dateAdapter={AdapterDayjs}>
+                <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale={"en-gb"}>
                     <DatePicker
                         label="Date Out"
                         value={props.dateOut}
@@ -255,8 +256,8 @@ export const AddReservationDialog = (props) => {
 
     const [reservedRooms, setReservedRooms] = useState({});
     const [selectedRoomTypeId, setSelectedRoomTypeId] = useState(1);
-    const [dateIn, setDateIn] = React.useState('');
-    const [dateOut, setDateOut] = React.useState('');
+    const [dateIn, setDateIn] = React.useState();
+    const [dateOut, setDateOut] = React.useState();
     const [availableRooms, setAvailableRooms] = useState([]);
     const [selectedRoom, setSelectedRoom] = useState('');
     const [roomId, setRoomId] = React.useState('');
@@ -302,7 +303,7 @@ export const AddReservationDialog = (props) => {
     };
 
     const getAvailableRooms = () => {
-        if (dateIn.length === 0 || dateOut.length === 0) {
+        if (!dateIn || !dateOut) {
             toast.error('Please select check-in and check-out dates', { duration: 1000 });
             setSelectedRoom('')
             return;
