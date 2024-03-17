@@ -144,21 +144,21 @@ export function CreateBooking() {
 
     const handleEditReservation = (newReservation, oldReservation) => {
         // Update the reservation in the table
-        console.log("Old Reservation: ", oldReservation.roomId);
+        console.log("Old Reservation: ", oldReservation);
         console.log("New Reservation: ", newReservation);
         const updatedReservations = reservations.map((item) => {
-            console.log(dayjs(item.checkInDate).format('DD/MM/YYYY') === dayjs(oldReservation.checkInDate).format('DD/MM/YYYY'));
+            console.log(dayjs(item.checkInDate).format('YYYY-MM-DD') === dayjs(oldReservation.checkInDate).format('YYYY-MM-DD'));
             if (
                 item.id === oldReservation.roomId &&
-                dayjs(item.checkInDate).format('DD/MM/YYYY') === dayjs(oldReservation.checkInDate).format('DD/MM/YYYY') &&
-                dayjs(item.checkOutDate).format('DD/MM/YYYY') === dayjs(oldReservation.checkOutDate).format('DD/MM/YYYY')) {
+                dayjs(item.checkInDate).format('YYYY-MM-DD') === dayjs(oldReservation.checkInDate).format('YYYY-MM-DD') &&
+                dayjs(item.checkOutDate).format('YYYY-MM-DD') === dayjs(oldReservation.checkOutDate).format('YYYY-MM-DD')) {
                 return {
                     ...item,
                     id: newReservation.roomId,
                     floor: newReservation.floor,
                     type: newReservation.type,
-                    checkInDate: dayjs(newReservation.checkInDate).format('DD/MM/YYYY'),
-                    checkOutDate: dayjs(newReservation.checkOutDate).format('DD/MM/YYYY'),
+                    checkInDate: dayjs(newReservation.checkInDate).format('YYYY-MM-DD'),
+                    checkOutDate: dayjs(newReservation.checkOutDate).format('YYYY-MM-DD'),
                     price: newReservation.price,
                     status: newReservation.status,
                 };
@@ -335,6 +335,14 @@ const TotalPrice = (props) => {
         const checkInDate = dayjs(room.checkInDate);
         const checkOutDate = dayjs(room.checkOutDate);
         const duration = checkOutDate.diff(checkInDate, 'day');
+
+        console.log("Calculating Total Price...");
+        console.log("checkInDate: " + checkInDate.format('YYYY-MM-DD'));
+        console.log("checkOutDate: " + checkOutDate.format('YYYY-MM-DD'));
+        console.log("room.price: " + room.price);
+        console.log("duration: " + duration);
+        console.log("(prev) sum: " + sum);
+
         return sum + (room.price * duration);
     }, 0);
 
