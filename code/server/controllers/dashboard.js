@@ -13,19 +13,21 @@ const occupancyRate = async (req, res) => {
 const numberOfBookings = async (req, res) => {
     const currentDate = new Date();
     const sixMonthsAgo = new Date();
+
+    // Calculates that date 6 months ago from current date and sets 'sixMonthsAgo' to that value
     sixMonthsAgo.setMonth(currentDate.getMonth() - 6);
 
-    // Query to get the bookings for the last 6 months
-     const query = " SELECT DATE_FORMAT(date_booking_made, '%Y-%m') AS month, COUNT(*) AS num_bookings FROM booking WHERE date_booking_made >= ? GROUP BY month";
+    // query to get the bookings for the last 6 months and grouping the results by month and formatting the date as 'YYYY-MM'
+     const query = "SELECT DATE_FORMAT(date_booking_made, '%Y-%m') AS month, COUNT(*) AS num_bookings FROM booking WHERE date_booking_made >= ? GROUP BY month";
 
-  // Execute the query
+  // execute the query
    await db.query(query, [sixMonthsAgo], (err, result) => {
        if (err) {
            res.status(500).json({ message: err.message });
            return;
        }
 
-       // Check if results contain data
+       // check if results contain data
        if (result.length === 0) {
            res.status(404).json({ message: "No bookings found for the last 6 months" });
            return;
