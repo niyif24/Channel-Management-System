@@ -1,5 +1,25 @@
 const db = require("../config/db");
 
+const reservationAll = async (req, res) => {
+  const sql = "SELECT * FROM reservation";
+  try {
+    await db.query(sql, (err, result) => {
+      if (err) {
+        res.status(500).json({message: err.message});
+        return;
+      }
+
+      if (result.length === 0) {
+        res.status(404).json({message: "No reservations found"});
+        return;
+      }
+
+      res.status(200).json(result);
+    });
+  } catch (err) {
+    res.status(500).json({message: err.message});
+  }
+}
 // functions
 const reservationRoom = async (req, res) => {
   // SQL query to select all records with a specific ID
@@ -56,6 +76,7 @@ const reservationDateRoom = async (req, res) => {
 };
 
 module.exports = {
+  reservationAll,
   reservationRoom,
   reservationDateRoom,
 };

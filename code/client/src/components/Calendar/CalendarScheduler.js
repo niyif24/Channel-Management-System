@@ -28,27 +28,7 @@ const Fallback = () => {
     );
 };
 
-function Addmore() {
-    // const [type, setType] = useState('class-based');
-    //
-    // const items = [
-    //     {
-    //         key: 'class-based',
-    //         label: 'Class',
-    //         children: (
-    //             <Suspense fallback={<Fallback />}>
-    //                 <ClassBasedComponent />
-    //             </Suspense>
-    //         ),
-    //     },
-    //     {
-    //         key: 'functional-based',
-    //         label: 'Function',
-    //         children: (
-    //
-    //         ),
-    //     },
-    // ];
+function CalendarScheduler() {
     return (
         <Suspense fallback={<Fallback />}>
             <FunctionalComponent />
@@ -56,4 +36,4 @@ function Addmore() {
     );
 }
 
-export default Addmore;
+export default CalendarScheduler;

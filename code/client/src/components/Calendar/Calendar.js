@@ -1,7 +1,9 @@
 import {Layout} from "../Layout"
-import React from 'react';
+import React, {useEffect} from 'react';
 import {Select, MenuItem, FormControl, InputLabel, Typography} from '@mui/material';
-import Addmore from "./Addmore";
+import CalendarScheduler from "./CalendarScheduler";
+import axios from "axios";
+import serverUrl from "../../config/host";
 
 function DropDownMenus() {
     const [timespan, setValueTime] = React.useState('');
@@ -81,7 +83,7 @@ export function Calendar() {
                 <Typography variant="h4" fontWeight="bold" style={{margin:'25px 0px 25px 0px'}}>
                     Room Calendar
                 </Typography>
-                <Addmore/>
+                <CalendarScheduler/>
             </div>
         </Layout>
     )
