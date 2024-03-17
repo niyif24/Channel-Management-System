@@ -9,14 +9,14 @@ export function Layout({ children }) {
 
   const handleLogOut = () => {
     Axios.get("http://localhost:8080/api/login/logout")
-        .then((res) => {
-            console.log(res);
-            window.location = "/login";
-        })
-        .catch((err) => {
-            console.log(err);
-        });
-    }
+      .then((res) => {
+        console.log(res);
+        window.location = "/login";
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
 
   return (
     <div className="App">
