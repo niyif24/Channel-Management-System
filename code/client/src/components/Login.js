@@ -64,7 +64,7 @@ export default function Login() {
     };
 
     axios
-      .post("http://" + serverUrl + ":8080/api/login", reqBody)
+      .post(serverUrl + "/api/login", reqBody)
       .then((res) => {
         console.log(res);
 

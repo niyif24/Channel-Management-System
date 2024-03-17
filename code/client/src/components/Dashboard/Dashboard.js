@@ -18,11 +18,13 @@ import OccupancyStatBox from "./OccupancyStatBox";
 import RevenueStatBox from "./RevenueStatBox";
 import BarChartBox from "./BarChartBox";
 import PieChartBox from "./PieChartBox";
+import { useAuth } from "../../auth/AuthProvider.js";
 
 export function Dashboard() {
   const [message, setMessage] = useState("");
   const [month, setMonth] = useState("");
   const [monthsList, setMonthsList] = useState([]);
+  const { roleSession } = useAuth();
   const isSmallScreen = useMediaQuery("(max-width:900px)");
 
   const handleChange = (event) => {
@@ -85,78 +87,94 @@ export function Dashboard() {
   }, []);
 
   return (
-      <Layout>
+    <Layout>
       {roleSession === "manager" ? (
         <>
-      <div data-testid="dashboard-title" className="section-title">
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-          }}
-        >
-          <Typography
-            variant="h4"
-            fontWeight="bold"
-            style={{
-              margin: "25px 30px 15px 0px",
-              fontSize: isSmallScreen ? "30px" : "38px",
-            }}
-          >
-            Dashboard
-          </Typography>
-          <Box sx={{ minWidth: 120, width: isSmallScreen ? "180px" : "240px" }}>
-            <InputLabel style={{ fontSize: isSmallScreen ? "16px" : "18px" }}>
-              Month
-            </InputLabel>
-            <Select
-              labelId="demo-simple-select-label"
-              id="demo-simple-select"
-              displayEmpty
-              value={month}
-              label="Month"
-              onChange={handleChange}
+          <div data-testid="dashboard-title" className="section-title">
+            <div
               style={{
-                width: isSmallScreen ? "180px" : "240px",
-                fontSize: isSmallScreen ? "12px" : "16px",
-              }}
-              renderValue={(value) => {
-                const selectedOption = monthsList.find(
-                  (option) => option.value === value
-                );
-                return selectedOption
-                  ? selectedOption.label
-                  : monthsList[0]?.label || "";
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
               }}
             >
-              {monthsList.map((option) => (
-                <MenuItem
-                  key={option.value}
-                  value={option.value}
-                  style={{ fontSize: isSmallScreen ? "12px" : "16px" }}
+              <Typography
+                variant="h4"
+                fontWeight="bold"
+                style={{
+                  margin: "25px 30px 15px 0px",
+                  fontSize: isSmallScreen ? "30px" : "38px",
+                }}
+              >
+                Dashboard
+              </Typography>
+              <Box
+                sx={{ minWidth: 120, width: isSmallScreen ? "180px" : "240px" }}
+              >
+                <InputLabel
+                  style={{ fontSize: isSmallScreen ? "16px" : "18px" }}
                 >
-                  {option.label}
-                </MenuItem>
-              ))}
-            </Select>
-          </Box>
-        </div>
-        <p>{message} </p>
-        <div className="main-grid">
-          <div className="box box1">
-            <TopDealBox />
+                  Month
+                </InputLabel>
+                <Select
+                  labelId="demo-simple-select-label"
+                  id="demo-simple-select"
+                  displayEmpty
+                  value={month}
+                  label="Month"
+                  onChange={handleChange}
+                  style={{
+                    width: isSmallScreen ? "180px" : "240px",
+                    fontSize: isSmallScreen ? "12px" : "16px",
+                  }}
+                  renderValue={(value) => {
+                    const selectedOption = monthsList.find(
+                      (option) => option.value === value
+                    );
+                    return selectedOption
+                      ? selectedOption.label
+                      : monthsList[0]?.label || "";
+                  }}
+                >
+                  {monthsList.map((option) => (
+                    <MenuItem
+                      key={option.value}
+                      value={option.value}
+                      style={{ fontSize: isSmallScreen ? "12px" : "16px" }}
+                    >
+                      {option.label}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </Box>
+            </div>
+            <p>{message} </p>
+            <div className="main-grid">
+              <div className="box box1">
+                <TopDealBox />
+              </div>
+              <div className="box box2">
+                <RevenueStatBox />
+              </div>
+              <div className="box box3">
+                <OccupancyStatBox />
+              </div>
+              <div className="box box4">
+                <BookingStatBox />
+              </div>
+              <div className="box box5">
+                <BarChartBox />
+              </div>
+              <div className="box box6">
+                <PieChartBox />
+              </div>
+            </div>
           </div>
-          <div className="box box2"><RevenueStatBox /></div>
-          <div className="box box3"><OccupancyStatBox /></div>
-          <div className="box box4"><BookingStatBox /></div>
-          <div className="box box5"><BarChartBox /></div>
-          <div className="box box6"><PieChartBox /></div>
-        </div>
         </>
-      </div>
       ) : (
-        <p style={{textAlign: "center"}}>You don't have access to this section. Please contact your admin.</p>
+        <p style={{ textAlign: "center" }}>
+          You don't have access to this section. Please contact your admin.
+        </p>
       )}
     </Layout>
   );

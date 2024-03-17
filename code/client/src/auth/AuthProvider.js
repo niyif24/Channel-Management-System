@@ -11,7 +11,7 @@ export const AuthProvider = ({ children }) => {
   const [roleSession, setRoleSession] = useState("");
 
   useEffect(() => {
-    Axios.get("http://" + serverUrl + ":8080/api/login/getSession")
+    Axios.get(serverUrl + "/api/login/getSession")
       .then((res) => {
         console.log("this", res);
         if (res.status === 200) {
