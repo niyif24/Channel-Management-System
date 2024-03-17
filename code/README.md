@@ -1,29 +1,51 @@
-# Quickstart
+# Team-29 Source Code 
 
-In the project directory `/client` and `/server`, run:
+- Contributor: Jia Chau
+
+This README file serves as a guide to set up the project and run the application on your local machine.
+
+## Quickstart
+
+In both directory `/client` and `/server`, run:
 
 ```bash
 npm i
 ```
-Make sure you have installed all the dependencies before running the app.
+to install all the required dependencies before running the app.
 
-Then run:
+Then run :
 ```bash
 npm start
 ```
 
-The application should start.
+to start the application.
 
-### Local host
+## Setting Up `.env`
+
+You will need to create a `.env` file in both the `/client` and `/server` directories on your local machine to integrate the front-end and back-end.
+
+In the `/client` directory, create a `.env` file and add the following:
+
+```bash
+REACT_APP_LOCAL_HOST=true
+```
+
+In the `/server` directory, create a `.env` file and add the following:
+
+```bash
+DB_HOST=your-database-host
+DB_USERNAME=admin
+DB_PORT=3306
+DB_PASSWORD=your-password
+DB_DATABASE=cms
+PORT=8080
+``` 
+
+Due to security reasons, the password for the database is not included in the `.env` file. Please contact the contributor for the password.
+
+## URLs
 For Client: 
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Enter [http://localhost:3000](http://localhost:3000) in your browser to view the application.
 
 For Server:
-Open [http://localhost:8080](http://localhost:8080) to view it in your browser.
-
-### Live server
-For Client:
-Open [http://13.53.104.44:3000](http://13.53.104.44:3000) to view it in your browser.
-
-For Server:
-Open [http://13.53.104.44:8080](http://13.53.104.44:8080) to view it in your browser.
+Enter [http://localhost:8080](http://localhost:8080) in your browser to view the application.

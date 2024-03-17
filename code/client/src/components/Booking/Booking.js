@@ -4,64 +4,26 @@ import {DataTable} from "../DataTable";
 import {Layout} from "../Layout";
 import {
     Button,
+    Dialog,
+    DialogActions,
+    DialogContent,
+    DialogTitle,
     FormControl,
-    IconButton,
     InputLabel,
     MenuItem,
-    Paper,
     Select,
     TextField,
     Typography
 } from "@mui/material";
-import AddIcon from '@mui/icons-material/Add';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import {GridColDef, GridRowParams} from "@mui/x-data-grid";
 import {LocalizationProvider} from "@mui/x-date-pickers";
 import {AdapterDayjs} from "@mui/x-date-pickers/AdapterDayjs";
 import {DatePicker} from "@mui/x-date-pickers/DatePicker";
-import SearchIcon from "@mui/icons-material/Search";
 import axios from "axios";
 import serverUrl from "../../config/host";
-
-/**
- * Define the columns for the booking search table
- * TODO: Edit and Delete actions should be implemented
- * @type {[{headerName: string, field: string, width: number},{headerName: string, field: string, width: number},{headerName: string, field: string, width: number},{headerName: string, field: string, width: number},{headerName: string, field: string, width: number},null,null,null]}
- */
-
-const dataColumns: GridColDef[] = [
-    {field: 'bookingId', headerName: 'Booking ID', width: 150},
-    {field: 'guestId', headerName: 'Guest ID', width: 150},
-    {field: 'dateBookingMade', headerName: 'Date Booking Made', width: 300},
-    { field: 'name', headerName: 'Name', width: 150 },
-    { field: 'telephone', headerName: 'Telephone', width: 150 },
-    { field: 'email', headerName: 'Email', width: 200 },
-    { field: 'channel', headerName: 'Channel', width: 120 },
-    {
-        field: 'actions',
-        type: 'actions',
-        headerName: 'Actions',
-        width: 200,
-        getActions: (params: GridRowParams) => [
-            <Button
-                variant="text"
-                startIcon={<EditIcon />}
-                onClick={()=>{}}
-                style={{ marginRight: '5px' }}
-            >
-                Edit
-            </Button>,
-            <Button
-                variant="text"
-                onClick={()=>{}}
-                startIcon={<DeleteIcon />}
-            >
-                Delete
-            </Button>,
-        ]
-    },
-];
+import { format } from 'date-fns';
 
 /**
  * The `main` function for booking search
@@ -69,23 +31,69 @@ const dataColumns: GridColDef[] = [
  * @returns {JSX.Element}
  * @constructor
  */
-export function Booking() {
+export function Booking({navigation}) {
+    const [open, setOpenPopup] = useState(false);
     const navigate = useNavigate();
+    const [deleteId, setDeleteId] = useState(-1);
     const [dataRows, setDataRows] = useState([]); // Step 2
     // Define dummy data for the source dropdown
     const sourceOptions = ["Option 1", "Option 2", "Option 3"];
+    const dataColumns: GridColDef[] = [
+        {field: 'bookingId', headerName: 'Booking ID', width: 150, renderCell: (params) => (
+                <Button
+                    variant="text"
+                    onClick={() => {navigate('/ViewBooking'); broadcastID(params.id);}}
+                >
+                    {params.value}
+                </Button>
+            )},
+        {field: 'dateBookingMade', headerName: 'Date Booking Made', width: 200},
+        { field: 'name', headerName: 'Name', width: 150 },
+        { field: 'telephone', headerName: 'Telephone', width: 150 },
+        { field: 'email', headerName: 'Email', width: 300 },
+        { field: 'channel', headerName: 'Channel', width: 120 },
+        {
+            field: 'actions',
+            type: 'actions',
+            headerName: 'Actions',
+            width: 200,
+            getActions: (params: GridRowParams) => [
+                <Button
+                    variant="text"
+                    startIcon={<EditIcon />}
+                    onClick={() => {navigate('/EditBooking'); broadcastID(params.id);}}
+                    style={{ marginRight: '5px' }}
+                >
+                    Edit
+                </Button>,
+                <Button
+                    variant="text"
+                    onClick={()=>{setOpenPopup(true);console.log(params.id); setDeleteId(params.id)}}
+                    startIcon={<DeleteIcon />}
+                >
+                    Delete
+                </Button>
+            ]
+        }
+    ];
+    const broadcastID = (id) => {
+        localStorage.setItem('identification',id.toString())
+        console.log(id);
+    };
     const getAllBookings = () => {
         console.log("Fetching bookings...");
         axios
-            .get("http://" + serverUrl + ":8080/api/bookings")
+            .get(serverUrl + "/api/bookings")
             .then((res) => {
                 if (res.data && Array.isArray(res.data)) {
                     console.log(res.data);
                     const transformedData = res.data.map(booking => ({
                         id: booking.booking_id, // Add an 'id' property based on 'booking_id'\
                         bookingId: booking.booking_id,
-                        guestId: booking.guest_id,
-                        dateBookingMade: booking.date_booking_made,
+                        name: booking.first_name +" "+ booking.last_name,
+                        telephone: booking.phone_number,
+                        email: booking.email_address,
+                        dateBookingMade: format(new Date(booking.date_booking_made), 'dd-MM-yyyy'),
                         channel: booking.channel,
                     }));
                     setDataRows(transformedData);
@@ -99,6 +107,17 @@ export function Booking() {
             });
     };
 
+    const deleteValue = () => {
+        console.log("Deleting booking");
+        console.log(deleteId);
+        axios
+            .delete(serverUrl + "/api/bookings/delete/"+deleteId)
+            .then(r => getAllBookings())
+        setOpenPopup(false);
+    };
+    const closePopup = () => {
+        setOpenPopup(false);
+    };
 
     useEffect(() => {
         getAllBookings();
@@ -108,6 +127,17 @@ export function Booking() {
         <Layout>
             {/* Create text boxes and dropdowns for each field */}
             <div style={{ margin: '0 20px 20px 20px' }}>
+                <Dialog
+                    open={open}>
+                    <DialogTitle>{"Confirm deletion of record"}</DialogTitle>
+                    <DialogContent>Are you sure you want to permanently delete this Booking? </DialogContent>
+                    <DialogActions>
+                        <Button onClick = {deleteValue}> Yes </Button>
+                        <Button onClick = {closePopup}> No </Button>
+                    </DialogActions>
+
+
+                </Dialog>
                 <Typography variant="h4" fontWeight="bold" style={{margin:'25px 0px 25px 0px'}}>
                     Booking Search
                 </Typography>
@@ -169,9 +199,11 @@ export function Booking() {
                 >
                     Create Booking
                 </Button>
+
+
             </div>
         </Layout>
     );
 }
 
-
+export default Booking;

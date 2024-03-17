@@ -1,5 +1,5 @@
 .App {
-    background-color: #e8e8e8; /* Light grey background */
+    background-color: #f9f9ff; /* Light grey background */
     height: 100vh; /* Make the app fill the whole viewport height */
 }
 .Head {
@@ -10,6 +10,7 @@
     font-family: Arial, sans-serif; /* Use Arial font for the header text */
 }
 .HeadBar {
+    /*background: white;*/
     display: flex;
     flex-direction: row;
     justify-content: start;
@@ -51,28 +52,32 @@
     display: flex;
     flex: 1; /* Fill the available space */
     padding: 10px; /* Add padding around the content for aesthetics */
+    height: 100vh;
 }
 
 .Sidebar {
-    width: 150px; /* Set width - all content is displayed */
+    min-width: 200px; /* Set width - all content is displayed */
     background-color: white;
-    border-radius: 15px;
+    border-radius: 8px;
     margin-right: 10px;
     margin-bottom: 2px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    overflow-y: auto;
 }
 
 .MainContent {
     width: calc(100vw - 230px);
     flex: 1; /* Fill the remaining space */
     background-color: white;
-    border-radius: 15px;
+    border-radius: 8px;
     margin-bottom: 2px;
     padding: 20px;
     display: flex;
     flex-direction: column;
+    overflow-y: auto; /* Allows scrolling inside the MainContent area */
+    height: calc(100vh - 100px); /* Set the height to fill the remaining space */
 }
 
 .content {
