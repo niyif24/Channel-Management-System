@@ -14,7 +14,7 @@ const {
 router.route("/occupancy").get(occupancyRate);
 
 // GET methods to get number of bookings
-router.route("bookings").get(numberOfBookings);
+router.route("/bookings").get(numberOfBookings);
 
 // GET methods to get the amount of revenue
 router.route("/revenue").get(amountOfRevenue);
