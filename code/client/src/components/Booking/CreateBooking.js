@@ -183,11 +183,11 @@ export function CreateBooking() {
 
     const handleRemoveReservation = (row) => {
         // Remove the room from the table
-        // setReservation(reservations.filter((room) => room.id !== row.id));
-        // setRequestBody(prevState => ({
-        //     ...prevState,
-        //     rooms: prevState.rooms.filter((room) => room.roomId !== row.id)
-        // }));
+        setReservations(reservations.filter((room) => room.id !== row.id));
+        setRequestBody(prevState => ({
+            ...prevState,
+            rooms: prevState.rooms.filter((room) => room.roomId !== row.id)
+        }));
     };
 
     const handleUpdateChannel = (event) => {
