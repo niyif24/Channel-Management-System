@@ -167,6 +167,17 @@ export function CreateBooking() {
             }
         });
         setReservations(updatedReservations);
+        setRequestBody(prevState => ({
+            ...prevState, // Spread the existing state to retain other key-value pairs
+            rooms: [
+                ...prevState.rooms.filter(room => room.roomId !== oldReservation.roomId), // Spread the existing rooms array to retain existing room data
+                {
+                    roomId: newReservation.roomId,
+                    checkInDate: newReservation.checkInDate,
+                    checkOutDate: newReservation.checkOutDate,
+                }
+            ]
+        }));
         console.log("Updated Reservations: ", updatedReservations);
     };
 
