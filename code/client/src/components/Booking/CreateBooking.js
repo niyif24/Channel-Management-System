@@ -375,11 +375,7 @@ const TotalPrice = (props) => {
 };
 
 const RoomTable = (props) => {
-    const today = new Date();
-    let dateString = `${today.getFullYear()}-${('0' + (today.getMonth() + 1)).slice(-2)}-${('0' + today.getDate()).slice(-2)}`;
-    const [defDateIn, setDefDateIn] = React.useState(dayjs());
     const [open, setOpen] = useState(false);
-    const [dates, setDates] = useState({});
     const [selectedReservation, setSelectedReservation] = useState(null); // Add state for selected reservation
 
     const handleOpenDialog = (reservation) => {
@@ -447,6 +443,8 @@ const RoomTable = (props) => {
                         roomId: selectedReservation.id,
                         checkInDate: dayjs(new Date(selectedReservation.checkInDate)),
                         checkOutDate: dayjs(new Date(selectedReservation.checkOutDate)),
+                        roomTypeId: selectedReservation.type,
+                        floor: selectedReservation.floor
                     }}
                 />
             )}

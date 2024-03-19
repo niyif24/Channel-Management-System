@@ -359,8 +359,8 @@ export const AddReservationDialog = (props) => {
 
     const handleClose = () => {
         setSelectedRoom('');
-        setDateIn('');
-        setDateOut('');
+        setDateIn(null);
+        setDateOut(null);
         setAvailableRooms([]);
         setReservedRooms({});
         setSelectedRoomTypeId(1);

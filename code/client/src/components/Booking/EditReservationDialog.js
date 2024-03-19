@@ -34,11 +34,10 @@ import toast from "react-hot-toast";
  * @returns {JSX.Element}
  * @constructor
  */
-const RoomIdTextField = () => {
-    const [roomId, setRoomId] = React.useState('');
+const RoomIdTextField = (props) => {
 
     const handleChange = (event) => {
-        setRoomId(event.target.value);
+        props.setRoomId(event.target.value);
     };
 
     return (
@@ -46,7 +45,7 @@ const RoomIdTextField = () => {
             fullWidth
             id="room-id"
             label="Room ID"
-            value={roomId}
+            value={props.roomId}
             onChange={handleChange}
         />
     );
@@ -57,11 +56,10 @@ const RoomIdTextField = () => {
  * @returns {JSX.Element}
  * @constructor
  */
-const FloorSelect = () => {
-    const [floor, setFloor] = React.useState('');
+const FloorSelect = (props) => {
 
     const handleChange = (event) => {
-        setFloor(event.target.value);
+        props.setFloor(event.target.value);
     };
 
     return (
@@ -70,17 +68,17 @@ const FloorSelect = () => {
             <Select
                 labelId="floor-select-label"
                 id="floor-select"
-                value={floor}
+                value={props.floor}
                 label="Floor"
                 onChange={handleChange}
             >
                 <MenuItem value="">
                     <em>None</em>
                 </MenuItem>
-                <MenuItem value={0}>0</MenuItem>
-                <MenuItem value={1}>1</MenuItem>
-                <MenuItem value={2}>2</MenuItem>
-                <MenuItem value={3}>3</MenuItem>
+                <MenuItem value={"0"}>0</MenuItem>
+                <MenuItem value={"1"}>1</MenuItem>
+                <MenuItem value={"2"}>2</MenuItem>
+                <MenuItem value={"3"}>3</MenuItem>
             </Select>
         </FormControl>
     );
@@ -130,7 +128,7 @@ const RoomTypeSelect = (props) => {
                 labelId="room-type-select-label"
                 id="room-type-select"
                 label="Room Type"
-                defaultValue={1}
+                defaultValue={props.selectedRoomTypeId}
                 onChange={handleRoomTypeIdChange}
             >
                 {roomTypes.map((roomType) => (
@@ -147,14 +145,11 @@ const RoomTypeSelect = (props) => {
  * Date pickers for the check-in and check-out dates in the filter component
  * TODO: Date validation, dates should be today or later, check-out date should be later than check-in date
  * TODO: DateIn and DateOut should be a required field
- * @param dateIn
- * @param handleDateInChange
- * @param dateOut
- * @param handleDateOutChange
+ * @param props
  * @returns {JSX.Element}
  * @constructor
  */
-const DatePickers = ({ dateIn, handleDateInChange, dateOut, handleDateOutChange }) => {
+const DatePickers = (props) => {
     return (
         <Box style={{marginTop: '10px'}}>
             <FormControl fullWidth>
@@ -162,8 +157,8 @@ const DatePickers = ({ dateIn, handleDateInChange, dateOut, handleDateOutChange 
                 <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale={"en-gb"}>
                     <DatePicker
                         label="Date in"
-                        value={dateIn}
-                        onChange={handleDateInChange}
+                        value={props.dateIn}
+                        onChange={props.handleDateInChange}
                         disablePast
                         style={{ width: '160px' }}
                     />
@@ -174,8 +169,8 @@ const DatePickers = ({ dateIn, handleDateInChange, dateOut, handleDateOutChange 
                 <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale={"en-gb"}>
                     <DatePicker
                         label="Date Out"
-                        value={dateOut}
-                        onChange={handleDateOutChange}
+                        value={props.dateOut}
+                        onChange={props.handleDateOutChange}
                         disablePast
                         style={{ width: '160px' }} />
                 </LocalizationProvider>
@@ -259,13 +254,13 @@ const AvailableRoomsRadioGroup = (props) => {
 export const EditReservationDialog = (props) => {
 
     const [reservedRooms, setReservedRooms] = useState({}); // The room to be added to the reservation
-    const [selectedRoomTypeId, setSelectedRoomTypeId] = useState(1);
+    const [selectedRoomTypeId, setSelectedRoomTypeId] = useState(props.reservationToEdit.roomTypeId);
     const [dateIn, setDateIn] = React.useState(props.reservationToEdit.checkInDate);
     const [dateOut, setDateOut] = React.useState(props.reservationToEdit.checkOutDate);
     const [availableRooms, setAvailableRooms] = useState([]);
     const [selectedRoom, setSelectedRoom] = useState(''); // The selected room from the 'Available Rooms' radio group
-    const [roomId, setRoomId] = React.useState('');
-    const [floor, setFloor] = React.useState('');
+    const [roomId, setRoomId] = React.useState(props.reservationToEdit.roomId.toString());
+    const [floor, setFloor] = React.useState(props.reservationToEdit.floor.toString());
 
     // Handle the change when a room from 'Available Rooms' is selected
     const handleRoomChange = (event) => {
@@ -362,17 +357,17 @@ export const EditReservationDialog = (props) => {
             });
     };
 
-    const handleClose = () => {
-        setSelectedRoom('');
-        setDateIn('');
-        setDateOut('');
-        setAvailableRooms([]);
-        setReservedRooms({});
-        setSelectedRoomTypeId(1);
-        setRoomId('');
-        setFloor('');
-        props.handleClose();
-    };
+    // const handleClose = () => {
+    //     setSelectedRoom('');
+    //     setDateIn('');
+    //     setDateOut('');
+    //     setAvailableRooms([]);
+    //     setReservedRooms({});
+    //     setSelectedRoomTypeId(1);
+    //     setRoomId('');
+    //     setFloor('');
+    //     props.handleClose();
+    // };
 
     return (
         <Dialog open={props.open} onClose={props.handleClose} style={{padding: '10px'}} maxWidth={"md"}>
