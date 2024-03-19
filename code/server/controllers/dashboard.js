@@ -46,6 +46,8 @@ const occupancyRate = async (req, res) => {
 
         // Calculates the occupancy rate for each month
        const occupancyPercent = result.map((roomsBookedMonth) => {
+
+           // return a new array with the results of the calculation for each element of the original array
            return {month: roomsBookedMonth.month, occupancyRate: (roomsBookedMonth.rooms_booked / amountOfRooms) * 100 };
         });
 
@@ -54,6 +56,7 @@ const occupancyRate = async (req, res) => {
             const previousMonthOccupancyRate = index > 0 ? occupancyPercent[index-1].occupancyRate : 0;
             const percentageChange = ((occupancyMonth.occupancyRate - previousMonthOccupancyRate) / previousMonthOccupancyRate) * 100;
 
+            // return a new array with the results of the calculation above for each element of the original array (occupancyPercent)
             return {month: occupancyMonth.month, occupancyRate: occupancyMonth.occupancyRate.toFixed(2), percentageChange: percentageChange.toFixed(2)}
         })
 
@@ -91,7 +94,7 @@ const numberOfBookings = async (req, res) => {
             const previousMonthBookings = index > 0 ? result[index-1].num_bookings : 0;
             const percentageChange = ((monthData.num_bookings - previousMonthBookings) / previousMonthBookings) * 100;
 
-            // return a new array with the results of the calculation above for each element of the original array
+            // return a new array with the results of the calculation above for each element of the original array (result)
             return { month: monthData.month, num_bookings: monthData.num_bookings, percentage_change: percentageChange.toFixed(2) };
         });
 
@@ -131,7 +134,7 @@ const amountOfRevenue = async (req, res) => {
             const previousRevenueMonth = index > 0 ? result[index-1].month_revenue : 0;
             const percentageChange = ((revenueMonth.month_revenue - previousRevenueMonth) / previousRevenueMonth) * 100;
 
-            // return a new array with the results of the calculation above for each element of the original array
+            // return a new array with the results of the calculation above for each element of the original array (result)
             return {month: revenueMonth.month, revenue: revenueMonth.month_revenue, percentage_change: percentageChange.toFixed(2)};
          });
 
