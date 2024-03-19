@@ -9,7 +9,6 @@ const occupancyRate = async (req, res) => {
     };
 
 // calculates the number of bookings for each month for the last 6 months and percentage change
-// TODO - Calculate percentage change from each month
 const numberOfBookings = async (req, res) => {
     const currentDate = new Date();
     const sixMonthsAgo = new Date();
@@ -32,8 +31,16 @@ const numberOfBookings = async (req, res) => {
            res.status(404).json({ message: "No bookings found for the last 6 months" });
            return;
        }
+        // calculate percentage change for each month compared to the previous month
+        const bookingsWithPercentage = result.map((monthData, index) => {
+            const previousMonthBookings = index > 0 ? result[index - 1].num_bookings : 0;
+            const percentageChange = ((monthData.num_bookings - previousMonthBookings) / previousMonthBookings) * 100;
 
-       res.status(200).json(result)
+            // return a new array with the results of the calculation above for each element of the original array
+            return { month: monthData.month, num_bookings: monthData.num_bookings, percentage_change: percentageChange };
+        });
+
+       res.status(200).json(bookingsWithPercentage)
    });
 };
 
