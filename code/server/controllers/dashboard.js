@@ -16,7 +16,7 @@ const numberOfBookings = async (req, res) => {
     // Calculates that date 6 months ago from current date and sets 'sixMonthsAgo' to that value
     sixMonthsAgo.setMonth(currentDate.getMonth() - 6);
 
-    // query to get the bookings for the last 6 months and grouping the results by month and formatting the date as 'YYYY-MM'
+    // query to get the bookings for the last 6 months and grouping the results by month and number of bookings in that month
      const query = "SELECT DATE_FORMAT(date_booking_made, '%Y-%m') AS month, COUNT(*) AS num_bookings FROM booking WHERE date_booking_made >= ? GROUP BY month";
 
   // execute the query
