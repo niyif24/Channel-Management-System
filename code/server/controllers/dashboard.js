@@ -5,6 +5,8 @@ const getCurrentDateTime = require("../lib/currentDateTime");
 // calculates occupancy rate for each month for the last 6 months across all hotels the company manages
 // TODO - Make % change 2DP
 const occupancyRate = async (req, res) => {
+    let amountOfRooms; // Stores the amount of rooms managed by the hotel company
+
     const currentDate = new Date();
     const sixMonthsAgo = new Date();
 
@@ -17,15 +19,17 @@ const occupancyRate = async (req, res) => {
     // query to get number of rooms booked for the last 6 months grouping the results by month and number of rooms booked in that month
     const query2 = "SELECT DATE_FORMAT(date_booking_made, '%Y-%m') AS month, SUM(total_rooms_booked) AS rooms_booked FROM booking WHERE date_booking_made >= ? GROUP BY month"
 
-   const amountOfRooms = await db.query(query1, (err, result) => {
+   await db.query(query1, (err, result) => {
 
         if (err) {
             // returns error message received from DBMS
            res.status(500).json({ message: err.message });
            return;
         }
-        return result
+
+        amountOfRooms = result[0].room_quantity;
     });
+
 
     await db.query(query2, [sixMonthsAgo], (err, result) =>{
 
@@ -40,12 +44,15 @@ const occupancyRate = async (req, res) => {
            res.status(404).json({ message: "No bookings found for the last 6 months" });
            return;
        }
-        console.log(result)
+
+        // Calculates the occupancy rate for each month
        const occupancyPercent = result.map((roomsBookedMonth) => {
-           return {month: roomsBookedMonth.month, occupancyRate: roomsBookedMonth.rooms_booked / 2 };
+           return {month: roomsBookedMonth.month, occupancyRate: (roomsBookedMonth.rooms_booked / amountOfRooms) * 100 };
         });
 
-       console.log(occupancyPercent);
+       // TODO - Calculate the percentage from month to month
+
+       res.status(200).json(occupancyPercent);
     });
 
 };
