@@ -250,15 +250,22 @@ const AvailableRoomsRadioGroup = (props) => {
         </FormControl>
     );
 }
-
-
+/**
+ * The dialog component for adding a room
+ * @param props
+ * @returns {JSX.Element}
+ * @constructor
+ */
 export const EditReservationDialog = (props) => {
 
     const [reservedRooms, setReservedRooms] = useState({}); // The room to be added to the reservation
+    const [selectedRoomTypeId, setSelectedRoomTypeId] = useState(1);
     const [dateIn, setDateIn] = React.useState(props.reservationToEdit.checkInDate);
     const [dateOut, setDateOut] = React.useState(props.reservationToEdit.checkOutDate);
     const [availableRooms, setAvailableRooms] = useState([]);
-    const [selectedRoom, setSelectedRoom] = useState(props.reservationToEdit.roomId); // The selected room from the 'Available Rooms' radio group
+    const [selectedRoom, setSelectedRoom] = useState(''); // The selected room from the 'Available Rooms' radio group
+    const [roomId, setRoomId] = React.useState('');
+    const [floor, setFloor] = React.useState('');
 
     // Handle the change when a room from 'Available Rooms' is selected
     const handleRoomChange = (event) => {
@@ -291,20 +298,24 @@ export const EditReservationDialog = (props) => {
             checkInDate: dateIn.format('YYYY-MM-DD'),
             checkOutDate: dateOut.format('YYYY-MM-DD'),
         };
-
-        props.handleEditReservation(roomWithDates, props.reservationToEdit);
-        props.handleClose();
+        try {
+            props.handleEditReservation(roomWithDates, props.reservationToEdit);
+            props.handleClose();
+        }
+        catch (e) {
+            console.log("Duplicate booking entered")
+        }
     };
 
     const getAvailableRooms = () => {
         if (!dateIn || !dateOut) {
             toast.error('Please select check-in and check-out dates', { duration: 1000 });
-            // setSelectedRoom('');
+            setSelectedRoom('')
             return;
         }
         if (dateIn.isAfter(dateOut) || dateIn.isSame(dateOut)) {
             toast.error('Check-out date should be later than check-in date', { duration: 1000 });
-            // setSelectedRoom('');
+            setSelectedRoom('')
             return;
         }
         console.log("Fetching Available Rooms...");
@@ -315,21 +326,32 @@ export const EditReservationDialog = (props) => {
         });
         axios
             .post(serverUrl + "/api/bookings/filterRooms", {
-                roomTypeID: 1,
+                roomTypeID: selectedRoomTypeId,
                 dateIn: dateIn.format('YYYY-MM-DD'),
                 dateOut: dateOut.format('YYYY-MM-DD'),
             })
             .then((res) => {
                 if (res.data && Array.isArray(res.data)) {
                     console.log(res.data);
-                    const transformedData = res.data.map(row => ({
+                    let transformedData = res.data.map(row => ({
                         roomId: row.room_id,
                         type: row.room_type_id,
                         price: row.price_per_night,
                         status: row.room_status,
                         floor: row.floor,
                     }));
+                    // Filter by roomId if roomId is not an empty string
+                    if (roomId !== '') {
+                        transformedData = transformedData.filter(row => row.roomId.toString().includes(roomId));
+                    }
+                    // Filter by floor if floor is not an empty string
+                    if (floor !== '') {
+                        transformedData = transformedData.filter(row => row.floor.toString() === floor);
+                    }
                     setAvailableRooms(transformedData);
+                    if (transformedData.length === 0) {
+                        toast.error('No available rooms found', { duration: 1000 });
+                    }
                 } else {
                     console.error('Unexpected response structure:', res.data);
                     setAvailableRooms([]);
@@ -338,6 +360,18 @@ export const EditReservationDialog = (props) => {
             .catch((err) => {
                 console.log(err);
             });
+    };
+
+    const handleClose = () => {
+        setSelectedRoom('');
+        setDateIn('');
+        setDateOut('');
+        setAvailableRooms([]);
+        setReservedRooms({});
+        setSelectedRoomTypeId(1);
+        setRoomId('');
+        setFloor('');
+        props.handleClose();
     };
 
     return (
@@ -350,18 +384,20 @@ export const EditReservationDialog = (props) => {
                 <DialogTitle fontWeight="bold">
                     Edit Reservation: Room {props.reservationToEdit.roomId}
                 </DialogTitle>
-
                 <DialogContent>
                     <Grid container spacing={2} rowSpacing={2}>
                         <Grid item sm={12} md={5}>
                             <FilterComponent dateIn={dateIn} handleDateInChange={handleDateInChange}
                                              dateOut={dateOut} handleDateOutChange={handleDateOutChange}
-                                             getAvailableRooms={getAvailableRooms}
+                                             getAvailableRooms={getAvailableRooms} selectedRoomTypeId={selectedRoomTypeId}
+                                             setSelectedRoomTypeId={setSelectedRoomTypeId}
+                                             roomId={roomId} setRoomId={setRoomId} floor={floor} setFloor={setFloor}
                             />
                         </Grid>
                         <Grid item sm={12} md={7} sx={{overflow: 'hidden'}}>
                             <AvailableRoomsRadioGroup selectedRoom={selectedRoom} handleRoomChange={handleRoomChange}
-                                                      rooms={availableRooms}
+                                                      rooms={availableRooms} roomId={roomId} setRoomId={setRoomId}
+                                                      floor={floor} setFloor={setFloor}
                             />
                         </Grid>
                     </Grid>
