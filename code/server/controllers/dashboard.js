@@ -3,7 +3,6 @@ const getCurrentDateTime = require("../lib/currentDateTime");
 
 
 // calculates occupancy rate for each month for the last 6 months across all hotels the company manages
-// TODO - Make % change 2DP
 const occupancyRate = async (req, res) => {
     let amountOfRooms; // Stores the amount of rooms managed by the hotel company
 
@@ -64,7 +63,6 @@ const occupancyRate = async (req, res) => {
 };
 
 // calculates the number of bookings for each month for the last 6 months and percentage change
-// TODO - Make % change 2DP
 const numberOfBookings = async (req, res) => {
     const currentDate = new Date();
     const sixMonthsAgo = new Date();
