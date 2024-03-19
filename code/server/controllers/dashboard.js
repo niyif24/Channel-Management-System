@@ -50,9 +50,15 @@ const occupancyRate = async (req, res) => {
            return {month: roomsBookedMonth.month, occupancyRate: (roomsBookedMonth.rooms_booked / amountOfRooms) * 100 };
         });
 
-       // TODO - Calculate the percentage from month to month
+       // Calculate the percentage of occupancy rate from month to month
+        const occupancyPercentageChange = occupancyPercent.map((occupancyMonth, index) => {
+            const previousMonthOccupancyRate = index > 0 ? occupancyPercent[index-1].occupancyRate : 0;
+            const percentageChange = ((occupancyMonth.occupancyRate - previousMonthOccupancyRate) / previousMonthOccupancyRate) * 100;
 
-       res.status(200).json(occupancyPercent);
+            return {month: occupancyMonth.month, occupancyRate: occupancyMonth.occupancyRate.toFixed(2), percentageChange: percentageChange.toFixed(2)}
+        })
+
+       res.status(200).json(occupancyPercentageChange);
     });
 
 };
@@ -88,7 +94,7 @@ const numberOfBookings = async (req, res) => {
             const percentageChange = ((monthData.num_bookings - previousMonthBookings) / previousMonthBookings) * 100;
 
             // return a new array with the results of the calculation above for each element of the original array
-            return { month: monthData.month, num_bookings: monthData.num_bookings, percentage_change: percentageChange };
+            return { month: monthData.month, num_bookings: monthData.num_bookings, percentage_change: percentageChange.toFixed(2) };
         });
 
        res.status(200).json(bookingsWithPercentage)
@@ -128,7 +134,7 @@ const amountOfRevenue = async (req, res) => {
             const percentageChange = ((revenueMonth.month_revenue - previousRevenueMonth) / previousRevenueMonth) * 100;
 
             // return a new array with the results of the calculation above for each element of the original array
-            return {month: revenueMonth.month, revenue: revenueMonth.month_revenue, percentage_change: percentageChange};
+            return {month: revenueMonth.month, revenue: revenueMonth.month_revenue, percentage_change: percentageChange.toFixed(2)};
          });
 
          res.status(200).json(revenuePercentageChange);
