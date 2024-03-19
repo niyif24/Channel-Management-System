@@ -1,14 +1,57 @@
 const db = require("../config/db");
 const getCurrentDateTime = require("../lib/currentDateTime");
 
-// TODO - Calculate totals for current month, previous month, last 6 months
 
-// calculates occupancy rate for each month for the last 6 months
+// calculates occupancy rate for each month for the last 6 months across all hotels the company manages
+// TODO - Make % change 2DP
 const occupancyRate = async (req, res) => {
+    const currentDate = new Date();
+    const sixMonthsAgo = new Date();
 
-    };
+    // calculates that date 6 months ago from current date and sets 'sixMonthsAgo' to that value
+    sixMonthsAgo.setMonth(currentDate.getMonth() - 6);
+
+    // query to get total numbers of rooms managed by the hotel across all hotels they own
+    const query1 = "SELECT SUM(quantity_rooms) as room_quantity FROM hotel";
+
+    // query to get number of rooms booked for the last 6 months grouping the results by month and number of rooms booked in that month
+    const query2 = "SELECT DATE_FORMAT(date_booking_made, '%Y-%m') AS month, SUM(total_rooms_booked) AS rooms_booked FROM booking WHERE date_booking_made >= ? GROUP BY month"
+
+   const amountOfRooms = await db.query(query1, (err, result) => {
+
+        if (err) {
+            // returns error message received from DBMS
+           res.status(500).json({ message: err.message });
+           return;
+        }
+        return result
+    });
+
+    await db.query(query2, [sixMonthsAgo], (err, result) =>{
+
+        if (err) {
+            // returns error message received from DBMS
+           res.status(500).json({ message: err.message });
+           return;
+        }
+
+        // check if results contain data
+       if (result.length === 0) {
+           res.status(404).json({ message: "No bookings found for the last 6 months" });
+           return;
+       }
+        console.log(result)
+       const occupancyPercent = result.map((roomsBookedMonth) => {
+           return {month: roomsBookedMonth.month, occupancyRate: roomsBookedMonth.rooms_booked / 2 };
+        });
+
+       console.log(occupancyPercent);
+    });
+
+};
 
 // calculates the number of bookings for each month for the last 6 months and percentage change
+// TODO - Make % change 2DP
 const numberOfBookings = async (req, res) => {
     const currentDate = new Date();
     const sixMonthsAgo = new Date();
@@ -46,6 +89,7 @@ const numberOfBookings = async (req, res) => {
 };
 
 // calculates the amount of revenue for each month for the last 6 months
+// TODO - Make % change 2DP
 const amountOfRevenue = async (req, res) => {
 
     const currentDate = new Date();
