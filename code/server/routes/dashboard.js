@@ -6,7 +6,7 @@ const {
     occupancyRate,
     numberOfBookings,
     amountOfRevenue,
-
+    getTopBookings,
 } = require("../controllers/dashboard")
 ;
 
@@ -19,6 +19,8 @@ router.route("/bookings").get(numberOfBookings);
 // GET methods to get the amount of revenue
 router.route("/revenue").get(amountOfRevenue);
 
+// GET methods to ge the top 5 bookings for a month
+router.route("/top5").get(getTopBookings);
 
 
 module.exports = router;

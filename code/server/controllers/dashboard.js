@@ -140,10 +140,44 @@ const amountOfRevenue = async (req, res) => {
          res.status(200).json(revenuePercentageChange);
      });
 
+};
+
+// gets the top 5 bookings for the specified month
+const getTopBookings = async (req, res) => {
+    const month = req.body.month.split("-")[1];
+
+    const query = "SELECT g.guest_id, g.first_name, g.last_name, g.email_address, SUM(b.total_price) AS price_of_booking\n" +
+        "FROM guest g\n" +
+        "JOIN booking b ON g.guest_id = b.guest_id\n" +
+        "WHERE MONTH(b.date_booking_made) = ?\n" +
+        "GROUP BY g.guest_id, g.first_name, g.last_name, g.email_address\n" +
+        "ORDER BY price_of_booking DESC\n" +
+        "LIMIT 5;";
+
+    await db.query(query, [month], (err, result) => {
+
+        if (err) {
+             // returns error message received from DBMS
+           res.status(500).json({ message: err.message });
+           return;
+        }
+
+        if(result.length < 5){
+            // Message to indicate that there are less 5 bookings made that month
+            const message = {message: result.length > 0 ? `Only ${result.length} booking for this month.` : "No bookings for this month."};
+            result.push(message);
+
+            res.status(200).json(result);
+            return;
+        }
+
+        res.status(200).json(result);
+    });
 }
 
 module.exports = {
     occupancyRate,
     numberOfBookings,
     amountOfRevenue,
+    getTopBookings,
 };
