@@ -103,7 +103,6 @@ const numberOfBookings = async (req, res) => {
 };
 
 // calculates the amount of revenue for each month for the last 6 months
-// TODO - Make % change 2DP
 const amountOfRevenue = async (req, res) => {
 
     const currentDate = new Date();
