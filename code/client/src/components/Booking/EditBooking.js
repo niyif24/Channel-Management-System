@@ -117,8 +117,8 @@ import {format} from "date-fns";
             console.log(reservationInfoTable);
             const reservationInput = reservationInfoTable.map(rooms => ({
                 roomId : rooms.room_id,
-                checkInDate: format(new Date(rooms.checkInDate), 'dd-MM-yyyy'),
-                checkOutDate: format(new Date(rooms.checkOutDate), 'dd-MM-yyyy'),
+                checkInDate: format(new Date(rooms.checkInDate), 'yyyy-MM-dd'),
+                checkOutDate: format(new Date(rooms.checkOutDate), 'yyyy-MM-dd'),
             }));
 
 
@@ -131,7 +131,7 @@ import {format} from "date-fns";
             };
             console.log(requiredData);
             axios
-                .post(serverUrl + "/api/bookings/edit", requiredData)
+                .put(serverUrl + "/api/bookings/edit", requiredData)
                 .then((res) => {
                     // if get successful response from api call
                     console.log(res.data);
