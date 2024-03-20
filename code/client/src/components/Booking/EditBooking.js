@@ -26,6 +26,7 @@ import {Layout} from "../Layout";
     import serverUrl from '../../config/host';
 import {DataTable} from "../DataTable";
 import {GridColDef} from "@mui/x-data-grid";
+import {format} from "date-fns";
 
 
 // NOTES For Implementing save
@@ -109,23 +110,36 @@ import {GridColDef} from "@mui/x-data-grid";
             updateReservationTable();
         },[]);
 
-
         const handleSaveClick = () => {
-            // // TODO: If the guest is not attached, show an error message
-            // // Make a POST request to the backend to create a new booking
-            // console.log("Posting...");
-            // console.log(requestBody);
-            // axios
-            //     .post(serverUrl + "api/bookings/create", requestBody)
-            //     .then((res) => {
-            //         // if get successful response from api call
-            //         console.log(res.data);
-            //     })
-            //     .catch((err) => {
-            //         console.log(err);
-            //         // setMessage("Unable to fetch from backend.");
-            //     });
-            // navigate('/booking');
+            // Make a POST request to the backend to create a new booking
+            console.log("Posting...");
+            console.log(currentBookingInfo);
+            console.log(reservationInfoTable);
+            const reservationInput = reservationInfoTable.map(rooms => ({
+                roomId : rooms.room_id,
+                checkInDate: format(new Date(rooms.checkInDate), 'dd-MM-yyyy'),
+                checkOutDate: format(new Date(rooms.checkOutDate), 'dd-MM-yyyy'),
+            }));
+
+
+            const requiredData = {
+                bookingId: currentBookingInfo.bookingID,
+                rooms: reservationInput,
+                guestId: guestId,
+                channel: currentBookingInfo._channel,
+                notes : currentBookingInfo.notes,
+            };
+            console.log(requiredData);
+            axios
+                .post(serverUrl + "/api/bookings/edit", requiredData)
+                .then((res) => {
+                    // if get successful response from api call
+                    console.log(res.data);
+                })
+                .catch((err) => {
+                    console.log(err);
+                });
+            navigate('/booking');
         };
 
         const handleAddReservation = () =>{
@@ -133,7 +147,7 @@ import {GridColDef} from "@mui/x-data-grid";
         }
         //Constant to store the info on left side of screen
         const [currentBookingInfo, setCurrentBookingInfo] = useState([]);
-        const [reservationInfo, setReservationInfo] = useState([]);
+        const [guestId, setGuestId] = useState([]);
         const [reservationInfoTable, setReservationInfoTable] = useState([]);
         const dataColumns: GridColDef[] = [
             {field: 'room_id', headerName: 'RoomID', width: 150},
@@ -169,9 +183,13 @@ import {GridColDef} from "@mui/x-data-grid";
                         }));
                         setReservationInfoTable(transformedData);
                         setCurrentBookingInfo(requiredData);
+                        setGuestId(returnData.data.guest_id);
                     }
                 )
         }
+        const handleBack = () => {
+            navigate('/booking');
+        };
 
         return (
             <Layout>
@@ -179,6 +197,7 @@ import {GridColDef} from "@mui/x-data-grid";
                     <div style={{display: 'flex', flexDirection: 'row', margin:'20px 0px 20px 0px'}}>
                         <IconButton
                             variant={"outlined"}
+                            onClick={handleBack}
                         >
                             <ArrowBackIcon />
                         </IconButton>
