@@ -116,7 +116,7 @@ const RoomTypeSelect = (props) => {
 
     const handleRoomTypeIdChange = (event) => {
         props.setSelectedRoomTypeId(event.target.value);
-        console.log(props.selectedRoomTypeId);
+        console.log("roomTypeId changed: " + props.selectedRoomTypeId);
     };
     useEffect(() => {
         getRoomTypes();
@@ -295,7 +295,6 @@ export const EditReservationDialog = (props) => {
         };
         try {
             props.handleEditReservation(roomWithDates, props.reservationToEdit);
-            props.handleClose();
         }
         catch (e) {
             console.log("Duplicate booking entered")
@@ -357,17 +356,18 @@ export const EditReservationDialog = (props) => {
             });
     };
 
-    // const handleClose = () => {
-    //     setSelectedRoom('');
-    //     setDateIn('');
-    //     setDateOut('');
-    //     setAvailableRooms([]);
-    //     setReservedRooms({});
-    //     setSelectedRoomTypeId(1);
-    //     setRoomId('');
-    //     setFloor('');
-    //     props.handleClose();
-    // };
+    // Loads the default values for the filters when clicking edit
+    useEffect(() => {
+        setSelectedRoom('');
+        setDateIn(props.reservationToEdit.checkInDate);
+        setDateOut(props.reservationToEdit.checkOutDate);
+        setAvailableRooms([]);
+        setReservedRooms({});
+        console.log("roomTypeId: " + props.reservationToEdit.roomTypeId); // outputs the correct room type but does not display correctly
+        setSelectedRoomTypeId(props.reservationToEdit.roomTypeId);
+        setRoomId(props.reservationToEdit.roomId.toString());
+        setFloor(props.reservationToEdit.floor.toString());
+    }, [props.open]);
 
     return (
         <Dialog open={props.open} onClose={props.handleClose} style={{padding: '10px'}} maxWidth={"md"}>

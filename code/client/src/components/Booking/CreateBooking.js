@@ -347,12 +347,12 @@ const TotalPrice = (props) => {
         const checkOutDate = dayjs(room.checkOutDate);
         const duration = checkOutDate.diff(checkInDate, 'day');
 
-        console.log("Calculating Total Price...");
-        console.log("checkInDate: " + checkInDate.format('YYYY-MM-DD'));
-        console.log("checkOutDate: " + checkOutDate.format('YYYY-MM-DD'));
-        console.log("room.price: " + room.price);
-        console.log("duration: " + duration);
-        console.log("(prev) sum: " + sum);
+        console.log("Calculating Total Price...\n" +
+            "checkInDate: " + checkInDate.format('YYYY-MM-DD') + "\n" +
+            "checkOutDate: " + checkOutDate.format('YYYY-MM-DD') + "\n" +
+            "room.price: " + room.price + "\n" +
+            "duration: " + duration + "\n" +
+            "(prev) sum: " + sum);
 
         return sum + (room.price * duration);
     }, 0);
