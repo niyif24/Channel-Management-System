@@ -24,9 +24,8 @@ export function Dashboard() {
   const [month, setMonth] = useState("");
   const [monthsList, setMonthsList] = useState([]);
   const [topDeals, setTopDeals] = useState([]);
-  const [revenue, setRevenue] = useState();
   const [revenueList, setRevenueList] = useState([]);
-  const [revenuePercentageChange, setRevenuePercentageChange] = useState();
+  const [occupancyList, setOccupancyList] = useState([]);
   const isSmallScreen = useMediaQuery("(max-width:900px)");
 
   const handleChange = (event) => {
@@ -36,11 +35,8 @@ export function Dashboard() {
   useEffect(() => {
     fetchTopDeals();
     fetchRevenue();
+    fetchOccupancy();
   }, [month]);
-
-  useEffect(() => {
-    console.log(topDeals);
-  }, [topDeals]);
 
   useEffect(() => {
     getQuote();
@@ -67,13 +63,20 @@ export function Dashboard() {
 
   const fetchRevenue = () => {
     axios
-      .get(serverUrl + `/api/dashboard/revenue/${month}`)
+      .get(serverUrl + `/api/dashboard/revenue`)
       .then((res) => {
-        // const revenue = res.data.revenue;
-        // const percentage_change = res.data.percentage_change;
-        // setRevenue(revenue);
-        // setRevenuePercentageChange(percentage_change);
         setRevenueList(res.data);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
+
+  const fetchOccupancy = () => {
+    axios
+      .get(serverUrl + "/api/dashboard/occupancy")
+      .then((res) => {
+        setOccupancyList(res.data);
       })
       .catch((err) => {
         console.log(err);
@@ -194,13 +197,10 @@ export function Dashboard() {
             <TopDealBox topDealProp={topDeals} />
           </div>
           <div className="box box2">
-            <RevenueStatBox
-              month={month}
-              revenueList={revenueList}
-            />
+            <RevenueStatBox month={month} revenueList={revenueList} />
           </div>
           <div className="box box3">
-            <OccupancyStatBox />
+            <OccupancyStatBox month={month} occupancyList={occupancyList} />
           </div>
           <div className="box box4">
             <BookingStatBox />

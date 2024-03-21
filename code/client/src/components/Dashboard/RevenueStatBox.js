@@ -80,7 +80,7 @@ function RevenueStatBox(props) {
               flexDirection: "column",
             }}
           >
-            <h3 style={{ color: "#086330", margin: "0" }}>
+            <h3 style={{ color: revenuePercentageChange < 0 ? "#AF2001" : "#086330", margin: "0" }}>
               {revenuePercentageChange == 0 ? "" : revenuePercentageChange}%
             </h3>
             <span

@@ -44,6 +44,13 @@ const occupancyRate = async (req, res) => {
         return;
       }
 
+      // Sort the result array in ascending order based on the month
+      result.sort((a, b) => {
+        const dateA = new Date(a.month);
+        const dateB = new Date(b.month);
+        return dateA - dateB;
+      });
+
       // Calculates the occupancy rate for each month
       const occupancyPercent = result.map((roomsBookedMonth) => {
         // return a new array with the results of the calculation for each element of the original array
@@ -93,7 +100,7 @@ const numberOfBookings = async (req, res) => {
 
     // query to get the bookings for the last 6 months and grouping the results by month and number of bookings in that month
     const query =
-      "SELECT DATE_FORMAT(date_booking_made, '%Y-%m') AS month, COUNT(*) AS num_bookings FROM booking WHERE date_booking_made >= ? GROUP BY month";
+      "SELECT DATE_FORMAT(date_booking_made, '%Y-%c') AS month, COUNT(*) AS num_bookings FROM booking WHERE date_booking_made >= ? GROUP BY month";
 
     // execute the query
     await db.query(query, [sixMonthsAgo], (err, result) => {
@@ -110,6 +117,14 @@ const numberOfBookings = async (req, res) => {
           .json({ message: "No bookings found for the last 6 months" });
         return;
       }
+
+      // Sort the result array in ascending order based on the month
+      result.sort((a, b) => {
+        const dateA = new Date(a.month);
+        const dateB = new Date(b.month);
+        return dateA - dateB;
+      });
+
       // calculate percentage change for each month compared to the previous month
       const bookingsWithPercentage = result.map((monthData, index) => {
         const previousMonthBookings =
@@ -198,7 +213,6 @@ const amountOfRevenue = async (req, res) => {
     });
   }
 };
-
 
 // gets the top 5 bookings for the specified month
 const getTopBookings = async (req, res) => {
