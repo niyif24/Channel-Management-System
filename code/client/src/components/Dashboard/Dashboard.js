@@ -26,6 +26,7 @@ export function Dashboard() {
   const [topDeals, setTopDeals] = useState([]);
   const [revenueList, setRevenueList] = useState([]);
   const [occupancyList, setOccupancyList] = useState([]);
+  const [numBookingList, setNumBookingList] = useState([]);
   const isSmallScreen = useMediaQuery("(max-width:900px)");
 
   const handleChange = (event) => {
@@ -36,6 +37,7 @@ export function Dashboard() {
     fetchTopDeals();
     fetchRevenue();
     fetchOccupancy();
+    fetchTotalBookings();
   }, [month]);
 
   useEffect(() => {
@@ -83,6 +85,16 @@ export function Dashboard() {
       });
   };
 
+  const fetchTotalBookings = () => {
+    axios
+      .get(serverUrl + "/api/dashboard/bookings")
+      .then((res) => {
+        setNumBookingList(res.data);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
   const generateMonths = () => {
     const currentMonth = new Date().getMonth();
     const currentYear = new Date().getFullYear();
@@ -203,7 +215,7 @@ export function Dashboard() {
             <OccupancyStatBox month={month} occupancyList={occupancyList} />
           </div>
           <div className="box box4">
-            <BookingStatBox />
+            <BookingStatBox month={month} numBookingList={numBookingList}/>
           </div>
           <div className="box box5">
             <BarChartBox />
