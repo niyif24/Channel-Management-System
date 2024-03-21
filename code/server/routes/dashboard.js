@@ -20,7 +20,7 @@ router.route("/bookings").get(numberOfBookings);
 router.route("/revenue").get(amountOfRevenue);
 
 // GET methods to ge the top 5 bookings for a month
-router.route("/top5").get(getTopBookings);
+router.route("/top5/:month").get(getTopBookings);
 
 
 module.exports = router;

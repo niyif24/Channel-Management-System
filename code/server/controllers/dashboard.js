@@ -195,18 +195,19 @@ const amountOfRevenue = async (req, res) => {
 // gets the top 5 bookings for the specified month
 const getTopBookings = async (req, res) => {
   try {
-    const month = req.body.month.split("-")[1];
+    const year = req.params.month.split("-")[0];
+    const month = req.params.month.split("-")[1];
 
     const query =
       "SELECT g.guest_id, g.first_name, g.last_name, g.email_address, SUM(b.total_price) AS price_of_booking\n" +
       "FROM guest g\n" +
       "JOIN booking b ON g.guest_id = b.guest_id\n" +
-      "WHERE MONTH(b.date_booking_made) = ?\n" +
+      "WHERE MONTH(b.date_booking_made) = ? AND YEAR(b.date_booking_made) = ?\n" +
       "GROUP BY g.guest_id, g.first_name, g.last_name, g.email_address\n" +
       "ORDER BY price_of_booking DESC\n" +
       "LIMIT 5;";
 
-    await db.query(query, [month], (err, result) => {
+    await db.query(query, [month, year], (err, result) => {
       if (err) {
         // returns error message received from DBMS
         res.status(500).json({ message: err.message });
