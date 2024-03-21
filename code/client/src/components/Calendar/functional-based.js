@@ -35,33 +35,7 @@ function CalendarScheduler() {
     const [rooms, setRooms] = useState([]);
     // const [roomIds, setRoomIds] = useState([]);
     const [reservations, setReservations] = useState([]);
-
-    const getAllRooms = () => {
-        console.log("Fetching Rooms...");
-        axios
-            .get(serverUrl + "/api/rooms")
-            .then((res) => {
-                if (res.data && Array.isArray(res.data)) {
-
-                    const transformedData = res.data.map(room => ({
-                        id: room.room_id,
-                        name: 'Room ' + room.room_id + ' Type ' + room.room_type_id,
-                        // roomType: room.room_type_id,
-                        // floor: room.floor,
-                        // pricePerNight: room.price_per_night,
-                        // roomStatus: room.room_status,
-                    }));
-                    setRooms(transformedData);
-                    // setRoomIds(transformedData.map(room => room.id));
-                } else {
-                    console.error('Unexpected response structure:', res.data);
-                    setRooms([]);
-                }
-            })
-            .catch((err) => {
-                console.log(err);
-            });
-    };
+    const [schedulerData, setSchedulerData] = useState(null);
 
     const getStatusColor = (status) => {
         switch (status) {
@@ -78,51 +52,51 @@ function CalendarScheduler() {
         }
     };
 
-    const getAllReservations = async () => {
-        console.log("Fetching bookings...");
-        axios
-            .get(serverUrl + "/api/reservations/")
-            .then(async (res) => {
-                if (res.data && Array.isArray(res.data)) {
-                    console.log('HII ' + JSON.stringify(res.data));
-                    const transformedData = res.data.map(reservation => ({
-                        id: reservation.reservation_id,
-                        title: "Reservation " + reservation.reservation_id + " (" + reservation.reservation_status.toUpperCase() + ")",
-                        start: reservation.checkin_date,
-                        end: reservation.checkout_date,
-                        resourceId: reservation.room_id,
-                        bgColor: getStatusColor(reservation.reservation_status),
-                    }));
-                    await setReservations(transformedData);
-                } else {
-                    console.error('Unexpected response structure:', res.data);
-                }
-            })
-            .catch((err) => {
-                console.log(err);
-            });
-    };
-
     useEffect(() => {
-        const fetchAndSetEvents = async () => {
-            rooms.length === 0 && await getAllRooms();
-            reservations.length === 0 && await getAllReservations();
-            rooms.length > 0 && schedulerData.setResources(rooms);
-            reservations.length > 0 && schedulerData.setEvents(reservations);
-            dispatch({ type: 'INITIALIZE', payload: schedulerData });
+        const fetchData = async () => {
+            try {
+                const roomRes = await axios.get(serverUrl + "/api/rooms");
+                const reservationRes = await axios.get(serverUrl + "/api/reservations/");
+
+                const fetchedRooms = roomRes.data && Array.isArray(roomRes.data) ? roomRes.data.map(room => ({
+                    id: room.room_id,
+                    name: 'Room ' + room.room_id + ' Type ' + room.room_type_id,
+                })) : [];
+
+                const fetchedReservations = reservationRes.data && Array.isArray(reservationRes.data) ? reservationRes.data.map(reservation => ({
+                    id: reservation.reservation_id,
+                    title: "Reservation " + reservation.reservation_id + " (" + reservation.reservation_status.toUpperCase() + ")",
+                    start: reservation.checkin_date,
+                    end: reservation.checkout_date,
+                    resourceId: reservation.room_id,
+                    bgColor: getStatusColor(reservation.reservation_status),
+                })) : [];
+
+                setRooms(fetchedRooms);
+                setReservations(fetchedReservations);
+
+                if (fetchedRooms.length && fetchedReservations.length) {
+                    const newSchedulerData = new SchedulerData(dayjs(new Date()), ViewType.Month, false, false, {
+                        besidesWidth: window.innerWidth <= 1600 ? 100 : 350,
+                        dayMaxEvents: 2,
+                        weekMaxEvents: 4,
+                        monthMaxEvents: 4,
+                        quarterMaxEvents: 4,
+                        yearMaxEvents: 4,
+                    });
+
+                    newSchedulerData.setResources(fetchedRooms);
+                    newSchedulerData.setEvents(fetchedReservations);
+                    setSchedulerData(newSchedulerData);
+                    dispatch({ type: 'INITIALIZE', payload: newSchedulerData });
+                }
+            } catch (error) {
+                console.error("Failed to fetch data:", error);
+            }
         };
 
-        schedulerData = new SchedulerData(dayjs(new Date()), ViewType.Month, false, false, {
-            besidesWidth: window.innerWidth <= 1600 ? 100 : 350,
-            dayMaxEvents: 2,
-            weekMaxEvents: 4,
-            monthMaxEvents: 4,
-            quarterMaxEvents: 4,
-            yearMaxEvents: 4,
-        });
-        schedulerData.localeDayjs.locale('en');
-        fetchAndSetEvents();
-    }, [rooms, reservations]);
+        fetchData();
+    }, []);
 
     const prevClick = schedulerData => {
         schedulerData.prev();
@@ -266,6 +240,7 @@ function CalendarScheduler() {
                         newEvent={newEvent}
                         onSetAddMoreState={onSetAddMoreState}
                         toggleExpandFunc={toggleExpandFunc}
+                        views={['month']} // Only the month view is available
                     />
                     {popover}
                 </div>
