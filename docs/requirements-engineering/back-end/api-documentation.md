@@ -6,6 +6,16 @@ This document is intended specify clearly each API endpoint and their respective
 
 All endpoints URL must be prefixed with the host IP and the port number, i.e. 8080.
 
+#### API Endpoint Dashboard:
+`http://localhost:8080/api/dashboard`
+
+| ID | Endpoint                 | HTTP method | Description                                                                                          | Contributor | Request body/ Params | Response |
+|----|--------------------------|-------------|------------------------------------------------------------------------------------------------------|-------------|----------------------|----------|
+| D1 | /api/dashboard/occupancy | GET         | Calculates occupancy rate for each month for the last 6 months across all hotels the company manages | Niyi        | TODO                 | TODO     |
+| D2 | /api/dashboard/bookings  | GET         | Calculates the number of bookings for each month for the last 6 months and the percentage change     | Niyi        | TODO                 | TODO     |
+| D3 | /api/dashboard/revenue   | GET         | Calculates the amount of revenue for each month for the last 6 months and the percentage change      | Niyi        | TODO                 | TODO     |
+| D4 | /api/dashboard/top5      | GET         | Gets the top 5 bookings for the specified month                                                      | Niyi        | TODO                 | TODO     |
+
 ## Bookings
 
 #### API Endpoint Bookings:
@@ -33,13 +43,15 @@ All endpoints URL must be prefixed with the host IP and the port number, i.e. 80
 #### API Endpoint Rooms:
 `http://localhost:8080/api/rooms`
 	
-| ID  | Endpoint           | HTTP method | Description                   | Contributor | Request body/ Params         | Response                     |
-| --- | ------------------ | ----------- | ----------------------------- | ----------- | ---------------------------- | ---------------------------- |
-| RO1 | /api/rooms | GET | Select all rooms for display | Marquese | - | https://prnt.sc/NcH8kRMc41Ab |
-| RO2 | /api/rooms/roomtype | GET | Select all guests for display | Marquese | - | https://prnt.sc/vhKLoEV0CXld |
-| RO3 | /api/rooms/create | POST | Create new room | Marquese | https://prnt.sc/c6tRagLfFcqE | https://prnt.sc/qLMS9Z_68dI5 |
-| RO4 | /api/rooms/edit | PUT | Edit room details based on room id | Marquese | https://prnt.sc/-xqpvB0-ANb5 | https://prnt.sc/-LL8LFM1woGY |
-| RO5 | /api/rooms/delete/:id | DELETE | Delete room based on room id | Marquese | https://prnt.sc/wzGWqYean8tq | https://prnt.sc/EeuZqZcFql1H |
+| ID  | Endpoint                   | HTTP method | Description                        | Contributor | Request body/ Params         | Response                     |
+|-----|----------------------------|-------------|------------------------------------|-------------|------------------------------|------------------------------|
+| RO1 | /api/rooms                 | GET         | Select all rooms for display       | Marquese    | -                            | https://prnt.sc/NcH8kRMc41Ab |
+| RO2 | /api/rooms/roomtype        | GET         | Select all guests for display      | Marquese    | -                            | https://prnt.sc/vhKLoEV0CXld |
+| RO3 | /api/rooms/create          | POST        | Create new room                    | Marquese    | https://prnt.sc/c6tRagLfFcqE | https://prnt.sc/qLMS9Z_68dI5 |
+| RO4 | /api/rooms/edit            | PUT         | Edit room details based on room id | Marquese    | https://prnt.sc/-xqpvB0-ANb5 | https://prnt.sc/-LL8LFM1woGY |
+| RO5 | /api/rooms/delete/:id      | DELETE      | Delete room based on room id       | Marquese    | https://prnt.sc/wzGWqYean8tq | https://prnt.sc/EeuZqZcFql1H |
+| RO6 | /api/rooms/roomType/create | GET         | Create new room type               | Niyi        | -                            | https://prnt.sc/wg8JxXj05i-L |
+
 #### API Endpoint Reservations:
 `http://localhost:8080/api/reservations`
 
@@ -48,21 +60,6 @@ All endpoints URL must be prefixed with the host IP and the port number, i.e. 80
 | RE1 | /api/reservations/:id                | GET         | Select all reservations for a specific room id                                 | Niyi        | -                    |          |
 | RE2 | /api/reservations/:id/:date          | GET         | Select all reservations for a specific room id and date                        | Niyi        | -                    |          |
 | RE3 | /api/reservations/bookingDetails/:id | GET         | Select booking details (and associated reservations) for a specific booking id | Niyi        | -                    |          |
-
-#### API Endpoint Rooms:
-`http://localhost:8080/api/rooms`
-
-| ID  | Endpoint                   | HTTP method | Description          | Contributor | Request body/ Params | Response                     |
-|-----|----------------------------|-------------|----------------------|-------------|----------------------|------------------------------|
-| RO1 | /api/rooms/roomType/create | GET         | Create new room type | Niyi        | -                    | https://prnt.sc/wg8JxXj05i-L |
-
-
-
-
-
-
-
-
 
 
 
