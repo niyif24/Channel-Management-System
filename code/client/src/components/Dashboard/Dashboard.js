@@ -218,7 +218,7 @@ export function Dashboard() {
             <BookingStatBox month={month} numBookingList={numBookingList}/>
           </div>
           <div className="box box5">
-            <BarChartBox />
+            <BarChartBox revenueList={revenueList}/>
           </div>
           <div className="box box6">
             <PieChartBox />
