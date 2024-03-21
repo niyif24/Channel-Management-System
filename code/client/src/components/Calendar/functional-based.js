@@ -3,6 +3,7 @@ import { Scheduler, SchedulerData, ViewType, AddMorePopover, DemoData, wrapperFu
 import dayjs from "dayjs";
 import axios from "axios";
 import serverUrl from "../../config/host";
+import {useNavigate} from "react-router-dom";
 
 let schedulerData;
 
@@ -68,6 +69,7 @@ function CalendarScheduler() {
                     start: reservation.checkin_date,
                     end: reservation.checkout_date,
                     resourceId: reservation.room_id,
+                    bookingId: reservation.booking_id,
                     bgColor: getStatusColor(reservation.reservation_status),
                 })) : [];
 
@@ -129,8 +131,16 @@ function CalendarScheduler() {
         dispatch({type: 'UPDATE_SCHEDULER', payload: schedulerData});
     };
 
+    const broadcastID = (id) => {
+        localStorage.setItem('identification',id.toString())
+        console.log(id);
+    };
+
+    const navigate = useNavigate();
+
     const eventClicked = (schedulerData, event) => {
-        alert(`You just clicked an event: {id: ${event.id}, title: ${event.title}}`);
+        broadcastID(event.bookingId);
+        navigate('/ViewBooking');
     };
 
     const ops1 = (schedulerData, event) => {

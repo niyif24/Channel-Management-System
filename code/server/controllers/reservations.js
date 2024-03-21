@@ -3,8 +3,8 @@ const db = require("../config/db");
 const reservationAll = async (req, res) => {
   const sql =
       "SELECT reservation.*, guest.first_name, guest.last_name " +
-      "FROM reservation INNER JOIN guest " +
-      "WHERE reservation.booking_id = guest.guest_id";
+      "FROM reservation INNER JOIN booking INNER JOIN guest " +
+      "WHERE reservation.booking_id = booking.booking_id AND booking.guest_id = guest.guest_id";
   try {
     await db.query(sql, (err, result) => {
       if (err) {
