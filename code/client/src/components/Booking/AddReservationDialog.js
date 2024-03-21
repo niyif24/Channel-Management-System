@@ -27,6 +27,7 @@ import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 import axios from "axios";
 import serverUrl from "../../config/host";
 import toast from "react-hot-toast";
+import dayjs from "dayjs";
 
 /**
  * Text field for Room ID in the filter component
@@ -93,7 +94,7 @@ const RoomTypeSelect = (props) => {
     const [roomTypes, setRoomTypes] = React.useState([]);
     const getRoomTypes = () => {
         axios
-            .get("http://" + serverUrl + ":8080/api/rooms/roomtype")
+            .get(serverUrl + "/api/rooms/roomtype")
             .then((res) => {
                 if (res.data && Array.isArray(res.data)) {
                     const transformedData = res.data.map(res => ({
@@ -156,7 +157,7 @@ const DatePickers = (props) => {
                 <LocalizationProvider dateAdapter={AdapterDayjs}>
                     <DatePicker
                         label="Date in"
-                        value={props.dateIn}
+                        value={dayjs(props.dateIn)}
                         onChange={props.handleDateInChange}
                         disablePast
                         style={{ width: '160px' }}
@@ -168,7 +169,7 @@ const DatePickers = (props) => {
                 <LocalizationProvider dateAdapter={AdapterDayjs}>
                     <DatePicker
                         label="Date Out"
-                        value={props.dateOut}
+                        value={dayjs(props.dateOut)}
                         onChange={props.handleDateOutChange}
                         disablePast
                         style={{ width: '160px' }} />
