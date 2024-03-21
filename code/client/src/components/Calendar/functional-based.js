@@ -64,7 +64,7 @@ function CalendarScheduler() {
 
                 const fetchedReservations = reservationRes.data && Array.isArray(reservationRes.data) ? reservationRes.data.map(reservation => ({
                     id: reservation.reservation_id,
-                    title: "Reservation " + reservation.reservation_id + " (" + reservation.reservation_status.toUpperCase() + ")",
+                    title: `${reservation.first_name} ${reservation.last_name} (${reservation.reservation_status.toUpperCase()})`,
                     start: reservation.checkin_date,
                     end: reservation.checkout_date,
                     resourceId: reservation.room_id,
