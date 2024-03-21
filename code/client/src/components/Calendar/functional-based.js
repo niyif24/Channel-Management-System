@@ -33,7 +33,6 @@ function CalendarScheduler() {
     });
 
     const [rooms, setRooms] = useState([]);
-    // const [roomIds, setRoomIds] = useState([]);
     const [reservations, setReservations] = useState([]);
     const [schedulerData, setSchedulerData] = useState(null);
 
@@ -97,6 +96,14 @@ function CalendarScheduler() {
 
         fetchData();
     }, []);
+
+    const triggerResizeEvent = () => {
+        window.dispatchEvent(new Event('resize'));
+    };
+
+    useEffect(() => {
+        triggerResizeEvent();
+    }, [rooms, reservations]);
 
     const prevClick = schedulerData => {
         schedulerData.prev();
