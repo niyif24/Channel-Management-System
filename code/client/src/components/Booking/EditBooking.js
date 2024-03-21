@@ -187,8 +187,9 @@ import {format} from "date-fns";
                     }
                 )
         }
+
         const handleBack = () => {
-            navigate('/booking');
+            navigate(-1);
         };
 
         return (
@@ -235,18 +236,19 @@ import {format} from "date-fns";
                                     />
                                 </FormControl>
                             <FormControl  style={{marginBottom: '20px'}}>
-                            <Select
-                                value= {currentBookingInfo._channel || 'Loading'}
-                                onChange={handleUpdateChannel}
-                                label="Channel"
-                            >
-                                <MenuItem value={"AirBnB"}>AirBnB</MenuItem>
-                                <MenuItem value={"Booking.com"}>Booking.com</MenuItem>
-                                <MenuItem value={"Shopify"}>Shopify</MenuItem>
-                                <MenuItem value={"Telephone"}>Telephone</MenuItem>
-                                <MenuItem value={"Reception"}>Reception</MenuItem>
-                                <MenuItem value={"Loading"}>Loading</MenuItem>
-                            </Select>
+                                <InputLabel>Channel</InputLabel>
+                                <Select
+                                    value= {currentBookingInfo._channel || 'Loading'}
+                                    onChange={handleUpdateChannel}
+                                    label="Channel"
+                                >
+                                    <MenuItem value={"AirBnB"}>AirBnB</MenuItem>
+                                    <MenuItem value={"Booking.com"}>Booking.com</MenuItem>
+                                    <MenuItem value={"Shopify"}>Shopify</MenuItem>
+                                    <MenuItem value={"Telephone"}>Telephone</MenuItem>
+                                    <MenuItem value={"Reception"}>Reception</MenuItem>
+                                    <MenuItem value={"Loading"}>Loading</MenuItem>
+                                </Select>
                             </FormControl>
                                 <FormControl fullWidth style={{marginBottom: '20px'}}>
                                     <TextField
