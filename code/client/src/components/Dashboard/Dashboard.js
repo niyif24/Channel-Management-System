@@ -24,6 +24,9 @@ export function Dashboard() {
   const [month, setMonth] = useState("");
   const [monthsList, setMonthsList] = useState([]);
   const [topDeals, setTopDeals] = useState([]);
+  const [revenue, setRevenue] = useState();
+  const [revenueList, setRevenueList] = useState([]);
+  const [revenuePercentageChange, setRevenuePercentageChange] = useState();
   const isSmallScreen = useMediaQuery("(max-width:900px)");
 
   const handleChange = (event) => {
@@ -32,6 +35,7 @@ export function Dashboard() {
 
   useEffect(() => {
     fetchTopDeals();
+    fetchRevenue();
   }, [month]);
 
   useEffect(() => {
@@ -45,7 +49,6 @@ export function Dashboard() {
 
   const fetchTopDeals = () => {
     if (!month) return;
-
     axios
       .get(serverUrl + `/api/dashboard/top5/${month}`)
       .then((res) => {
@@ -53,9 +56,24 @@ export function Dashboard() {
           id: index + 1,
           name: `${user.first_name} ${user.last_name}`,
           email: user.email_address,
-          amount: user.price_of_booking.toFixed(2)
-      }));
+          amount: user.price_of_booking.toFixed(2),
+        }));
         setTopDeals(topDealUsers);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
+
+  const fetchRevenue = () => {
+    axios
+      .get(serverUrl + `/api/dashboard/revenue/${month}`)
+      .then((res) => {
+        // const revenue = res.data.revenue;
+        // const percentage_change = res.data.percentage_change;
+        // setRevenue(revenue);
+        // setRevenuePercentageChange(percentage_change);
+        setRevenueList(res.data);
       })
       .catch((err) => {
         console.log(err);
@@ -112,7 +130,11 @@ export function Dashboard() {
 
   return (
     <Layout>
-      <div data-testid="dashboard-title" className="section-title">
+      <div
+        data-testid="dashboard-title"
+        className="section-title"
+        style={{ marginBottom: "10%" }}
+      >
         <div
           style={{
             display: "flex",
@@ -169,10 +191,13 @@ export function Dashboard() {
         <p>{message} </p>
         <div className="main-grid">
           <div className="box box1">
-            <TopDealBox topDealProp={topDeals}/>
+            <TopDealBox topDealProp={topDeals} />
           </div>
           <div className="box box2">
-            <RevenueStatBox />
+            <RevenueStatBox
+              month={month}
+              revenueList={revenueList}
+            />
           </div>
           <div className="box box3">
             <OccupancyStatBox />

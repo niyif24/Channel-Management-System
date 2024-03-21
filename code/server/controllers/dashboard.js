@@ -17,7 +17,7 @@ const occupancyRate = async (req, res) => {
 
     // query to get number of rooms booked for the last 6 months grouping the results by month and number of rooms booked in that month
     const query2 =
-      "SELECT DATE_FORMAT(date_booking_made, '%Y-%m') AS month, SUM(total_rooms_booked) AS rooms_booked FROM booking WHERE date_booking_made >= ? GROUP BY month";
+      "SELECT DATE_FORMAT(date_booking_made, '%Y-%c') AS month, SUM(total_rooms_booked) AS rooms_booked FROM booking WHERE date_booking_made >= ? GROUP BY month";
 
     await db.query(query1, (err, result) => {
       if (err) {
@@ -148,7 +148,7 @@ const amountOfRevenue = async (req, res) => {
 
     // query to get the revenue for the last 6 months of bookings and grouping the results by month and amount of revenue for that month
     const query =
-      "SELECT DATE_FORMAT(date_booking_made, '%Y-%m') AS month, SUM(total_price) AS month_revenue FROM booking WHERE date_booking_made >= ? GROUP BY month";
+      "SELECT DATE_FORMAT(date_booking_made, '%Y-%c') AS month, SUM(total_price) AS month_revenue FROM booking WHERE date_booking_made >= ? GROUP BY month";
 
     await db.query(query, [sixMonthsAgo], (err, result) => {
       if (err) {
@@ -165,6 +165,13 @@ const amountOfRevenue = async (req, res) => {
         return;
       }
 
+      // Sort the result array in ascending order based on the month
+      result.sort((a, b) => {
+        const dateA = new Date(a.month);
+        const dateB = new Date(b.month);
+        return dateA - dateB;
+      });
+
       // calculate percentage change for each month compared to the previous month
       const revenuePercentageChange = result.map((revenueMonth, index) => {
         const previousRevenueMonth =
@@ -177,7 +184,7 @@ const amountOfRevenue = async (req, res) => {
         // return a new array with the results of the calculation above for each element of the original array (result)
         return {
           month: revenueMonth.month,
-          revenue: revenueMonth.month_revenue,
+          revenue: revenueMonth.month_revenue.toFixed(2),
           percentage_change: percentageChange.toFixed(2),
         };
       });
@@ -191,6 +198,7 @@ const amountOfRevenue = async (req, res) => {
     });
   }
 };
+
 
 // gets the top 5 bookings for the specified month
 const getTopBookings = async (req, res) => {

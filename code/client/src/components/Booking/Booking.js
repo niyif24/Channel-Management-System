@@ -114,7 +114,7 @@ export function Booking({navigation}) {
     return (
         <Layout>
             {/* Create text boxes and dropdowns for each field */}
-            <div style={{ margin: '0 20px 20px 20px' }}>
+            <div style={{ margin: '0 20px 20px 20px', height: "100%"}}>
                 <Dialog
                     open={open}>
                     <DialogTitle>{"Confirm deletion of record"}</DialogTitle>
