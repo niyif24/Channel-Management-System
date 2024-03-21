@@ -1,29 +1,28 @@
 import React, {useEffect, useState} from "react";
 import {useNavigate} from "react-router-dom";
 import {Layout} from "../Layout";
-    import dayjs from 'dayjs';
-    import {
-    Button, capitalize,
+import dayjs from 'dayjs';
+import {
+    Button,
+    capitalize,
     FormControl,
-    Grid, IconButton,
+    Grid,
+    IconButton,
     InputAdornment,
     InputLabel,
-    MenuItem, OutlinedInput,
+    MenuItem,
+    OutlinedInput,
     Select,
     TextField,
     Typography
 } from "@mui/material";
-    import {LocalizationProvider} from '@mui/x-date-pickers';
-    import {AdapterDayjs} from '@mui/x-date-pickers/AdapterDayjs'
-    import {DatePicker} from '@mui/x-date-pickers/DatePicker';
-    import SaveIcon from '@mui/icons-material/Save';
-    import QueueIcon from '@mui/icons-material/Queue';
-    import DeleteIcon from '@mui/icons-material/Delete';
-    import EditIcon from '@mui/icons-material/Edit';
-    import ArrowBackIcon from '@mui/icons-material/ArrowBackIosRounded';
-    import {AddReservationDialog} from './AddReservationDialog';
-    import axios from 'axios';
-    import serverUrl from '../../config/host';
+import {LocalizationProvider} from '@mui/x-date-pickers';
+import {AdapterDayjs} from '@mui/x-date-pickers/AdapterDayjs'
+import {DatePicker} from '@mui/x-date-pickers/DatePicker';
+import EditIcon from '@mui/icons-material/Edit';
+import ArrowBackIcon from '@mui/icons-material/ArrowBackIosRounded';
+import axios from 'axios';
+import serverUrl from '../../config/host';
 import {DataTable} from "../DataTable";
 import {GridColDef} from "@mui/x-data-grid";
 
@@ -110,22 +109,8 @@ import {GridColDef} from "@mui/x-data-grid";
         },[]);
 
 
-        const handleSaveClick = () => {
-            // // TODO: If the guest is not attached, show an error message
-            // // Make a POST request to the backend to create a new booking
-            // console.log("Posting...");
-            // console.log(requestBody);
-            // axios
-            //     .post(serverUrl + "api/bookings/create", requestBody)
-            //     .then((res) => {
-            //         // if get successful response from api call
-            //         console.log(res.data);
-            //     })
-            //     .catch((err) => {
-            //         console.log(err);
-            //         // setMessage("Unable to fetch from backend.");
-            //     });
-            // navigate('/booking');
+        const handleEditClick = () => {
+           navigate('/EditBooking');
         };
 
         const handleAddReservation = () =>{
@@ -173,21 +158,26 @@ import {GridColDef} from "@mui/x-data-grid";
                 )
         }
 
+        const handleBack = () => {
+            navigate(-1);
+        };
+
         return (
             <Layout>
                 <div style={{margin: '0 20px 20px 20px' }}>
                     <div style={{display: 'flex', flexDirection: 'row', margin:'20px 0px 20px 0px'}}>
                         <IconButton
-                            variant={"outlined"}
+                            variant="outlined"
+                            onClick={handleBack}
                         >
-                            <ArrowBackIcon />
+                            <ArrowBackIcon /> {/* This is the icon for the back button */}
                         </IconButton>
                         <Typography variant="h4" fontWeight="bold">
                             View Booking
                         </Typography>
                     </div>
 
-                    <Button variant={"contained"} color={"primary"} onClick={handleSaveClick} startIcon={<EditIcon />} style={{marginBottom: '10px'}}>
+                    <Button variant={"contained"} color={"primary"} onClick={handleEditClick} startIcon={<EditIcon />} style={{marginBottom: '10px'}}>
                         Edit
                     </Button>
                     <Typography variant="h6" fontWeight="bold">
@@ -213,21 +203,24 @@ import {GridColDef} from "@mui/x-data-grid";
                                         label="Guest Name"
                                         value={currentBookingInfo.name || ''}
                                         onChange={handleUpdateGuest}
+                                        readOnly={true}
                                     />
                                 </FormControl>
                             <FormControl  style={{marginBottom: '20px'}}>
-                            <Select
-                                value= {currentBookingInfo._channel || 'Loading'}
-                                onChange={handleUpdateChannel}
-                                label="Channel"
-                            >
-                                <MenuItem value={"AirBnB"}>AirBnB</MenuItem>
-                                <MenuItem value={"Booking.com"}>Booking.com</MenuItem>
-                                <MenuItem value={"Shopify"}>Shopify</MenuItem>
-                                <MenuItem value={"Telephone"}>Telephone</MenuItem>
-                                <MenuItem value={"Reception"}>Reception</MenuItem>
-                                <MenuItem value={"Loading"}>Loading</MenuItem>
-                            </Select>
+                                <InputLabel>Channel</InputLabel>
+                                <Select
+                                    value= {currentBookingInfo._channel || 'Loading'}
+                                    onChange={handleUpdateChannel}
+                                    label="Channel"
+                                    readOnly={true}
+                                >
+                                    <MenuItem value={"AirBnB"}>AirBnB</MenuItem>
+                                    <MenuItem value={"Booking.com"}>Booking.com</MenuItem>
+                                    <MenuItem value={"Shopify"}>Shopify</MenuItem>
+                                    <MenuItem value={"Telephone"}>Telephone</MenuItem>
+                                    <MenuItem value={"Reception"}>Reception</MenuItem>
+                                    <MenuItem value={"Loading"}>Loading</MenuItem>
+                                </Select>
                             </FormControl>
                                 <FormControl fullWidth style={{marginBottom: '20px'}}>
                                     <TextField
@@ -250,9 +243,6 @@ import {GridColDef} from "@mui/x-data-grid";
                                 <Typography style={{marginRight: '10px'}}>
                                     <h3>Reservations</h3>
                                 </Typography>
-                                <Button variant="text" onClick={handleOpenDialog} startIcon={<QueueIcon />}>
-                                    Add Reservation
-                                </Button>
                             </div>
                             <DataTable
                                 rows={reservationInfoTable}
@@ -276,7 +266,7 @@ import {GridColDef} from "@mui/x-data-grid";
                             </FormControl>
                         </Grid>
                     </Grid>
-                    <AddReservationDialog open={open} handleClose={handleCloseDialog} handleAddRoom={handleAddReservation} />
+                    {/*<AddReservationDialog open={open} handleClose={handleCloseDialog} handleAddRoom={handleAddReservation} />*/}
                 </div>
             </Layout>
         );

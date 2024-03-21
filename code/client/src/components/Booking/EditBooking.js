@@ -173,14 +173,19 @@ import {GridColDef} from "@mui/x-data-grid";
                 )
         }
 
+        const handleBack = () => {
+            navigate(-1);
+        };
+
         return (
             <Layout>
                 <div style={{margin: '0 20px 20px 20px' }}>
                     <div style={{display: 'flex', flexDirection: 'row', margin:'20px 0px 20px 0px'}}>
                         <IconButton
-                            variant={"outlined"}
+                            variant="outlined"
+                            onClick={handleBack}
                         >
-                            <ArrowBackIcon />
+                            <ArrowBackIcon /> {/* This is the icon for the back button */}
                         </IconButton>
                         <Typography variant="h4" fontWeight="bold">
                             Edit Booking
@@ -216,18 +221,19 @@ import {GridColDef} from "@mui/x-data-grid";
                                     />
                                 </FormControl>
                             <FormControl  style={{marginBottom: '20px'}}>
-                            <Select
-                                value= {currentBookingInfo._channel || 'Loading'}
-                                onChange={handleUpdateChannel}
-                                label="Channel"
-                            >
-                                <MenuItem value={"AirBnB"}>AirBnB</MenuItem>
-                                <MenuItem value={"Booking.com"}>Booking.com</MenuItem>
-                                <MenuItem value={"Shopify"}>Shopify</MenuItem>
-                                <MenuItem value={"Telephone"}>Telephone</MenuItem>
-                                <MenuItem value={"Reception"}>Reception</MenuItem>
-                                <MenuItem value={"Loading"}>Loading</MenuItem>
-                            </Select>
+                                <InputLabel>Channel</InputLabel>
+                                <Select
+                                    value= {currentBookingInfo._channel || 'Loading'}
+                                    onChange={handleUpdateChannel}
+                                    label="Channel"
+                                >
+                                    <MenuItem value={"AirBnB"}>AirBnB</MenuItem>
+                                    <MenuItem value={"Booking.com"}>Booking.com</MenuItem>
+                                    <MenuItem value={"Shopify"}>Shopify</MenuItem>
+                                    <MenuItem value={"Telephone"}>Telephone</MenuItem>
+                                    <MenuItem value={"Reception"}>Reception</MenuItem>
+                                    <MenuItem value={"Loading"}>Loading</MenuItem>
+                                </Select>
                             </FormControl>
                                 <FormControl fullWidth style={{marginBottom: '20px'}}>
                                     <TextField
