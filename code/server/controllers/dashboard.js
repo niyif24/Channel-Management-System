@@ -260,9 +260,21 @@ const getTopBookings = async (req, res) => {
   }
 };
 
+const sourceOfRevenue = async (req, res) => {
+  try{
+    const year = req.params.month.split("-")[0];
+    const month = req.params.month.split("-")[1];
+
+
+  }catch (error){
+
+  }
+};
+
 module.exports = {
   occupancyRate,
   numberOfBookings,
   amountOfRevenue,
   getTopBookings,
+  sourceOfRevenue,
 };
