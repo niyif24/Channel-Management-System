@@ -1,168 +1,51 @@
 import { Layout } from "../Layout";
 import React, { useState, useEffect } from "react";
 import {
-  Box,
-  FormControl,
-  Grid,
-  InputLabel,
-  MenuItem,
-  Paper,
   Select,
-  styled,
-  Tab,
-  Tabs,
+  MenuItem,
+  FormControl,
+  InputLabel,
   Typography,
 } from "@mui/material";
-import { useLocation, useNavigate } from "react-router-dom";
-import { General } from "./General";
-import { FeedbackList } from "./FeedbackList";
-import { Profitability } from "./Profitability";
-import { FeedbackMetrics } from "./FeedbackMetrics";
+import Box from "@mui/material/Box";
 import serverUrl from "../../config/host";
 import axios from "axios";
+import useMediaQuery from "@mui/material/useMediaQuery";
+import "../../styles/dashboard.css";
+import TopDealBox from "./TopDealBox";
+import BookingStatBox from "./BookingStatBox";
+import OccupancyStatBox from "./OccupancyStatBox";
+import RevenueStatBox from "./RevenueStatBox";
+import BarChartBox from "./BarChartBox";
+import PieChartBox from "./PieChartBox";
 import toast from "react-hot-toast";
 import io from "socket.io-client";
 const socket = io("http://localhost:8080");
 
-export function Table() {
-  return <p> Table </p>;
-}
-export function Charts() {
-  const Item = styled(Paper)(({ theme }) => ({
-    backgroundColor: theme.palette.mode === "dark" ? "#1A2027" : "#fff",
-    ...theme.typography.body2,
-    padding: theme.spacing(2),
-    textAlign: "center",
-    color: theme.palette.text.secondary,
-  }));
-  return (
-    <Grid container rowSpacing={1} columnSpacing={{ xs: 1, sm: 2, md: 3 }}>
-      <Grid item xs={6}>
-        <Item>Chart 1 Here</Item>
-      </Grid>
-      <Grid item xs={6}>
-        <Item>Chart 2 Here</Item>
-      </Grid>
-      <Grid item xs={6}>
-        <Item>Chart 3 Here</Item>
-      </Grid>
-      <Grid item xs={6}>
-        <Item>Chart 4 Here</Item>
-      </Grid>
-    </Grid>
-  );
-}
-export function HTabs() {
-  const [value, setValue] = React.useState(0);
+export function Dashboard() {
+  const [message, setMessage] = useState("");
+  const [month, setMonth] = useState("");
+  const [monthsList, setMonthsList] = useState([]);
+  const [topDeals, setTopDeals] = useState([]);
+  const [revenueList, setRevenueList] = useState([]);
+  const [occupancyList, setOccupancyList] = useState([]);
+  const [numBookingList, setNumBookingList] = useState([]);
+  const isSmallScreen = useMediaQuery("(max-width:900px)");
 
-  const handleChange = (event, newValue) => {
-    setValue(newValue);
-  };
-
-  const navigate = useNavigate();
-  const location = useLocation();
-
-  const handleNavigation = (param) => {
-    navigate(`/dashboard?section=${param}`);
+  const handleChange = (event) => {
+    setMonth(event.target.value);
   };
 
   useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    const section = params.get("section");
-    switch (section) {
-      case "general":
-        setValue(0);
-        break;
-      case "profitability":
-        setValue(1);
-        break;
-      case "feedback-list":
-        setValue(2);
-        break;
-      case "feedback-metrics":
-        setValue(3);
-        break;
-      default:
-        setValue(0);
-    }
-  }, [location]);
+    fetchTopDeals();
+    fetchRevenue();
+    fetchOccupancy();
+    fetchTotalBookings();
+  }, [month]);
 
-  return (
-    <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
-      <Tabs
-        value={value}
-        onChange={handleChange}
-        aria-label="basic tabs example"
-      >
-        <Tab label="General" onClick={() => handleNavigation("general")} />
-        <Tab
-          label="Profitability"
-          onClick={() => handleNavigation("profitability")}
-        />
-        <Tab
-          label="Feedback List"
-          onClick={() => handleNavigation("feedback-list")}
-        />
-        <Tab
-          label="Feedback Metrics"
-          onClick={() => handleNavigation("feedback-metrics")}
-        />
-      </Tabs>
-    </Box>
-  );
-}
-export function DropDown() {
-  const [value, setValue] = React.useState("7");
-  const handleChange = (event) => {
-    setValue(event.target.value);
-  };
-  return (
-    <FormControl fullWidth>
-      <InputLabel id="demo-simple-select-label">Time</InputLabel>
-      <Select
-        // labelId="demo-simple-select-label"
-        // id="demo-simple-select"
-        value={value}
-        label="Time" // Determines
-        onChange={handleChange}
-      >
-        <MenuItem value={1}>Last 24 Hours</MenuItem>
-        <MenuItem value={7}>Last Week</MenuItem>
-        <MenuItem value={30}>Last 30 Days</MenuItem>
-      </Select>
-    </FormControl>
-  );
-}
-export function Dashboard() {
-  const location = useLocation();
-  const queryParams = new URLSearchParams(location.search);
-  const section = queryParams.get("section");
-  const [message, setMessage] = useState("");
-
-  const testSocket = () => {
-    console.log("Testing socket.io");
-    socket.emit("send_message", "Hello from client");
-  };
-
-  const getQuote = () => {
-    console.log("Fetching quote...");
-    axios
-      .get("http://" + serverUrl + ":8080/api/tests")
-      .then((res) => {
-        // if get successful response from api call
-        const message = res.data.message;
-        setMessage(message); // Set the message in the state
-        console.log(message);
-      })
-      .catch((err) => {
-        console.log(err);
-        setMessage("Unable to fetch from backend.");
-      });
-  };
-
-  console.log("Message from backend: " + message);
   useEffect(() => {
     getQuote();
+    generateMonths();
 
     const handleBookingProcessed = (data) => {
       toast.success(data.message);
@@ -178,39 +61,199 @@ export function Dashboard() {
     };
   }, []);
 
-  const renderSection = () => {
-    switch (section) {
-      case "general":
-        return <General />;
-      case "profitability":
-        return <Profitability />;
-      case "feedback-list":
-        return <FeedbackList />;
-      case "feedback-metrics":
-        return <FeedbackMetrics />;
-      default:
-        return <General />;
+  const fetchTopDeals = () => {
+    if (!month) return;
+    axios
+      .get(serverUrl + `/api/dashboard/top5/${month}`)
+      .then((res) => {
+        const topDealUsers = res.data.map((user, index) => ({
+          id: index + 1,
+          name: `${user.first_name} ${user.last_name}`,
+          email: user.email_address,
+          amount: user.price_of_booking.toFixed(2),
+        }));
+        setTopDeals(topDealUsers);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
+
+  const fetchRevenue = () => {
+    axios
+      .get(serverUrl + `/api/dashboard/revenue`)
+      .then((res) => {
+        setRevenueList(res.data);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
+
+  const fetchOccupancy = () => {
+    axios
+      .get(serverUrl + "/api/dashboard/occupancy")
+      .then((res) => {
+        setOccupancyList(res.data);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
+
+  const fetchTotalBookings = () => {
+    axios
+      .get(serverUrl + "/api/dashboard/bookings")
+      .then((res) => {
+        setNumBookingList(res.data);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
+  const generateMonths = () => {
+    const currentMonth = new Date().getMonth();
+    const currentYear = new Date().getFullYear();
+
+    const monthNames = [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December",
+    ];
+
+    const options = [];
+    for (let i = 0; i < 5; i++) {
+      const newMonth = (currentMonth - i + 12) % 12; // Handle wrapping from January to December
+      const year = currentYear + Math.floor((currentMonth - i) / 12);
+
+      options.push({
+        value: `${year}-${newMonth + 1}`,
+        label: `${monthNames[newMonth]} ${year}`,
+      });
     }
+
+    setMonthsList(options);
+    setMonth(options[0]?.value || "");
+  };
+
+  const getQuote = () => {
+    axios
+      .get(serverUrl + "/api/tests")
+      .then((res) => {
+        // if get successful response from api call
+        const message = res.data.message;
+        setMessage(message); // Set the message in the state
+      })
+      .catch((err) => {
+        console.log(err);
+        setMessage("Unable to fetch from backend.");
+      });
+  };
+
+  const testSocket = () => {
+    
+    axios
+      .post(serverUrl + "/api/bookings/processBooking")
+      .then((res) => {
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+
+    socket.emit("send_message", "Hello from client");
   };
 
   return (
     <Layout>
-      <div data-testid="dashboard-title" className="section-title">
-        <Typography
-          variant="h4"
-          fontWeight="bold"
-          style={{ margin: "25px 0px 25px 0px" }}
+      <div
+        data-testid="dashboard-title"
+        className="section-title"
+        style={{ marginBottom: "10%" }}
+      >
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
         >
-          Dashboard
-        </Typography>
-        <p>{message}</p>
-        <button onClick={testSocket}>Test Socket.IO</button>
-      </div>
-      <div className="section-body-container">
-        <div className="section-body-header">
-          <HTabs />
+          <Typography
+            variant="h4"
+            fontWeight="bold"
+            style={{
+              margin: "25px 30px 15px 0px",
+              fontSize: isSmallScreen ? "30px" : "38px",
+            }}
+          >
+            Dashboard
+          </Typography>
+          <Box sx={{ minWidth: 120, width: isSmallScreen ? "180px" : "240px" }}>
+            <InputLabel style={{ fontSize: isSmallScreen ? "16px" : "18px" }}>
+              Month
+            </InputLabel>
+            <Select
+              labelId="demo-simple-select-label"
+              id="demo-simple-select"
+              displayEmpty
+              value={month}
+              label="Month"
+              onChange={handleChange}
+              style={{
+                width: isSmallScreen ? "180px" : "240px",
+                fontSize: isSmallScreen ? "12px" : "16px",
+              }}
+              renderValue={(value) => {
+                const selectedOption = monthsList.find(
+                  (option) => option.value === value
+                );
+                return selectedOption
+                  ? selectedOption.label
+                  : monthsList[0]?.label || "";
+              }}
+            >
+              {monthsList.map((option) => (
+                <MenuItem
+                  key={option.value}
+                  value={option.value}
+                  style={{ fontSize: isSmallScreen ? "12px" : "16px" }}
+                >
+                  {option.label}
+                </MenuItem>
+              ))}
+            </Select>
+          </Box>
         </div>
-        <div className="section-body-items">{renderSection()}</div>
+        <p>{message} </p>
+        <button onClick={testSocket} style={{backgroundColor: "whitesmoke", borderRadius: "30px", border: "none", cursor: "pointer", padding: "15px", marginBottom: "10px"}}>Press to send notification to other client</button>
+        <div className="main-grid">
+          <div className="box box1">
+            <TopDealBox topDealProp={topDeals} />
+          </div>
+          <div className="box box2">
+            <RevenueStatBox month={month} revenueList={revenueList} />
+          </div>
+          <div className="box box3">
+            <OccupancyStatBox month={month} occupancyList={occupancyList} />
+          </div>
+          <div className="box box4">
+            <BookingStatBox month={month} numBookingList={numBookingList} />
+          </div>
+          <div className="box box5">
+            <BarChartBox revenueList={revenueList} />
+          </div>
+          <div className="box box6">
+            <PieChartBox />
+          </div>
+        </div>
       </div>
     </Layout>
   );
