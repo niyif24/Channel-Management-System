@@ -11,6 +11,12 @@ const getAllBookings = async (req, res) => {
       res.status(500).json({ message: err.message });
       return;
     }
+
+    if(result.length === 0) {
+      res.status(404).json({ message: "No bookings found" });
+      return;
+    }
+    
     res.status(200).json(result);
   });
 };
@@ -261,7 +267,7 @@ const getBookingDetails = async (req, res) => {
 
   // select the booking details and all associated reservations
   const sql =
-    "SELECT * FROM booking, reservation WHERE booking.booking_id = ? AND reservation.booking_id = ?";
+    "SELECT *, booking.notes as booking_notes FROM booking, reservation, guest, room, room_type WHERE booking.booking_id = ? AND reservation.booking_id = ? AND booking.guest_id = guest.guest_id AND room.room_id = reservation.room_id AND room.room_type_id = room_type.room_type_id";
   const params = [bookingId, bookingId];
 
   // Start a transaction
@@ -274,26 +280,37 @@ const getBookingDetails = async (req, res) => {
         return;
       }
 
-      const response = {
-        booking_id: result[0].booking_id,
-        guest_id: result[0].guest_id,
-        date_booking_made: result[0].date_booking_made,
-        channel: result[0].channel,
-        total_price: result[0].total_price,
-        total_rooms_booked: result[0].total_rooms_booked,
-        notes: result[0].notes,
-        reservations: result.map((entry) => {
-          return {
-            reservation_id: entry.reservation_id,
-            room_id: entry.room_id,
-            checkin_date: entry.checkin_date,
-            checkout_date: entry.checkout_date,
-            price: entry.price,
-            reservation_status: entry.reservation_status,
-          };
-        }),
-      };
-      res.status(200).json(response);
+      if (result && result.length > 0) {
+        const response = {
+          booking_id: result[0].booking_id,
+          guest_id: result[0].guest_id,
+          first_name: result[0].first_name,
+          last_name: result[0].last_name,
+          phone_number: result[0].phone_number,
+          email_address: result[0].email_address,
+          date_booking_made: result[0].date_booking_made,
+          channel: result[0].channel,
+          total_price: result[0].total_price,
+          total_rooms_booked: result[0].total_rooms_booked,
+          notes: result[0].booking_notes,
+          reservations: result.map((entry) => {
+            return {
+              reservation_id: entry.reservation_id,
+              room_id: entry.room_id,
+              room_floor: entry.floor,
+              room_type: entry.room_type_name,
+              checkin_date: entry.checkin_date,
+              checkout_date: entry.checkout_date,
+              price: entry.price,
+              reservation_status: entry.reservation_status,
+            };
+          }),
+        };
+        res.status(200).json(response);
+      } else {
+        res.status(404).json({ message: "Booking not found" });
+        return;
+      }
     });
   } catch (error) {
     // Rollback the transaction in case of an error

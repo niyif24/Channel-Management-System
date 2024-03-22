@@ -14,7 +14,7 @@ app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: false }));
 
 const corsOptions = {
-  origin: "*",
+  origin: ["http://localhost:3000", "https://team-29-project.vercel.app"],
   credential: true,
   optionSuccessStatus: 200, // return status for success
 };
@@ -30,9 +30,10 @@ socketModule.initializeSocket(http);
 
 const testsRoutes = require("./routes/tests");
 const bookingsRoutes = require("./routes/bookings");
-const reservationRoutes = require("./routes/reservations.js");
-const roomRoutes = require("./routes/rooms.js");
+const reservationRoutes = require("./routes/reservations");
+const roomRoutes = require("./routes/rooms");
 const guestsRoutes = require("./routes/guests");
+const dashboardRoutes = require("./routes/dashboard");
 
 // All APIs will receive the socket module
 app.use((req, res, next) => {
@@ -45,6 +46,7 @@ app.use("/api/rooms", roomRoutes);
 app.use("/api/bookings", bookingsRoutes);
 app.use("/api/rooms", roomRoutes);
 app.use("/api/guests", guestsRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 
 // Connect to the database
 db.connect((err) => {

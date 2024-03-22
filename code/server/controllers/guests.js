@@ -14,6 +14,12 @@ const getAllGuests = async (req, res ) => {
             res.status(500).json({ message: err.message });
             return;
         }
+
+        if(result.length === 0) {
+            res.status(404).json({ message: "No guests found." });
+            return;
+        }
+
         res.status(200).json(result);
     });
 }

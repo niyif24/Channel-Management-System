@@ -1,13 +1,15 @@
-import React, {useState} from "react";
+import React, {useEffect, useState} from "react";
 import {Layout} from "../Layout";
 import dayjs from 'dayjs';
 import {
     Button,
     FormControl,
     Grid,
+    IconButton,
     InputAdornment,
     InputLabel,
     MenuItem,
+    OutlinedInput,
     Select,
     Table,
     TableBody,
@@ -27,11 +29,54 @@ import QueueIcon from '@mui/icons-material/Queue';
 import PersonAddIcon from '@mui/icons-material/PersonAdd';
 import DeleteIcon from "@mui/icons-material/Delete";
 import EditIcon from "@mui/icons-material/Edit";
-import {AddRoomDialog} from "./AddRoomDialog";
+import ArrowBackIcon from '@mui/icons-material/ArrowBackIosRounded';
+import {AddReservationDialog} from "./AddReservationDialog";
+import axios from "axios";
+import serverUrl from "../../config/host";
+import toast from "react-hot-toast";
+
+
+// Sample request body for creating a booking
+// const requestBodyTest = {
+//     newBooking: true, // or false, depending on the scenario
+//     // Include other properties as required by your API
+//     rooms: [
+//         {
+//             roomId: 1,
+//             checkInDate: "2024-03-03",
+//             checkOutDate: "2024-03-04",
+//         },
+//         {
+//             roomId: 2,
+//             checkInDate: "2024-03-03",
+//             checkOutDate: "2024-03-04",
+//         }
+//     ],
+//     guestId: 12, // Sample data, replace with actual guest ID
+//     channel: "Shopify",
+//     notes: "Room with volcano scenery",
+//     // If it's not a new booking, you would also include bookingId here
+// };
+
+
 
 export function CreateBooking() {
+    const [guestName,setGuestName] = useState('');
+
+    useEffect(() => {
+        const guestAttached = localStorage.getItem('attachGuestName')
+        setGuestName(guestAttached);
+    },[]);
+
     const navigate = useNavigate();
-    const [addRoomsData, setAddRoomsData] = useState([]);
+    const [reservation, setReservation] = useState([]);
+    const [requestBody, setRequestBody] = useState({
+        newBooking: true,
+        guestId: undefined, // Sample data, replace with actual guest ID when the attach guest feature is implemented
+        rooms: [],
+        channel: "",
+        notes: "",
+    });
 
     const handleAttachGuest = () => {
         // Navigate to 'Attach Guest' page
@@ -47,9 +92,39 @@ export function CreateBooking() {
         setOpen(false);
     };
 
-    const handleAddRoom = (row) => {
-        setAddRoomsData(prevData => [...prevData, {
-            id: row.id,
+    const handleAddReservation = (row) => {
+        try {
+            if (reservation.length == 0)
+            {
+                console.log("Not arrat");
+            }
+            else{
+                duplicate();
+            }}
+        catch (error){
+            console.log("Error caught");
+        }
+
+        // Validation check to ensure no items are added
+        // Check all items in reservation data structure.
+        const duplicate = reservation.map((item,index) => {
+            if (item.id === row.roomId && item.floor === row.floor) {
+                const startBooking = new Date(item.checkInDate);
+                const endBooking = new Date(item.checkOutDate);
+                const newStartBooking = new Date(row.checkInDate);
+                const newEndBooking = new Date(row.checkOutDate);
+
+                if ((newStartBooking >= startBooking && newStartBooking < endBooking) || (newEndBooking > startBooking && newEndBooking <= endBooking)) {
+                    setOpen(false);
+                    toast.error("Add Room Unsuccessful - Date Overlap");
+                    throw new Error("Date overlap in booking");
+                }
+            }
+        });
+
+        // This Data will be used to display the rooms in the table
+        setReservation(prevData => [...prevData, {
+            id: row.roomId,
             floor: row.floor,
             type: row.type,
             checkInDate: row.checkInDate,
@@ -57,37 +132,123 @@ export function CreateBooking() {
             price: row.price,
             status: row.status,
         }]);
+
+        // Update the request body with the new room data
+        setRequestBody(prevState => ({
+            ...prevState, // Spread the existing state to retain other key-value pairs
+            rooms: [
+                ...prevState.rooms, // Spread the existing rooms array to retain existing room data
+                {
+                    roomId: row.roomId,
+                    checkInDate: row.checkInDate,
+                    checkOutDate: row.checkOutDate,
+                }
+            ]
+        }));
+        console.log("Create Booking...");
+        console.log(requestBody);
         setOpen(false);
     };
 
+    const handleRemoveReservation = (row) => {
+        // Remove the room from the table
+        // setReservation(reservation.filter((room) => room.id !== row.id));
+        // setRequestBody(prevState => ({
+        //     ...prevState,
+        //     rooms: prevState.rooms.filter((room) => room.roomId !== row.id)
+        // }));
+    };
+
+    const handleUpdateChannel = (event) => {
+        setRequestBody(prevState => ({
+            ...prevState,
+            _channel: event.target.value,
+        }));
+    };
+
+    const handleUpdateNotes = (event) => {
+        setRequestBody(prevState => ({
+            ...prevState,
+            notes: event.target.value,
+        }));
+    };
+
+    const handleSaveClick = () => {
+        // TODO: If the guest is not attached, show an error message
+        if (requestBody.guestId === undefined) {
+            // Show an error message
+            toast.error("Please attach a guest to the booking.");
+            return;
+        }
+        if (requestBody.rooms.length === 0) {
+            // Show an error message
+            toast.error("Please add a room to the booking.");
+            return;
+        }
+        // if (requestBody.channel === "") {
+        //     // Show an error message
+        //     toast.error("Please select a channel for the booking.");
+        //     return;
+        // }
+        // Make a POST request to the backend to create a new booking
+        console.log("Posting...");
+        console.log(requestBody);
+        axios
+            .post(serverUrl + "/api/bookings/create", requestBody)
+            .then((res) => {
+                // if get successful response from api call
+                console.log(res.data);
+            })
+            .catch((err) => {
+                console.log(err);
+                // setMessage("Unable to fetch from backend.");
+            });
+        navigate('/booking');
+    };
+
+    const handleBack = () => {
+        navigate('/booking');
+    };
 
     return (
         <Layout>
-            <div style={{ margin: '0 20px 20px 20px' }}>
-                <Typography variant="h4" fontWeight="bold" style={{margin:'25px 0px 25px 0px'}}>
-                    Create Booking
-                </Typography>
+            <div style={{margin: '0 20px 20px 20px' }}>
+                <div style={{display: 'flex', flexDirection: 'row', margin:'20px 0px 20px 0px'}}>
+                    <IconButton
+                        variant="outlined"
+                        onClick={handleBack}
+                    >
+                        <ArrowBackIcon /> {/* This is the icon for the back button */}
+                    </IconButton>
+                    <Typography variant="h4" fontWeight="bold">
+                        Create Booking
+                    </Typography>
+                </div>
+
+                <Button variant={"contained"} color={"primary"} onClick={handleSaveClick} startIcon={<SaveIcon />} style={{marginBottom: '20px'}}>
+                    Save
+                </Button>
+
+                {/*TODO: Pass the guest id to this page from the 'Attach Guest' page*/}
                 <Grid container spacing={2} rowSpacing={2}>
-                    <Grid item xs={4}>
+                    <Grid item sm={12} md={4}>
                         <FormControl fullWidth>
-                            <Grid container spacing={0} alignItems="center" style={{marginBottom: '20px'}}>
-                                <Grid item xs={7} justify="center">
-                                    <TextField
-                                        id="outlined-read-only-input"
-                                        label="Guest Name"
-                                        defaultValue="John Doe"
-                                        InputProps={{
-                                            readOnly: true,
-                                        }}
-                                        margin="dense"
-                                    />
-                                </Grid>
-                                <Grid item xs={5} justify="center">
-                                    <Button variant="outlined" onClick={handleAttachGuest} margin="dense" startIcon={<PersonAddIcon />}>
-                                        Attach Guest
-                                    </Button>
-                                </Grid>
-                            </Grid>
+                            <FormControl  style={{marginBottom: '20px'}}>
+                                <InputLabel> Guest Name</InputLabel>
+                                <OutlinedInput
+                                    endAdornment={
+                                        <InputAdornment position="end">
+                                            <Button onClick={handleAttachGuest} margin="dense" startIcon={<PersonAddIcon />}>
+                                                Attach Guest
+                                            </Button>
+                                        </InputAdornment>
+                                    }
+                                    value={guestName || ''}
+                                    label="Guest Name"
+                                    disabled={true}
+                                />
+                            </FormControl>
+                            {/*</Grid>*/}
                             <FormControl style={{marginBottom: '20px'}}>
                                 <LocalizationProvider dateAdapter={AdapterDayjs}>
                                     <DatePicker
@@ -101,40 +262,62 @@ export function CreateBooking() {
                             <FormControl fullWidth style={{marginBottom: '20px'}}>
                                 <InputLabel id="source-label">Channel</InputLabel>
                                 <Select
-                                    label="Source"
-                                    defaultValue="0"
+                                    label="Channel"
+                                    defaultValue={requestBody.channel}
+                                    onChange={handleUpdateChannel}
                                 >
-                                    <MenuItem value={0}>Reception</MenuItem>
-                                    <MenuItem value={1}>AirBnb</MenuItem>
-                                    <MenuItem value={2}>Booking.com</MenuItem>
-                                    <MenuItem value={3}>Telephone</MenuItem>
+                                    <MenuItem value={"AirBnb"}>AirBnb</MenuItem>
+                                    <MenuItem value={"Booking.com"}>Booking.com</MenuItem>
+                                    <MenuItem value={"Shopify"}>Shopify</MenuItem>
+                                    <MenuItem value={"Telephone"}>Telephone</MenuItem>
+                                    <MenuItem value={"Reception"}>Reception</MenuItem>
                                 </Select>
                             </FormControl>
-                            <TotalPrice roomsData={addRoomsData} />
+                            <FormControl fullWidth style={{marginBottom: '20px'}}>
+                                <TextField
+                                    id="outlined-multiline-static"
+                                    label="Notes"
+                                    multiline
+                                    rows={4}
+                                    defaultValue=""
+                                    variant="outlined"
+                                    onChange={handleUpdateNotes}
+                                />
+                            </FormControl>
                         </FormControl>
                     </Grid>
 
-                    <Grid item xs="8">
+                    <Grid item sm={12} md={8} sx={{overflow: 'hidden'}}>
+                        <div style={{display: 'flex'}}>
+                            <Typography style={{marginRight: '10px'}}>
+                                <h3>Reservations</h3>
+                            </Typography>
+                            <Button variant="text" onClick={handleOpenDialog} startIcon={<QueueIcon />}>
+                                Add Reservation
+                            </Button>
+                        </div>
+
                         <FormControl fullWidth>
-                            <RoomTable roomsData={addRoomsData} style={{marginBottom: '10px'}}/>
-                            <Button variant="outlined" onClick={handleOpenDialog} startIcon={<QueueIcon />} style={{marginTop: '10px', marginBottom: '10px'}}>
-                                Add Room
-                            </Button>
-                            <Button variant={"outlined"} color={"primary"} startIcon={<SaveIcon />} style={{marginBottom: '10px'}}>
-                                Save
-                            </Button>
+                            <RoomTable roomsData={reservation} handleRemoveReservation={handleRemoveReservation} style={{marginBottom: '10px'}}/>
+                            <TotalPrice roomsData={reservation} />
                         </FormControl>
                     </Grid>
                 </Grid>
-                <AddRoomDialog open={open} handleClose={handleCloseDialog} handleAddRoom={handleAddRoom} />
+                <AddReservationDialog open={open} handleClose={handleCloseDialog} handleAddRoom={handleAddReservation} />
             </div>
         </Layout>
     );
 }
 
 const TotalPrice = ({ roomsData }) => {
-    // Calculate total price based on room data
-    const totalPrice = roomsData.reduce((sum, room) => sum + room.price, 0);
+    // Calculate total price based on room data and the number of days booked for each room
+    const totalPrice = roomsData.reduce((sum, room) => {
+        const checkInDate = dayjs(room.checkInDate);
+        const checkOutDate = dayjs(room.checkOutDate);
+        const duration = checkOutDate.diff(checkInDate, 'day');
+        return sum + (room.price * duration);
+    }, 0);
+
     return (
         <FormControl fullWidth>
             <TextField
@@ -152,7 +335,7 @@ const TotalPrice = ({ roomsData }) => {
     );
 };
 
-const RoomTable = ({ roomsData }) => {
+const RoomTable = ({ roomsData, handleRemoveReservation }) => {
     return (
         <TableContainer>
             <Table>
@@ -163,8 +346,8 @@ const RoomTable = ({ roomsData }) => {
                         <TableCell>Type</TableCell>
                         <TableCell>Checkin Date</TableCell>
                         <TableCell>Checkout Date</TableCell>
-                        <TableCell>Price</TableCell>
-                        <TableCell>Status</TableCell>
+                        <TableCell>Price Per Night</TableCell>
+                        {/*<TableCell>Status</TableCell>*/}
                         <TableCell>Actions</TableCell>
                     </TableRow>
                 </TableHead>
@@ -179,18 +362,18 @@ const RoomTable = ({ roomsData }) => {
                                 <TableCell>{room.checkInDate}</TableCell>
                                 <TableCell>{room.checkOutDate}</TableCell>
                                 <TableCell>{room.price}</TableCell>
-                                <TableCell>
-                                    <Select defaultValue={room.status} style={{width: '160px'}}>
-                                        <MenuItem value={0}>Not Checked In</MenuItem>
-                                        <MenuItem value={1}>Checked In</MenuItem>
-                                        <MenuItem value={2}>Checked Out</MenuItem>
-                                    </Select>
-                                </TableCell>
+                                {/*<TableCell>*/}
+                                {/*    <Select defaultValue={room.status} style={{width: '160px'}}>*/}
+                                {/*        <MenuItem value={0}>Not Checked In</MenuItem>*/}
+                                {/*        <MenuItem value={1}>Checked In</MenuItem>*/}
+                                {/*        <MenuItem value={2}>Checked Out</MenuItem>*/}
+                                {/*    </Select>*/}
+                                {/*</TableCell>*/}
                                 <TableCell>
                                     <Button margin="dense" onClick={() => {}} startIcon={<EditIcon />} style={{marginRight: '5px'}}>
                                         Edit
                                     </Button>
-                                    <Button margin="dense" onClick={() => {}} startIcon={<DeleteIcon />}>
+                                    <Button margin="dense" onClick={handleRemoveReservation(room)} startIcon={<DeleteIcon />}>
                                         Remove
                                     </Button>
                                 </TableCell>

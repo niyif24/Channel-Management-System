@@ -9,6 +9,12 @@ const getAllRooms = async (req, res) => {
         res.status(500).json({ message: err.message });
         return;
       }
+
+      if (result.length === 0) {
+        res.status(404).json({ message: "No rooms found" });
+        return;
+      }
+
       res.status(200).json(result);
     });
   } catch (err) {
@@ -25,6 +31,12 @@ const getAllRoomTypes = async (req, res) => {
         res.status(500).json({ message: err.message });
         return;
       }
+
+      if (result.length === 0) {
+        res.status(404).json({ message: "No room types found" });
+        return;
+      }
+
       res.status(200).json(result);
     });
   } catch (err) {

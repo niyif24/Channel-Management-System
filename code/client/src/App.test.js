@@ -6,7 +6,7 @@ import {Dashboard} from "./components/Dashboard/Dashboard";
 import {Guest} from "./components/Guest/Guest";
 import {Booking} from "./components/Booking/Booking";
 import {Room} from "./components/Room/Room";
-import {Calendar} from "./components/Calendar";
+import {Calendar} from "./components/Calendar/Calendar";
 import { MemoryRouter } from 'react-router-dom';
 describe('App', () => {
     test('renders App component', () => {
