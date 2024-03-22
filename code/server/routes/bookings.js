@@ -9,6 +9,7 @@ const {
   deleteBooking,
   filterRooms,
   getBookingDetails,
+  getAvailableRooms,
 } = require("../controllers/bookings");
 
 // Select all bookings for display
@@ -28,5 +29,8 @@ router.route("/filterRooms").post(filterRooms);
 
 // Select booking details (and associated reservations) for a specific booking id (for auto-input when editing).
 router.route("/bookingDetails/:id").get(getBookingDetails);
+
+// Get number of available rooms for a specific room type on a specific date
+router.route("/availableRooms/:roomTypeId/:date").get(getAvailableRooms);
 
 module.exports = router;
