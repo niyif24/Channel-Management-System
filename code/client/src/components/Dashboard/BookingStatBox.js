@@ -14,7 +14,6 @@ import "../../styles/dashboard.css";
 
 function BookingStatBox(props) {
   const data = props.numBookingList;
-  console.log(data);
 
   if (data.length > 6) {
     data.splice(0, data.length - 6);

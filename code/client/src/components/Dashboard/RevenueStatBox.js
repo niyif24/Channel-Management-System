@@ -1,15 +1,6 @@
 import React from "react";
 import PaidOutlinedIcon from "@mui/icons-material/PaidOutlined";
-import {
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer,
-} from "recharts";
+import { LineChart, Line, Tooltip, ResponsiveContainer } from "recharts";
 import "../../styles/dashboard.css";
 
 function RevenueStatBox(props) {
@@ -80,7 +71,12 @@ function RevenueStatBox(props) {
               flexDirection: "column",
             }}
           >
-            <h3 style={{ color: revenuePercentageChange < 0 ? "#AF2001" : "#086330", margin: "0" }}>
+            <h3
+              style={{
+                color: revenuePercentageChange < 0 ? "#AF2001" : "#086330",
+                margin: "0",
+              }}
+            >
               {revenuePercentageChange == 0 ? "" : revenuePercentageChange}%
             </h3>
             <span

@@ -262,16 +262,16 @@ const getTopBookings = async (req, res) => {
 
 // calculates the total amount of revenue for all source on a specific month
 const sourceOfRevenue = async (req, res) => {
-  try{
+  try {
     const year = req.params.month.split("-")[0];
     const month = req.params.month.split("-")[1];
 
-
     // Query to get the total revenue for all source channels for a specific month
-    const query = "SELECT channel, SUM(total_price) AS total_revenue, DATE_FORMAT(date_booking_made, '%Y-%c') AS month \n" +
-        "FROM booking\n" +
-        "WHERE YEAR(date_booking_made) = ? AND MONTH(date_booking_made) = ? \n" +
-        "GROUP BY channel;\n"
+    const query =
+      "SELECT channel, ROUND(SUM(total_price), 2) AS total_revenue, DATE_FORMAT(date_booking_made, '%Y-%c') AS month \n" +
+      "FROM booking\n" +
+      "WHERE YEAR(date_booking_made) = ? AND MONTH(date_booking_made) = ? \n" +
+      "GROUP BY channel;\n";
 
     await db.query(query, [year, month], (err, result) => {
       if (err) {
@@ -282,8 +282,7 @@ const sourceOfRevenue = async (req, res) => {
 
       res.status(200).json(result);
     });
-
-  }catch (error){
+  } catch (error) {
     res.status(500).json({
       message: "An error occurred",
       error: error.message,

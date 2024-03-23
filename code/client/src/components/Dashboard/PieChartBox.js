@@ -3,18 +3,11 @@ import ShareOutlinedIcon from "@mui/icons-material/ShareOutlined";
 import {
   PieChart,
   Pie,
-  Sector,
   Cell,
   ResponsiveContainer,
   Tooltip,
 } from "recharts";
 
-const data = [
-  { name: "AirBnB", value: 400, color: "#0088FE" },
-  { name: "Booking.com", value: 300, color: "#00C49F" },
-  { name: "Shopify", value: 300, color: "#FFBB28" },
-  { name: "CMS", value: 200, color: "#FF8042" },
-];
 const COLORS = ["#0088FE", "#00C49F", "#FFBB28", "#FF8042"];
 
 function PieChartBox(props) {
@@ -35,7 +28,6 @@ function PieChartBox(props) {
         case 3:
             color = "#FF8042";
             break;
-        // Add more cases for additional data points if needed
     }
     return {
         name: item.channel,
