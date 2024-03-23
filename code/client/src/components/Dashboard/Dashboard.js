@@ -27,6 +27,7 @@ export function Dashboard() {
   const [revenueList, setRevenueList] = useState([]);
   const [occupancyList, setOccupancyList] = useState([]);
   const [numBookingList, setNumBookingList] = useState([]);
+  const [revenueSource, setRevenueSource] = useState([]);
   const isSmallScreen = useMediaQuery("(max-width:900px)");
 
   const handleChange = (event) => {
@@ -38,6 +39,7 @@ export function Dashboard() {
     fetchRevenue();
     fetchOccupancy();
     fetchTotalBookings();
+    fetchRevenueSource();
   }, [month]);
 
   useEffect(() => {
@@ -95,6 +97,19 @@ export function Dashboard() {
         console.log(err);
       });
   };
+
+  const fetchRevenueSource = () => {
+    if (!month) return;
+    axios
+      .get(serverUrl + `/api/dashboard/sourcerevenue/${month}`)
+      .then((res) => {
+        setRevenueSource(res.data);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
+
   const generateMonths = () => {
     const currentMonth = new Date().getMonth();
     const currentYear = new Date().getFullYear();
@@ -221,7 +236,7 @@ export function Dashboard() {
             <BarChartBox revenueList={revenueList}/>
           </div>
           <div className="box box6">
-            <PieChartBox />
+            <PieChartBox revenueSource={revenueSource}/>
           </div>
         </div>
       </div>
