@@ -9,12 +9,13 @@ All endpoints URL must be prefixed with the host IP and the port number, i.e. 80
 #### API Endpoint Dashboard:
 `http://localhost:8080/api/dashboard`
 
-| ID | Endpoint                 | HTTP method | Description                                                                                          | Contributor | Request body/ Params | Response |
-|----|--------------------------|-------------|------------------------------------------------------------------------------------------------------|-------------|----------------------|----------|
-| D1 | /api/dashboard/occupancy | GET         | Calculates occupancy rate for each month for the last 6 months across all hotels the company manages | Niyi        | TODO                 | TODO     |
-| D2 | /api/dashboard/bookings  | GET         | Calculates the number of bookings for each month for the last 6 months and the percentage change     | Niyi        | TODO                 | TODO     |
-| D3 | /api/dashboard/revenue   | GET         | Calculates the amount of revenue for each month for the last 6 months and the percentage change      | Niyi        | TODO                 | TODO     |
-| D4 | /api/dashboard/top5      | GET         | Gets the top 5 bookings for the specified month                                                      | Niyi        | TODO                 | TODO     |
+| ID | Endpoint                            | HTTP method | Description                                                                                          | Contributor | Request body/ Params         | Response                     |
+|----|-------------------------------------|-------------|------------------------------------------------------------------------------------------------------|-------------|------------------------------|------------------------------|
+| D1 | /api/dashboard/occupancy            | GET         | Calculates occupancy rate for each month for the last 6 months across all hotels the company manages | Niyi        | -                            | https://prnt.sc/PLMHVa-bb8ws |
+| D2 | /api/dashboard/bookings             | GET         | Calculates the number of bookings for each month for the last 6 months and the percentage change     | Niyi        | -                            | https://prnt.sc/-iev3Cp9oyMH |
+| D3 | /api/dashboard/revenue              | GET         | Calculates the amount of revenue for each month for the last 6 months and the percentage change      | Niyi        | -                            | https://prnt.sc/gmmPO4V5Hppu |
+| D4 | /api/dashboard/top5/:month          | GET         | Gets the top 5 bookings for the specified month                                                      | Niyi        | https://prnt.sc/H4m6GSEMeH4- | https://prnt.sc/XWNLn5tvPYqz |
+| D5 | /api/dashboard/sourcerevenue/:month | GET         | Gets all sources’ total revenue for a specific month                                                 | Niyi        | https://prnt.sc/H4m6GSEMeH4- | https://prnt.sc/Bnpap_r4xGZn |
 
 ## Bookings
 
