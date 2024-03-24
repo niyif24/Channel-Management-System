@@ -20,64 +20,23 @@ import {LocalizationProvider} from '@mui/x-date-pickers';
 import {AdapterDayjs} from '@mui/x-date-pickers/AdapterDayjs'
 import {DatePicker} from '@mui/x-date-pickers/DatePicker';
 import QueueIcon from '@mui/icons-material/Queue';
-import EditIcon from '@mui/icons-material/Edit';
 import ArrowBackIcon from '@mui/icons-material/ArrowBackIosRounded';
 import {AddReservationDialog} from './AddReservationDialog';
 import axios from 'axios';
 import serverUrl from '../../config/host';
 import {DataTable} from "../DataTable";
-import {GridColDef} from "@mui/x-data-grid";
 
 export function ViewBooking() {
     const navigate = useNavigate();
     const [editBookingID, setEditBookingID] = useState(-1);
 
-    const handleAttachGuest = () => {
-        navigate('/NewBooking');
-    };
-
-    const [open, setOpen] = useState(false);
-    const handleOpenDialog = () => {
-        setOpen(true);
-    };
-
-    const handleCloseDialog = () => {
-        setOpen(false);
-    };
-
-    const updateReservationTable = () => {
-        setOpen(false);
-    };
-
-    const handleUpdateGuest = (event) => {
-        // Handle updating guest
-    };
-    const handleUpdateChannel = (event) => {
-        // Handle updating channel
-    };
-
-    const handleUpdateNotes = (event) => {
-        // Handle updating notes
-    };
-
     useEffect(() => {
         const fetchedID = localStorage.getItem('identification')
         setEditBookingID(fetchedID);
         getBookingPreEdit(fetchedID);
-        updateReservationTable();
     }, []);
 
-
-    const handleSaveClick = () => {
-        // Handle save click
-    };
-
-    const handleAddReservation = () => {
-        // Handle add reservation
-    }
-
     const [currentBookingInfo, setCurrentBookingInfo] = useState([]);
-    const [reservationInfo, setReservationInfo] = useState([]);
     const [reservationInfoTable, setReservationInfoTable] = useState([]);
     const dataColumns = [
         { field: 'room_id', headerName: 'RoomID', width: 150 },
@@ -158,14 +117,13 @@ export function ViewBooking() {
                                     readOnly
                                     label="Guest Name"
                                     value={currentBookingInfo.name || ''}
-                                    onChange={handleUpdateGuest}
                                 />
                             </FormControl>
                             <FormControl style={{ marginBottom: '20px' }}>
+                                <InputLabel>Channel</InputLabel>
                                 <Select
                                     readOnly
                                     value={currentBookingInfo._channel || 'Loading'}
-                                    onChange={handleUpdateChannel}
                                     label="Channel"
                                 >
                                     <MenuItem value={"AirBnB"}>AirBnB</MenuItem>
@@ -187,7 +145,6 @@ export function ViewBooking() {
                                     rows={4}
                                     value={currentBookingInfo.notes || ''}
                                     variant="outlined"
-                                    onChange={handleUpdateNotes}
                                 />
                             </FormControl>
                     </FormControl>
@@ -197,9 +154,6 @@ export function ViewBooking() {
                             <Typography style={{ marginRight: '10px' }}>
                                 <h3>Reservations</h3>
                             </Typography>
-                            <Button variant="text" onClick={handleOpenDialog} startIcon={<QueueIcon />}>
-                                Add Reservation
-                            </Button>
                         </div>
                         <DataTable
                             rows={reservationInfoTable}
@@ -223,7 +177,6 @@ export function ViewBooking() {
                         </FormControl>
                     </Grid>
                 </Grid>
-                <AddReservationDialog open={open} handleClose={handleCloseDialog} handleAddRoom={handleAddReservation} />
             </div>
         </Layout>
     );
