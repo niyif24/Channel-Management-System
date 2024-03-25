@@ -19,9 +19,8 @@ import {
 import {LocalizationProvider} from '@mui/x-date-pickers';
 import {AdapterDayjs} from '@mui/x-date-pickers/AdapterDayjs'
 import {DatePicker} from '@mui/x-date-pickers/DatePicker';
-import QueueIcon from '@mui/icons-material/Queue';
+import EditIcon from '@mui/icons-material/Edit';
 import ArrowBackIcon from '@mui/icons-material/ArrowBackIosRounded';
-import {AddReservationDialog} from './AddReservationDialog';
 import axios from 'axios';
 import serverUrl from '../../config/host';
 import {DataTable} from "../DataTable";
@@ -76,7 +75,11 @@ export function ViewBooking() {
     }
 
     const handleBackClick = () => {
-        navigate('/booking'); // Navigate back to booking screen
+        navigate(-1); // Navigate back to booking screen
+    };
+
+    const handleEditClick = () => {
+        navigate('/EditBooking');
     };
 
     return (
@@ -92,12 +95,18 @@ export function ViewBooking() {
                     <Typography variant="h4" fontWeight="bold">
                         View Booking
                     </Typography>
+
                 </div>
 
+                <Button variant={"contained"} color={"primary"} onClick={handleEditClick} startIcon={<EditIcon />} style={{marginBottom: '10px'}}>
+                    Edit
+                </Button>
 
                 <Typography variant="h6" fontWeight="bold">
                     Booking ID : {editBookingID}
                 </Typography>
+
+
                 <Grid container spacing={2} rowSpacing={2}>
                     <Grid item xs={4}>
                     <FormControl fullWidth>
