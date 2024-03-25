@@ -116,7 +116,6 @@ const RoomTypeSelect = (props) => {
 
     const handleRoomTypeIdChange = (event) => {
         props.setSelectedRoomTypeId(event.target.value);
-        console.log("roomTypeId changed: " + props.selectedRoomTypeId);
     };
     useEffect(() => {
         getRoomTypes();
@@ -128,7 +127,7 @@ const RoomTypeSelect = (props) => {
                 labelId="room-type-select-label"
                 id="room-type-select"
                 label="Room Type"
-                defaultValue={props.selectedRoomTypeId}
+                value={props.selectedRoomTypeId}
                 onChange={handleRoomTypeIdChange}
             >
                 {roomTypes.map((roomType) => (
@@ -295,6 +294,7 @@ export const EditReservationDialog = (props) => {
         };
         try {
             props.handleEditReservation(roomWithDates, props.reservationToEdit);
+            props.handleClose();
         }
         catch (e) {
             console.log("Duplicate booking entered")
@@ -314,7 +314,7 @@ export const EditReservationDialog = (props) => {
         }
         console.log("Fetching Available Rooms...");
         console.log({
-            roomTypeID: 1,
+            roomTypeID: selectedRoomTypeId,
             dateIn: dateIn.format('YYYY-MM-DD'),
             dateOut: dateOut.format('YYYY-MM-DD'),
         });
@@ -363,7 +363,6 @@ export const EditReservationDialog = (props) => {
         setDateOut(props.reservationToEdit.checkOutDate);
         setAvailableRooms([]);
         setReservedRooms({});
-        console.log("roomTypeId: " + props.reservationToEdit.roomTypeId); // outputs the correct room type but does not display correctly
         setSelectedRoomTypeId(props.reservationToEdit.roomTypeId);
         setRoomId(props.reservationToEdit.roomId.toString());
         setFloor(props.reservationToEdit.floor.toString());
