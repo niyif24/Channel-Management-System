@@ -109,7 +109,7 @@ export function Booking({navigation}) {
 
     useEffect(() => {
         getAllBookings();
-    }, []);
+    }, [dataRows]);
 
     return (
         <Layout>

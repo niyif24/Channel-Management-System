@@ -284,6 +284,7 @@ export const AddReservationDialog = (props) => {
     // Handle the click event when the 'Add' button in the dialog is clicked
     // TODO: More Frontend Restrictions
     const handleAddRoomClick = () => {
+        
         if (Object.keys(reservedRooms).length === 0) {
             toast.error('Please select a room to add', { duration: 1000 });
             return;
@@ -297,6 +298,7 @@ export const AddReservationDialog = (props) => {
         };
         try {
             props.handleAddRoom(roomWithDates);
+            props.handleClose();
         }
         catch (e) {
             console.log("Duplicate booking entered")

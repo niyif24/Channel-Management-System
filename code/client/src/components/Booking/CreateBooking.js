@@ -202,7 +202,7 @@ export function CreateBooking() {
     const handleUpdateChannel = (event) => {
         setRequestBody(prevState => ({
             ...prevState,
-            _channel: event.target.value,
+            channel: event.target.value,
         }));
     };
 

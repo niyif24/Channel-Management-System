@@ -24,6 +24,7 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBackIosRounded';
 import axios from 'axios';
 import serverUrl from '../../config/host';
 import {DataTable} from "../DataTable";
+import {format} from 'date-fns';
 
 export function ViewBooking() {
     const navigate = useNavigate();
@@ -64,8 +65,8 @@ export function ViewBooking() {
                     room_id: booking.room_id,
                     floor: booking.room_floor,
                     type: booking.room_type,
-                    checkInDate: booking.checkin_date,
-                    checkOutDate: booking.checkout_date,
+                    checkInDate: format(new Date(booking.checkin_date), 'dd-MM-yyyy'),
+                    checkOutDate: format(new Date(booking.checkout_date), 'dd-MM-yyyy'),
                     price: booking.price,
                     status: booking.reservation_status,
                 }));
