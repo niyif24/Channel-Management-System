@@ -31,6 +31,7 @@ All endpoints URL must be prefixed with the host IP and the port number, i.e. 80
 | B5 | /api/bookings/filterRooms | POST | Added api for filtering available rooms based on room type and date range | Jay | https://prnt.sc/NVIeEQFWt8AI | https://prnt.sc/V2cZrWvOYM9x |
 | B6 | /api/bookings/bookingDetails/:id | GET | Select booking details (and associated reservations) for a specific booking id (for auto-input when editing) | Jay | - | https://prnt.sc/nmfhx0KJs_ft |
 | B7 | /api/bookings/availableRooms/:roomTypeId/:date| GET | Calculate the number of available rooms for a specific room type on a specific date | Jay | [ExampleURL](https://prnt.sc/MZhkI-zNkRc4) | https://prnt.sc/Cyxk5ikwPVv2 |
+| B8 | /api/bookings/processBooking | POST | To simulate bookings coming in from different OTAs | Jay | https://prnt.sc/XTVOlSRxodA0 | https://prnt.sc/8g3JQWEmdcZe |
 
 #### API Endpoint Guests:
 `http://localhost:8080/api/bookings`
