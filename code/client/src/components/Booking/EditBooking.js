@@ -135,11 +135,12 @@ export function EditBooking() {
       .then((res) => {
         // if get successful response from api call
         console.log(res.data);
+        navigate("/booking");
       })
       .catch((err) => {
         console.log(err);
       });
-    navigate("/booking");
+    
   };
 
   const handleAddReservation = () => {
@@ -176,8 +177,8 @@ export function EditBooking() {
           room_id: booking.room_id,
           floor: booking.room_floor,
           type: booking.room_type,
-          checkInDate: format(new Date(booking.checkin_date), "dd-MM-yyyy"),
-          checkOutDate: format(new Date(booking.checkout_date), "dd-MM-yyyy"),
+          checkInDate: format(new Date(booking.checkin_date), "yyyy-MM-dd"),
+          checkOutDate: format(new Date(booking.checkout_date), "yyyy-MM-dd"),
           price: booking.price,
           status: booking.reservation_status,
         }));
