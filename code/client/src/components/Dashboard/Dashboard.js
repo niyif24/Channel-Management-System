@@ -18,6 +18,9 @@ import OccupancyStatBox from "./OccupancyStatBox";
 import RevenueStatBox from "./RevenueStatBox";
 import BarChartBox from "./BarChartBox";
 import PieChartBox from "./PieChartBox";
+import toast from "react-hot-toast";
+import io from "socket.io-client";
+const socket = io("http://localhost:8080");
 
 export function Dashboard() {
   const [message, setMessage] = useState("");
@@ -45,6 +48,19 @@ export function Dashboard() {
   useEffect(() => {
     getQuote();
     generateMonths();
+
+    const handleBookingProcessed = (data) => {
+      toast.success(data.message);
+      console.log("Booking processed:", data.message);
+    };
+
+    // Listen for the bookingProcessed event
+    socket.on("bookingProcessed", handleBookingProcessed);
+
+    // Cleanup the listener when the component unmounts or as needed
+    return () => {
+      socket.off("bookingProcessed", handleBookingProcessed);
+    };
   }, []);
 
   const fetchTopDeals = () => {
@@ -158,6 +174,19 @@ export function Dashboard() {
       });
   };
 
+  const testSocket = () => {
+    
+    axios
+      .post(serverUrl + "/api/bookings/processBooking")
+      .then((res) => {
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+
+    socket.emit("send_message", "Hello from client");
+  };
+
   return (
     <Layout>
       <div
@@ -219,6 +248,7 @@ export function Dashboard() {
           </Box>
         </div>
         <p>{message} </p>
+        <button onClick={testSocket} style={{backgroundColor: "whitesmoke", borderRadius: "30px", border: "none", cursor: "pointer", padding: "15px", marginBottom: "10px"}}>Press to send notification to other client</button>
         <div className="main-grid">
           <div className="box box1">
             <TopDealBox topDealProp={topDeals} />
@@ -230,10 +260,10 @@ export function Dashboard() {
             <OccupancyStatBox month={month} occupancyList={occupancyList} />
           </div>
           <div className="box box4">
-            <BookingStatBox month={month} numBookingList={numBookingList}/>
+            <BookingStatBox month={month} numBookingList={numBookingList} />
           </div>
           <div className="box box5">
-            <BarChartBox revenueList={revenueList}/>
+            <BarChartBox revenueList={revenueList} />
           </div>
           <div className="box box6">
             <PieChartBox revenueSource={revenueSource}/>

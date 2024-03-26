@@ -1,4 +1,5 @@
 const db = require("../config/db");
+const { io } = require("../index"); // Import io object
 const getCurrentDateTime = require("../lib/currentDateTime");
 
 // Select all bookings for display
@@ -321,6 +322,19 @@ const getBookingDetails = async (req, res) => {
   }
 };
 
+// simulating new bookings from external platforms, e.g. AirBnB, Booking.com, etc.
+const processBookingRequest = async (req, res, socket) => {
+  const { socketModule } = req;
+
+  // console.log(socketModule);
+  // console.log("Processing booking request...");
+
+  // emit event "bookingProcessed" to all connected clients
+  socketModule.emitEvent("bookingProcessed", { message: "Booking request processed!" });
+
+  res.json({ status: "success", message: "Booking request processed!" });
+};
+
 // get the number of rooms available for a specific room type on a specific date
 const getAvailableRooms = async (req, res) => {
   const roomTypeId = req.params.roomTypeId;
@@ -447,5 +461,6 @@ module.exports = {
   deleteBooking,
   filterRooms,
   getBookingDetails,
+  processBookingRequest,
   getAvailableRooms,
 };
