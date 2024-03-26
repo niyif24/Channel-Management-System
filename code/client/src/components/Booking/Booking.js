@@ -2,28 +2,14 @@ import React, {useEffect, useState} from "react";
 import {useNavigate} from "react-router-dom";
 import {DataTable} from "../DataTable";
 import {Layout} from "../Layout";
-import {
-    Button,
-    Dialog,
-    DialogActions,
-    DialogContent,
-    DialogTitle,
-    FormControl,
-    InputLabel,
-    MenuItem,
-    Select,
-    TextField,
-    Typography
-} from "@mui/material";
+import {Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, Typography} from "@mui/material";
+import AddRoundedIcon from '@mui/icons-material/AddRounded';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import {GridColDef, GridRowParams} from "@mui/x-data-grid";
-import {LocalizationProvider} from "@mui/x-date-pickers";
-import {AdapterDayjs} from "@mui/x-date-pickers/AdapterDayjs";
-import {DatePicker} from "@mui/x-date-pickers/DatePicker";
 import axios from "axios";
 import serverUrl from "../../config/host";
-import { format } from 'date-fns';
+import {format} from 'date-fns';
 
 /**
  * The `main` function for booking search
@@ -39,7 +25,15 @@ export function Booking({navigation}) {
     // Define dummy data for the source dropdown
     const sourceOptions = ["Option 1", "Option 2", "Option 3"];
     const dataColumns: GridColDef[] = [
-        {field: 'bookingId', headerName: 'Booking ID', width: 150},
+
+        {field: 'bookingId', headerName: 'Booking ID', width: 150, renderCell: (params) => (
+                <Button
+                    variant="text"
+                    onClick={() => {navigate('/ViewBooking'); broadcastID(params.id);}}
+                >
+                    {params.value}
+                </Button>
+            )},
         {field: 'dateBookingMade', headerName: 'Date Booking Made', width: 200},
         { field: 'name', headerName: 'Name', width: 150 },
         { field: 'telephone', headerName: 'Telephone', width: 150 },
@@ -51,23 +45,24 @@ export function Booking({navigation}) {
             headerName: 'Actions',
             width: 200,
             getActions: (params: GridRowParams) => [
-                <Button
+                <IconButton
                     variant="text"
-                    startIcon={<EditIcon />}
+                    color="primary"
                     onClick={() => {navigate('/EditBooking'); broadcastID(params.id);}}
                     style={{ marginRight: '5px' }}
                 >
-                    Edit
-                </Button>,
-                <Button
+                    <EditIcon />
+                </IconButton>,
+                <IconButton
                     variant="text"
+                    color="primary"
                     onClick={()=>{setOpenPopup(true);console.log(params.id); setDeleteId(params.id)}}
-                    startIcon={<DeleteIcon />}
                 >
-                    Delete
-                </Button>
+                    <DeleteIcon />
+                </IconButton>
             ]
-        }
+        },
+
     ];
     const broadcastID = (id) => {
         localStorage.setItem('identification',id.toString())
@@ -119,7 +114,7 @@ export function Booking({navigation}) {
     return (
         <Layout>
             {/* Create text boxes and dropdowns for each field */}
-            <div style={{ margin: '0 20px 20px 20px' }}>
+            <div style={{ margin: '0 20px 20px 20px', height: "100%"}}>
                 <Dialog
                     open={open}>
                     <DialogTitle>{"Confirm deletion of record"}</DialogTitle>
@@ -134,66 +129,65 @@ export function Booking({navigation}) {
                 <Typography variant="h4" fontWeight="bold" style={{margin:'25px 0px 25px 0px'}}>
                     Booking Search
                 </Typography>
-                <TextField label="Reference" type={"number"} variant="outlined" margin="dense"/>
-                <TextField label="Name" variant="outlined" margin="dense"/>
-                <TextField label="Telephone" type={"number"} variant="outlined" margin="dense"/>
-                <TextField label="Email" variant="outlined" margin="dense"/>
+                {/*<TextField label="Reference" type={"number"} variant="outlined" margin="dense"/>*/}
+                {/*<TextField label="Name" variant="outlined" margin="dense"/>*/}
+                {/*<TextField label="Telephone" type={"number"} variant="outlined" margin="dense"/>*/}
+                {/*<TextField label="Email" variant="outlined" margin="dense"/>*/}
 
-                {/* Dropdown for Source */}
-                <FormControl sx= {{
-                    maxWidth: 223,
-                    width: "100%",
-                    marginTop: "8px",
-                    marginBottom: "4px",
-                }}>
-                    <InputLabel> Source </InputLabel>
-                    <Select
-                        label="Source"
-                        variant="outlined"
-                        margin="dense"
-                        displayEmpty
-                        defaultValue=""
-                    >
-                        {sourceOptions.map((option, index) => (
-                            <MenuItem key={index} value={option}>
-                                {option}
-                            </MenuItem>
-                        ))}
-                    </Select>
-                </FormControl>
+                {/*/!* Dropdown for Source *!/*/}
+                {/*<FormControl sx= {{*/}
+                {/*    maxWidth: 223,*/}
+                {/*    width: "100%",*/}
+                {/*    marginTop: "8px",*/}
+                {/*    marginBottom: "4px",*/}
+                {/*}}>*/}
+                {/*    <InputLabel> Source </InputLabel>*/}
+                {/*    <Select*/}
+                {/*        label="Source"*/}
+                {/*        variant="outlined"*/}
+                {/*        margin="dense"*/}
+                {/*        displayEmpty*/}
+                {/*        defaultValue=""*/}
+                {/*    >*/}
+                {/*        {sourceOptions.map((option, index) => (*/}
+                {/*            <MenuItem key={index} value={option}>*/}
+                {/*                {option}*/}
+                {/*            </MenuItem>*/}
+                {/*        ))}*/}
+                {/*    </Select>*/}
+                {/*</FormControl>*/}
 
-                {/* Updated date option */}
-                <FormControl sx={{
-                    maxWidth: 223,
-                    width: "100%",
-                    marginTop: "8px",
-                    marginBottom: "8px",
-                }}>
-                    <LocalizationProvider dateAdapter={AdapterDayjs}>
-                        <DatePicker
-                            label="Date"
-                            inputFormat="YYYY-MM-DD"
-                            value={null}
-                            onChange={() => {}}
-                            renderInput={(params) => <TextField {...params} />}
-                        />
-                    </LocalizationProvider>
-                </FormControl>
+                {/*/!* Updated date option *!/*/}
+                {/*<FormControl sx={{*/}
+                {/*    maxWidth: 223,*/}
+                {/*    width: "100%",*/}
+                {/*    marginTop: "8px",*/}
+                {/*    marginBottom: "8px",*/}
+                {/*}}>*/}
+                {/*    <LocalizationProvider dateAdapter={AdapterDayjs}>*/}
+                {/*        <DatePicker*/}
+                {/*            label="Date"*/}
+                {/*            inputFormat="YYYY-MM-DD"*/}
+                {/*            value={null}*/}
+                {/*            onChange={() => {}}*/}
+                {/*            renderInput={(params) => <TextField {...params} />}*/}
+                {/*        />*/}
+                {/*    </LocalizationProvider>*/}
+                {/*</FormControl>*/}
                 {/* Insert a table with specific fields */}
+                <Button
+                    startIcon={<AddRoundedIcon />}
+                    variant="contained"
+                    onClick={() => navigate('/CreateBooking')}
+                    sx={{ marginBottom: '20px' }}
+                >
+                    Create Booking
+                </Button>
                 <DataTable
                     rows={dataRows}
                     columns={dataColumns}
                     getRowId={(row) => row.id} // Use 'booking_id' as the unique row identifier
                 />
-                <Button
-                    variant="outlined"
-                    onClick={() => navigate('/CreateBooking')}
-                    sx={{ marginTop: '8px' }}
-                >
-                    Create Booking
-                </Button>
-
-
             </div>
         </Layout>
     );

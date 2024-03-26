@@ -1,6 +1,6 @@
 import {BrowserRouter, Route, Routes} from "react-router-dom";
 import {Dashboard} from "./Dashboard/Dashboard";
-import {Calendar} from "./Calendar"
+import {Calendar} from "./Calendar/Calendar"
 import {Booking} from "./Booking/Booking";
 import {Room} from "./Room/Room";
 import {CreateRoom} from "./Room/CreateRoom";
@@ -14,6 +14,8 @@ import {CreateGuest} from "./Guest/CreateGuest";
 import {AllBookings} from "./Guest/AllBookings";
 import {Toaster} from "react-hot-toast";
 import {EditBooking} from "./Booking/EditBooking";
+import {ViewBooking} from "./Booking/ViewBooking";
+import 'react-big-schedule/dist/css/style.css';
 
 export const AppRoutes = () => {
     return (
@@ -33,6 +35,7 @@ export const AppRoutes = () => {
             <Route exact path="/guest/create-guest" element={<CreateGuest />} />
             <Route exact path="/guest/all-bookings" element={<AllBookings />} />
             <Route exact path="/EditBooking" element={<EditBooking />} />
+            <Route exact path="/ViewBooking" element={<ViewBooking />} />
         </Routes>
     )
 }

@@ -1,4 +1,4 @@
-import React, {useState} from "react";
+import React, {useEffect, useState} from "react";
 import {Layout} from "../Layout";
 import dayjs from 'dayjs';
 import {
@@ -58,7 +58,16 @@ import toast from "react-hot-toast";
 //     // If it's not a new booking, you would also include bookingId here
 // };
 
+
+
 export function CreateBooking() {
+    const [guestName,setGuestName] = useState('');
+
+    useEffect(() => {
+        const guestAttached = localStorage.getItem('attachGuestName')
+        setGuestName(guestAttached);
+    },[]);
+
     const navigate = useNavigate();
     const [reservation, setReservation] = useState([]);
     const [requestBody, setRequestBody] = useState({
@@ -225,7 +234,7 @@ export function CreateBooking() {
                     <Grid item sm={12} md={4}>
                         <FormControl fullWidth>
                             <FormControl  style={{marginBottom: '20px'}}>
-                                <InputLabel>Guest Name</InputLabel>
+                                <InputLabel> Guest Name</InputLabel>
                                 <OutlinedInput
                                     endAdornment={
                                         <InputAdornment position="end">
@@ -234,7 +243,7 @@ export function CreateBooking() {
                                             </Button>
                                         </InputAdornment>
                                     }
-                                    defaultValue={"Jane Roe"}
+                                    value={guestName || ''}
                                     label="Guest Name"
                                     disabled={true}
                                 />
