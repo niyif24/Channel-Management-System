@@ -50,7 +50,7 @@ export function Dashboard() {
     generateMonths();
 
     const handleBookingProcessed = (data) => {
-      toast.success(data.message);
+      toast.success(data.message, { duration: 5000 });
       console.log("Booking processed:", data.message);
     };
 
@@ -176,13 +176,13 @@ export function Dashboard() {
 
   const testSocket = () => {
     
-    axios
-      .post(serverUrl + "/api/bookings/processBooking")
-      .then((res) => {
-      })
-      .catch((err) => {
-        console.log(err);
-      });
+    // axios
+    //   .post(serverUrl + "/api/bookings/processBooking")
+    //   .then((res) => {
+    //   })
+    //   .catch((err) => {
+    //     console.log(err);
+    //   });
 
     socket.emit("send_message", "Hello from client");
   };
@@ -248,7 +248,6 @@ export function Dashboard() {
           </Box>
         </div>
         <p>{message} </p>
-        <button onClick={testSocket} style={{backgroundColor: "whitesmoke", borderRadius: "30px", border: "none", cursor: "pointer", padding: "15px", marginBottom: "10px"}}>Press to send notification to other client</button>
         <div className="main-grid">
           <div className="box box1">
             <TopDealBox topDealProp={topDeals} />

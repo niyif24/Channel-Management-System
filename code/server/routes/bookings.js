@@ -1,6 +1,5 @@
 const express = require("express");
 const router = express.Router()
-const socketModule = require('../config/webSocket.js');
 
 // require controllers
 const {
@@ -10,8 +9,8 @@ const {
   deleteBooking,
   filterRooms,
   getBookingDetails,
-  processBookingRequest,
   getAvailableRooms,
+  processBookingRequest,
 } = require("../controllers/bookings");
 
 // Select all bookings for display
@@ -32,10 +31,10 @@ router.route("/filterRooms").post(filterRooms);
 // Select booking details (and associated reservations) for a specific booking id (for auto-input when editing).
 router.route("/bookingDetails/:id").get(getBookingDetails);
 
-// Process a booking request (create a booking and reservations)
-router.route("/processBooking").post(processBookingRequest);
-
 // Get number of available rooms for a specific room type on a specific date
 router.route("/availableRooms/:roomTypeId/:date").get(getAvailableRooms);
+
+// Process booking request coming in from simulation process
+router.route("/processBooking").post(processBookingRequest);
 
 module.exports = router;

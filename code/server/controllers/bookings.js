@@ -1,5 +1,4 @@
 const db = require("../config/db");
-const { io } = require("../index"); // Import io object
 const getCurrentDateTime = require("../lib/currentDateTime");
 
 // Select all bookings for display
@@ -322,19 +321,6 @@ const getBookingDetails = async (req, res) => {
   }
 };
 
-// simulating new bookings from external platforms, e.g. AirBnB, Booking.com, etc.
-const processBookingRequest = async (req, res, socket) => {
-  const { socketModule } = req;
-
-  // console.log(socketModule);
-  // console.log("Processing booking request...");
-
-  // emit event "bookingProcessed" to all connected clients
-  socketModule.emitEvent("bookingProcessed", { message: "Booking request processed!" });
-
-  res.json({ status: "success", message: "Booking request processed!" });
-};
-
 // get the number of rooms available for a specific room type on a specific date
 const getAvailableRooms = async (req, res) => {
   const roomTypeId = req.params.roomTypeId;
@@ -390,6 +376,75 @@ const getAvailableRooms = async (req, res) => {
     });
   }
 };
+
+// simulating new bookings from external platforms, e.g. AirBnB, Booking.com, etc.
+const processBookingRequest = async (req, res) => {
+
+  try {
+
+    let { bookingId, rooms, guestId, channel, notes } = req.body;
+    const { socketModule } = req;
+
+    // Start a transaction
+    await query("START TRANSACTION");
+
+    try {
+      // insert new reservations for each room
+      const { totalPrice, newReservationIds } = await insertIntoReservation(
+        true,
+        bookingId,
+        rooms
+      );
+
+      // insert a new booking with the guest ID, channel, total price, total rooms booked, and notes with booking ID as auto-increment
+      const insertBooking =
+        "INSERT INTO booking (guest_id, date_booking_made, channel, total_price, total_rooms_booked, notes) VALUES (?, ?, ?, ?, ?, ?)";
+      const bookingResult = await query(insertBooking, [
+        guestId,
+        getCurrentDateTime(),
+        channel,
+        totalPrice,
+        rooms.length,
+        notes,
+      ]);
+
+      // get the booking ID of the newly inserted booking
+      bookingId = bookingResult.insertId;
+
+      // update the reservation table with the booking ID
+      const updateReservation =
+        "UPDATE reservation SET booking_id = ? WHERE reservation_id IN (?)";
+      await query(updateReservation, [bookingId, newReservationIds]);
+
+      // Commit the transaction
+      await query("COMMIT");
+
+      // emit event "bookingProcessed" to all connected clients
+      socketModule.emitEvent("bookingProcessed", { message: "New booking created with booking ID: " + bookingId });
+
+      res.status(200).json({
+        message: "New booking created with booking ID: " + bookingId,
+        details: {
+          bookingId: bookingId,
+          rooms: rooms,
+          guestId: guestId,
+          channel: channel,
+          notes: notes,
+        },
+      });
+    } catch (error) {
+      // Rollback the transaction in case of an error
+      await query("ROLLBACK");
+      throw error; // Re-throw the error for the outer catch block
+    }
+  } catch (error) {
+    res.status(500).json({
+      message: "An error occurred",
+      error: error.message,
+    });
+  }
+};
+
 
 // Helper function to execute queries with a promise
 const query = (sql, values) => {
