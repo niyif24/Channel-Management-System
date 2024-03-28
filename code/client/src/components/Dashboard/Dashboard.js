@@ -24,11 +24,92 @@ export function Dashboard() {
   const [message, setMessage] = useState("");
   const [month, setMonth] = useState("");
   const [monthsList, setMonthsList] = useState([]);
+  const [topDeals, setTopDeals] = useState([]);
+  const [revenueList, setRevenueList] = useState([]);
+  const [occupancyList, setOccupancyList] = useState([]);
+  const [numBookingList, setNumBookingList] = useState([]);
+  const [revenueSource, setRevenueSource] = useState([]);
   const { roleSession } = useAuth();
   const isSmallScreen = useMediaQuery("(max-width:900px)");
 
   const handleChange = (event) => {
     setMonth(event.target.value);
+  };
+
+  useEffect(() => {
+    fetchTopDeals();
+    fetchRevenue();
+    fetchOccupancy();
+    fetchTotalBookings();
+    fetchRevenueSource();
+  }, [month]);
+
+  useEffect(() => {
+    getQuote();
+    generateMonths();
+  }, []);
+
+  const fetchTopDeals = () => {
+    if (!month) return;
+    axios
+      .get(serverUrl + `/api/dashboard/top5/${month}`)
+      .then((res) => {
+        const topDealUsers = res.data.map((user, index) => ({
+          id: index + 1,
+          name: `${user.first_name} ${user.last_name}`,
+          email: user.email_address,
+          amount: user.price_of_booking.toFixed(2),
+        }));
+        setTopDeals(topDealUsers);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
+
+  const fetchRevenue = () => {
+    axios
+      .get(serverUrl + `/api/dashboard/revenue`)
+      .then((res) => {
+        setRevenueList(res.data);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
+
+  const fetchOccupancy = () => {
+    axios
+      .get(serverUrl + "/api/dashboard/occupancy")
+      .then((res) => {
+        setOccupancyList(res.data);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
+
+  const fetchTotalBookings = () => {
+    axios
+      .get(serverUrl + "/api/dashboard/bookings")
+      .then((res) => {
+        setNumBookingList(res.data);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
+
+  const fetchRevenueSource = () => {
+    if (!month) return;
+    axios
+      .get(serverUrl + `/api/dashboard/sourcerevenue/${month}`)
+      .then((res) => {
+        setRevenueSource(res.data);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
   };
 
   const generateMonths = () => {
@@ -56,35 +137,28 @@ export function Dashboard() {
       const year = currentYear + Math.floor((currentMonth - i) / 12);
 
       options.push({
-        value: `${newMonth + 1}-${year}`,
+        value: `${year}-${newMonth + 1}`,
         label: `${monthNames[newMonth]} ${year}`,
       });
     }
 
     setMonthsList(options);
+    setMonth(options[0]?.value || "");
   };
 
   const getQuote = () => {
-    console.log("Fetching quote...");
     axios
       .get(serverUrl + "/api/tests")
       .then((res) => {
         // if get successful response from api call
         const message = res.data.message;
         setMessage(message); // Set the message in the state
-        console.log(message);
       })
       .catch((err) => {
         console.log(err);
         setMessage("Unable to fetch from backend.");
       });
   };
-
-  console.log("Message from backend: " + message);
-  useEffect(() => {
-    getQuote();
-    generateMonths();
-  }, []);
 
   return (
     <Layout>

@@ -1,6 +1,6 @@
 import {Layout} from "../Layout";
 
-import React from 'react';
+import React, {useState} from 'react';
 import {Select, MenuItem, FormControl, InputLabel, TextField, Button, Link} from '@mui/material';
 import {DataGrid, GridColDef} from '@mui/x-data-grid';
 import {useNavigate} from "react-router-dom";
@@ -47,14 +47,20 @@ export function NewBooking() {
             <GuestList/>
 
             <Button className="tab" variant="outlined"
-                    onClick={() => handleNavigation('/CreateBooking')}>Create Booking</Button>
+                    onClick={() => handleNavigation('/CreateBooking')}>Attach Guest</Button>
 
 
         </Layout>
     )
 }
 
+
+
 export function GuestList() {
+    const updateSelection = (selectionInput) => {
+        localStorage.setItem('attachGuestName',selectionInput.row.name.toString())
+        console.log(selectionInput.row.name)
+    };
     const columns: GridColDef[] = [
         { field: 'name', headerName: 'Name', width: 200,
             renderCell: (params) => {
@@ -95,7 +101,8 @@ export function GuestList() {
                     },
                 }}
                 pageSizeOptions={[5, 10]}
-                checkboxSelection
+                disableMultipleSelection={true}
+                onRowClick={updateSelection}
             />
         </div>
     )

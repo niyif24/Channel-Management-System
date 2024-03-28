@@ -2,10 +2,14 @@ const express = require('express')
 
 // require controllers
 const { reservationDateRoom, reservationRoom, bookingDetails} = require('../controllers/reservations.js');
+const {reservationAll} = require("../controllers/reservations");
 
 const router = express.Router()
 
 // routes
+
+// select all reservations
+router.get('/', reservationAll);
 
 // select all reservations for a specific room id
 router.get('/:id', reservationRoom);

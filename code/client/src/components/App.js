@@ -1,6 +1,6 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Dashboard } from "./Dashboard/Dashboard";
-import { Calendar } from "./Calendar";
+import { Calendar } from "./Calendar/Calendar";
 import { Booking } from "./Booking/Booking";
 import { Room } from "./Room/Room";
 import { CreateRoom } from "./Room/CreateRoom";
@@ -16,6 +16,7 @@ import Login from "./Login";
 import { Toaster } from "react-hot-toast";
 import { useAuth, AuthProvider } from "../auth/AuthProvider.js";
 import { Navigate } from "react-router-dom";
+import 'react-big-schedule/dist/css/style.css';
 
 export const AppRoutes = () => {
   const { isAuthenticated } = useAuth();

@@ -63,7 +63,6 @@ export function Guest() {
         { id: 4, name: 'Bulat bin Leper', email: 'example@email.com', telephone: '555-5555 5555', recent_booking: 'link', source: 'Airbnb', uid: 4},
     ];
 
-
     return (
         <Layout>
             <div className={"content"}>

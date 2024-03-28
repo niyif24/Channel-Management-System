@@ -1,63 +1,25 @@
 import React from "react";
 import PaidOutlinedIcon from "@mui/icons-material/PaidOutlined";
-import {
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer,
-} from "recharts";
+import { LineChart, Line, Tooltip, ResponsiveContainer } from "recharts";
 import "../../styles/dashboard.css";
 
-const data = [
-  {
-    name: "Page A",
-    uv: 4000,
-    pv: 2400,
-    amt: 2400,
-  },
-  {
-    name: "Page B",
-    uv: 3000,
-    pv: 1398,
-    amt: 2210,
-  },
-  {
-    name: "Page C",
-    uv: 2000,
-    pv: 9800,
-    amt: 2290,
-  },
-  {
-    name: "Page D",
-    uv: 2780,
-    pv: 3908,
-    amt: 2000,
-  },
-  {
-    name: "Page E",
-    uv: 1890,
-    pv: 4800,
-    amt: 2181,
-  },
-  {
-    name: "Page F",
-    uv: 2390,
-    pv: 3800,
-    amt: 2500,
-  },
-  {
-    name: "Page G",
-    uv: 3490,
-    pv: 4700,
-    amt: 2100,
-  },
-];
+function RevenueStatBox(props) {
+  const data = props.revenueList;
 
-function RevenueStatBox() {
+  if (data.length > 6) {
+    data.splice(0, data.length - 6);
+  }
+
+  const month = props.month;
+  let revenue = 0;
+  let revenuePercentageChange = 0;
+
+  if (data.length != 0) {
+    const monthIndex = data.findIndex((item) => item.month === month);
+    revenue = data[monthIndex].revenue;
+    revenuePercentageChange = data[monthIndex].percentage_change;
+  }
+
   return (
     <div className="statBox">
       <div className="statBoxContent">
@@ -74,15 +36,15 @@ function RevenueStatBox() {
               Total Revenue
             </h5>
           </div>
-          <h1>£3412.65</h1>
+          <h1>£{revenue == 0 ? "" : revenue}</h1>
         </div>
 
         <div className="statBoxRight">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart
               width={600}
-              height={200}
-              data={data}
+              height={100}
+              data={data ? data : []}
               margin={{
                 top: 5,
                 right: 30,
@@ -90,10 +52,13 @@ function RevenueStatBox() {
                 bottom: 5,
               }}
             >
-              <Tooltip contentStyle={{ background: "transparent", border: "none"}} labelStyle={{display: "none"}}/>
+              <Tooltip
+                contentStyle={{ background: "transparent", border: "none" }}
+                labelStyle={{ display: "none" }}
+              />
               <Line
                 type="monotone"
-                dataKey="pv"
+                dataKey="revenue"
                 stroke="#8884d8"
                 strokeWidth={2}
               />
@@ -106,7 +71,14 @@ function RevenueStatBox() {
               flexDirection: "column",
             }}
           >
-            <h3 style={{ color: "#086330", margin: "0" }}>+ 22%</h3>
+            <h3
+              style={{
+                color: revenuePercentageChange < 0 ? "#AF2001" : "#086330",
+                margin: "0",
+              }}
+            >
+              {revenuePercentageChange == 0 ? "" : revenuePercentageChange}%
+            </h3>
             <span
               style={{
                 color: "#333833",

@@ -12,52 +12,23 @@ import {
 } from "recharts";
 import "../../styles/dashboard.css";
 
-const data = [
-  {
-    name: "Page A",
-    uv: 4000,
-    pv: 2400,
-    amt: 2400,
-  },
-  {
-    name: "Page B",
-    uv: 3000,
-    pv: 1398,
-    amt: 2210,
-  },
-  {
-    name: "Page C",
-    uv: 2000,
-    pv: 9800,
-    amt: 2290,
-  },
-  {
-    name: "Page D",
-    uv: 2780,
-    pv: 3908,
-    amt: 2000,
-  },
-  {
-    name: "Page E",
-    uv: 1890,
-    pv: 4800,
-    amt: 2181,
-  },
-  {
-    name: "Page F",
-    uv: 2390,
-    pv: 3800,
-    amt: 2500,
-  },
-  {
-    name: "Page G",
-    uv: 3490,
-    pv: 4300,
-    amt: 2100,
-  },
-];
+function BookingStatBox(props) {
+  const data = props.numBookingList;
 
-function BookingStatBox() {
+  if (data.length > 6) {
+    data.splice(0, data.length - 6);
+  }
+
+  const month = props.month;
+  let numBookings = 0;
+  let numBookingsChange = 0;
+
+  if (data.length != 0) {
+    const monthIndex = data.findIndex((item) => item.month === month);
+    numBookings = data[monthIndex].num_bookings;
+    numBookingsChange = data[monthIndex].percentage_change;
+  }
+
   return (
     <div className="statBox">
       <div className="statBoxContent">
@@ -74,13 +45,12 @@ function BookingStatBox() {
               Total Bookings
             </h5>
           </div>
-          <h1>121</h1>
+          <h1>{numBookings == 0 ? "" : numBookings}</h1>
         </div>
 
         <div className="statBoxRight">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart
-            
               width={1000}
               height={200}
               data={data}
@@ -91,10 +61,13 @@ function BookingStatBox() {
                 bottom: 5,
               }}
             >
-              <Tooltip contentStyle={{ background: "transparent", border: "none"}} labelStyle={{display: "none"}} /> 
+              <Tooltip
+                contentStyle={{ background: "transparent", border: "none" }}
+                labelStyle={{ display: "none" }}
+              />
               <Line
                 type="monotone"
-                dataKey="pv"
+                dataKey="num_bookings"
                 stroke="#8884d8"
                 strokeWidth={2}
               />
@@ -107,7 +80,14 @@ function BookingStatBox() {
               flexDirection: "column",
             }}
           >
-            <h3 style={{ color: "#086330", margin: "0" }}>+ 15%</h3>
+            <h3
+              style={{
+                color: numBookingsChange < 0 ? "#AF2001" : "#086330",
+                margin: "0",
+              }}
+            >
+              {numBookingsChange == 0 ? "" : numBookingsChange}%
+            </h3>
             <span
               style={{
                 color: "#333833",

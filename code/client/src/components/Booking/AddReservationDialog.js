@@ -21,12 +21,14 @@ import {
 } from "@mui/material";
 import {LocalizationProvider} from "@mui/x-date-pickers";
 import {AdapterDayjs} from "@mui/x-date-pickers/AdapterDayjs";
+import "dayjs/locale/en-gb";
 import {DatePicker} from "@mui/x-date-pickers/DatePicker";
 import CloseIcon from "@mui/icons-material/Close";
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 import axios from "axios";
 import serverUrl from "../../config/host";
 import toast from "react-hot-toast";
+import dayjs from "dayjs";
 
 /**
  * Text field for Room ID in the filter component
@@ -93,7 +95,7 @@ const RoomTypeSelect = (props) => {
     const [roomTypes, setRoomTypes] = React.useState([]);
     const getRoomTypes = () => {
         axios
-            .get("http://" + serverUrl + ":8080/api/rooms/roomtype")
+            .get(serverUrl + "/api/rooms/roomtype")
             .then((res) => {
                 if (res.data && Array.isArray(res.data)) {
                     const transformedData = res.data.map(res => ({
@@ -153,10 +155,10 @@ const DatePickers = (props) => {
         <Box style={{marginTop: '10px'}}>
             <FormControl fullWidth>
                 {/* Datepicker for Search */}
-                <LocalizationProvider dateAdapter={AdapterDayjs}>
+                <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale={"en-gb"}>
                     <DatePicker
                         label="Date in"
-                        value={props.dateIn}
+                        value={dayjs(props.dateIn)}
                         onChange={props.handleDateInChange}
                         disablePast
                         style={{ width: '160px' }}
@@ -165,10 +167,10 @@ const DatePickers = (props) => {
             </FormControl>
             <FormControl fullWidth style={{marginTop: '10px'}}>
                 {/* Datepicker for Search */}
-                <LocalizationProvider dateAdapter={AdapterDayjs}>
+                <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale={"en-gb"}>
                     <DatePicker
                         label="Date Out"
-                        value={props.dateOut}
+                        value={dayjs(props.dateOut)}
                         onChange={props.handleDateOutChange}
                         disablePast
                         style={{ width: '160px' }} />
@@ -255,8 +257,8 @@ export const AddReservationDialog = (props) => {
 
     const [reservedRooms, setReservedRooms] = useState({});
     const [selectedRoomTypeId, setSelectedRoomTypeId] = useState(1);
-    const [dateIn, setDateIn] = React.useState('');
-    const [dateOut, setDateOut] = React.useState('');
+    const [dateIn, setDateIn] = React.useState();
+    const [dateOut, setDateOut] = React.useState();
     const [availableRooms, setAvailableRooms] = useState([]);
     const [selectedRoom, setSelectedRoom] = useState('');
     const [roomId, setRoomId] = React.useState('');
@@ -282,6 +284,7 @@ export const AddReservationDialog = (props) => {
     // Handle the click event when the 'Add' button in the dialog is clicked
     // TODO: More Frontend Restrictions
     const handleAddRoomClick = () => {
+        
         if (Object.keys(reservedRooms).length === 0) {
             toast.error('Please select a room to add', { duration: 1000 });
             return;
@@ -295,6 +298,7 @@ export const AddReservationDialog = (props) => {
         };
         try {
             props.handleAddRoom(roomWithDates);
+            props.handleClose();
         }
         catch (e) {
             console.log("Duplicate booking entered")
@@ -302,7 +306,7 @@ export const AddReservationDialog = (props) => {
     };
 
     const getAvailableRooms = () => {
-        if (dateIn.length === 0 || dateOut.length === 0) {
+        if (!dateIn || !dateOut) {
             toast.error('Please select check-in and check-out dates', { duration: 1000 });
             setSelectedRoom('')
             return;
@@ -358,8 +362,8 @@ export const AddReservationDialog = (props) => {
 
     const handleClose = () => {
         setSelectedRoom('');
-        setDateIn('');
-        setDateOut('');
+        setDateIn(null);
+        setDateOut(null);
         setAvailableRooms([]);
         setReservedRooms({});
         setSelectedRoomTypeId(1);

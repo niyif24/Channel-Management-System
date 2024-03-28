@@ -35,9 +35,10 @@ app.use(
 
 const testsRoutes = require("./routes/tests");
 const bookingsRoutes = require("./routes/bookings");
-const reservationRoutes = require("./routes/reservations.js");
-const roomRoutes = require("./routes/rooms.js");
+const reservationRoutes = require("./routes/reservations");
+const roomRoutes = require("./routes/rooms");
 const guestsRoutes = require("./routes/guests");
+const dashboardRoutes = require("./routes/dashboard");
 const loginRoutes = require("./routes/login");
 
 app.use("/api/tests", testsRoutes);
@@ -45,6 +46,7 @@ app.use("/api/reservations", reservationRoutes);
 app.use("/api/rooms", roomRoutes);
 app.use("/api/bookings", bookingsRoutes);
 app.use("/api/guests", guestsRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/login", loginRoutes);
 
 // Connect to the database

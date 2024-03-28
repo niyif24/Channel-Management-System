@@ -13,57 +13,38 @@ import {
 } from "recharts";
 import "../../styles/dashboard.css";
 
-const data = [
-  {
-    name: "October",
-    Revenue: 4000,
-    Profit: 2400,
-    amt: 2400,
-  },
-  {
-    name: "November",
-    Revenue: 3000,
-    Profit: 1398,
-    amt: 2210,
-  },
-  {
-    name: "December",
-    Revenue: 9800,
-    Profit: 6000,
-    amt: 2290,
-  },
-  {
-    name: "January",
-    Revenue: 7500,
-    Profit: 3908,
-    amt: 2000,
-  },
-  {
-    name: "February",
-    Revenue: 9500,
-    Profit: 4800,
-    amt: 2181,
-  },
-  {
-    name: "March",
-    Revenue: 5600,
-    Profit: 3800,
-    amt: 2500,
-  },
-];
 
-function BarChartBox() {
+function BarChartBox(props) {
+  let data = props.revenueList;
+
+  if (data.length > 6) {
+    data.splice(0, data.length - 6);
+  }
+
+  if (data.length != 0) {
+    data = data.map((item) => ({
+      name: getMonthName(item.month),
+      revenue: parseFloat(item.revenue),
+      profit: parseFloat(item.revenue) * 0.5, // 50% of revenue
+    }));
+  }
+
+  function getMonthName(monthString) {
+    const [year, month] = monthString.split("-");
+    const date = new Date(parseInt(year), parseInt(month) - 1);
+    return date.toLocaleString("en-US", { month: "long" });
+  }
+
   return (
     <div style={{ height: "100%" }}>
       <div className="barChartContent">
-        <div className="barChartBoxTitle">
+        <div className="statBoxTitle">
           <QueryStatsOutlinedIcon sx={{ color: "#72BBC1" }} />
           <h5
             style={{
               display: "inline",
               margin: "0",
               color: "#07285e",
-              fontSize: "18px",
             }}
           >
             Financial Statistics
@@ -92,12 +73,12 @@ function BarChartBox() {
               <Tooltip />
               <Legend />
               <Bar
-                dataKey="Revenue"
+                dataKey="revenue"
                 fill="#8884d8"
                 activeBar={<Rectangle fill="#c4c2f0" stroke="blue" />}
               />
               <Bar
-                dataKey="Profit"
+                dataKey="profit"
                 fill="#82ca9d"
                 activeBar={<Rectangle fill="#a9d1b8" stroke="green" />}
               />
