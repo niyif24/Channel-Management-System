@@ -3,7 +3,7 @@ import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 
 export function DataTable({ rows, columns }) {
   return (
-    <div style={{ height: "70%", width: "100%"}}>
+    <div style={{ height: "75%", width: "100%"}}>
       <DataGrid
         rows={rows}
         columns={columns}
