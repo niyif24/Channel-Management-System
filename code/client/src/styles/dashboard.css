@@ -2,7 +2,7 @@
     display: grid;
     gap: 15px;
     grid-template-columns: 1fr 1fr 1fr 1fr;
-    grid-auto-rows: minmax(180px, auto);
+    grid-auto-rows: minmax(30%, auto);
 }
 
 .box{
@@ -29,7 +29,7 @@
     grid-row: span 2;
 }
 
-@media screen and (max-width: 780px) {
+@media screen and (max-width: 1080px) {
     .main-grid {
         display: flex;
         flex-direction: column;
@@ -46,9 +46,14 @@
     .statBoxLeft h1 {
         font-size: 24px;
     }
+
+    
+    div.options div.title span {
+        font-size: 16px;
+    }
 }
 
-@media screen and (max-width: 1160px) and (min-width: 780px) {
+@media screen and (max-width: 1370px) and (min-width: 1080px) {
     .main-grid {
         display: grid;
         gap: 15px;
@@ -59,9 +64,14 @@
     .statBoxLeft h1 {
         font-size: 25px;
     }
+
+    
+    div.options div.title span {
+        font-size: 16px;
+    }
 }
 
-@media screen and (max-width: 1470px) and (min-width: 1160px) {
+@media screen and (max-width: 1730px) and (min-width: 1370px) {
     .main-grid {
         display: grid;
         gap: 15px;
@@ -74,8 +84,47 @@
     }
 
     .statBoxTitle h5{
-        font-size: 13px;
+        font-size: 16px;
     }
+
+    
+    div.options div.title span {
+        font-size: 16px;
+    }
+}
+
+@media screen and (min-width: 1882px) {
+    .statBoxTitle h2{
+        font-size: 24px;
+    }
+
+    .statBoxTitle h5{
+        font-size: 20px;
+    }
+
+    .topDealDiv span.name, .topDealDiv span.amount{
+        font-size: 20px; 
+    }
+
+    .topDealDiv span.email {
+        font-size: 16px; 
+    }
+
+    .main-grid {
+        display: grid;
+        gap: 15px;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        grid-auto-rows: minmax(250px, auto);
+    }
+
+    .pieChart{
+        margin-top: 15px;
+    }
+
+    div.options div.title span {
+        font-size: 18px;
+    }
+    
 }
 
 .userDiv{
@@ -140,10 +189,6 @@
     height: 100%;
     display: flex;
     flex-direction: column;
-}
-
-.pieChart{
-    margin-top: -15px;
 }
 
 .options {

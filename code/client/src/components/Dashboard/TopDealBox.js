@@ -3,7 +3,6 @@ import "../../styles/dashboard.css";
 import RequestQuoteOutlinedIcon from "@mui/icons-material/RequestQuoteOutlined";
 
 function TopDealBox(props) {
-
   const { topDealProp } = props;
   return (
     <div className="topDealBox">
@@ -13,7 +12,6 @@ function TopDealBox(props) {
           style={{
             display: "inline",
             margin: "0",
-            fontSize: "20px",
             color: "#07285e",
           }}
         >
@@ -28,7 +26,7 @@ function TopDealBox(props) {
               <div className="userRight">
                 <div className="userTexts">
                   <span className="name">{user.name}</span>
-                  <span className="email" style={{ fontSize: "12px" }}>
+                  <span className="email" >
                     {user.email}
                   </span>
                 </div>

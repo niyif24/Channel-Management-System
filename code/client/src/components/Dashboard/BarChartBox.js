@@ -13,38 +13,6 @@ import {
 } from "recharts";
 import "../../styles/dashboard.css";
 
-// const data = [
-//   {
-//     name: "October",
-//     Revenue: 4000,
-//     Profit: 2400,
-//   },
-//   {
-//     name: "November",
-//     Revenue: 3000,
-//     Profit: 1398,
-//   },
-//   {
-//     name: "December",
-//     Revenue: 9800,
-//     Profit: 6000,
-//   },
-//   {
-//     name: "January",
-//     Revenue: 7500,
-//     Profit: 3908,
-//   },
-//   {
-//     name: "February",
-//     Revenue: 9500,
-//     Profit: 4800,
-//   },
-//   {
-//     name: "March",
-//     Revenue: 5600,
-//     Profit: 3800,
-//   },
-// ];
 
 function BarChartBox(props) {
   let data = props.revenueList;
@@ -70,14 +38,13 @@ function BarChartBox(props) {
   return (
     <div style={{ height: "100%" }}>
       <div className="barChartContent">
-        <div className="barChartBoxTitle">
+        <div className="statBoxTitle">
           <QueryStatsOutlinedIcon sx={{ color: "#72BBC1" }} />
           <h5
             style={{
               display: "inline",
               margin: "0",
               color: "#07285e",
-              fontSize: "18px",
             }}
           >
             Financial Statistics
