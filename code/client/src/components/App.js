@@ -16,17 +16,26 @@ import Login from "./Login";
 import { Toaster } from "react-hot-toast";
 import { useAuth, AuthProvider } from "../auth/AuthProvider.js";
 import { Navigate } from "react-router-dom";
-import 'react-big-schedule/dist/css/style.css';
+import "react-big-schedule/dist/css/style.css";
 
 export const AppRoutes = () => {
   const { isAuthenticated } = useAuth();
+  const { roleSession } = useAuth();
+
+  // Define the default path based on the role
+  let defaultPath = "/";
+  if (roleSession === "manager") {
+    defaultPath = "/dashboard";
+  } else if (roleSession === "receptionist") {
+    defaultPath = "/calendar";
+  }
 
   return (
     <Routes>
       {isAuthenticated ? (
         <>
           <Route path="/" element={<Dashboard />} />
-          <Route path="/login" element={<Navigate to="/dashboard" />} />
+          <Route path="/login" element={<Navigate to={defaultPath} />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/calendar" element={<Calendar />} />
           <Route path="/booking" element={<Booking />} />

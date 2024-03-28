@@ -119,3 +119,22 @@
 .logo{
     margin:50px 0;
 }
+
+@media screen and (max-width: 522px) {
+    .headBarRight {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .sessionMessage {
+        font-size: 15px;
+    }
+
+    .logOutButton {
+        padding: 10px 20px;
+        width: 80%;
+    }
+}
