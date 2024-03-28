@@ -37,6 +37,7 @@ import serverUrl from "../../config/host";
 import { GridColDef } from "@mui/x-data-grid";
 import { format } from "date-fns";
 import toast from "react-hot-toast";
+import {EditReservationDialog} from "./EditReservationDialog";
 
 // NOTES For Implementing save
 // Reservations are stored in reservationInfoTable
@@ -52,14 +53,25 @@ export function EditBooking() {
     navigate("/NewBooking");
   };
 
-  const [open, setOpen] = useState(false);
-  const handleOpenDialog = () => {
-    setOpen(true);
+  const [openAdd, setOpenAdd] = useState(false);
+  const [openEdit, setOpenEdit] = useState(false);
+  const handleOpenAddDialog = () => {
+    setOpenAdd(true);
   };
 
-  const handleCloseDialog = () => {
-    setOpen(false);
+  const handleCloseAddDialog = () => {
+    setOpenAdd(false);
   };
+
+  const handleOpenEditDialog = (reservation) => {
+    setSelectedReservation(reservation);
+    setOpenEdit(true);
+  }
+
+  const handleCloseEditDialog = () => {
+    setOpenEdit(false);
+  }
+
 
   const updateReservationTable = () => {
     // This Data will be used to display the rooms in the table
@@ -75,7 +87,7 @@ export function EditBooking() {
     //     }));
     //     setReservationInfoTable(transformedData);
     //     console.log(reservationInfo);
-    setOpen(false);
+    setOpenAdd(false);
   };
 
   const handleUpdateGuest = (event) => {
@@ -174,7 +186,7 @@ export function EditBooking() {
         const newEndBooking = new Date(row.checkOutDate);
 
         if ((newStartBooking >= startBooking && newStartBooking < endBooking) || (newEndBooking > startBooking && newEndBooking <= endBooking)) {
-          setOpen(false);
+          setOpenAdd(false);
           toast.error("Add Room Unsuccessful - Date Overlap");
           throw new Error("Date overlap in booking");
         }
@@ -192,7 +204,34 @@ export function EditBooking() {
       status: row.status,
     }]);
 
-    setOpen(false);
+    setOpenAdd(false);
+  };
+
+  const handleEditReservation = (newReservation, oldReservation) => {
+    // Update the reservation in the table
+    console.log("Old Reservation: ", oldReservation);
+    console.log("New Reservation: ", newReservation);
+    const updatedReservations = reservationInfoTable.map((item) => {
+      console.log(dayjs(item.checkInDate).format('YYYY-MM-DD') === dayjs(oldReservation.checkInDate).format('YYYY-MM-DD'));
+      if (
+          item.roomId === oldReservation.roomId &&
+          dayjs(item.checkInDate).format('YYYY-MM-DD') === dayjs(oldReservation.checkInDate).format('YYYY-MM-DD') &&
+          dayjs(item.checkOutDate).format('YYYY-MM-DD') === dayjs(oldReservation.checkOutDate).format('YYYY-MM-DD')) {
+        return {
+          ...item,
+          roomId: newReservation.roomId,
+          floor: newReservation.floor,
+          type: newReservation.type,
+          checkInDate: dayjs(newReservation.checkInDate).format('YYYY-MM-DD'),
+          checkOutDate: dayjs(newReservation.checkOutDate).format('YYYY-MM-DD'),
+          price: newReservation.price,
+          status: newReservation.status,
+        };
+      } else {
+        return item;
+      }
+    });
+    setReservationInfoTable(updatedReservations);
   };
 
   const handleRemoveReservation = (row) => {
@@ -246,6 +285,8 @@ export function EditBooking() {
   const handleBack = () => {
     navigate(-1);
   };
+
+  const [selectedReservation, setSelectedReservation] = useState(null); // Add state for selected reservation
 
   let counter = 0;
   return (
@@ -335,7 +376,7 @@ export function EditBooking() {
               </Typography>
               <Button
                 variant="text"
-                onClick={handleOpenDialog}
+                onClick={handleOpenAddDialog}
                 startIcon={<QueueIcon />}
               >
                 Add Reservation
@@ -361,11 +402,11 @@ export function EditBooking() {
                             <TableCell>{reservation.roomId}</TableCell>
                             <TableCell>{reservation.floor}</TableCell>
                             <TableCell>{reservation.type}</TableCell>
-                            <TableCell>{reservation.checkInDate}</TableCell>
-                            <TableCell>{reservation.checkOutDate}</TableCell>
+                            <TableCell>{dayjs(reservation.checkInDate).format('DD/MM/YYYY')}</TableCell>
+                            <TableCell>{dayjs(reservation.checkOutDate).format('DD/MM/YYYY')}</TableCell>
                             <TableCell>{reservation.price}</TableCell>
                             <TableCell>
-                              <IconButton onClick={() => handleOpenDialog(reservation)} color={'primary'} style={{marginRight: '5px'}}>
+                              <IconButton onClick={() => handleOpenEditDialog(reservation)} color={'primary'} style={{marginRight: '5px'}}>
                                 <EditIcon />
                               </IconButton>
                               <IconButton onClick={() => {handleRemoveReservation(reservation)}} color={'primary'}>
@@ -404,10 +445,24 @@ export function EditBooking() {
           </Grid>
         </Grid>
         <AddReservationDialog
-          open={open}
-          handleClose={handleCloseDialog}
+          open={openAdd}
+          handleClose={handleCloseAddDialog}
           handleAddRoom={handleAddReservation}
         />
+        {selectedReservation && (
+            <EditReservationDialog
+                open={openEdit}
+                handleClose={handleCloseEditDialog}
+                handleEditReservation={handleEditReservation}
+                reservationToEdit={{
+                  roomId: selectedReservation.roomId,
+                  checkInDate: dayjs(new Date(selectedReservation.checkInDate)),
+                  checkOutDate: dayjs(new Date(selectedReservation.checkOutDate)),
+                  roomTypeId: selectedReservation.type,
+                  floor: selectedReservation.floor
+                }}
+            />
+        )}
       </div>
     </Layout>
   );
