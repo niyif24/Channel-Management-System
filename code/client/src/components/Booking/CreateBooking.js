@@ -109,7 +109,7 @@ export function CreateBooking() {
         // Validation check to ensure no items are added
         // Check all items in reservations data structure.
         const duplicate = reservations.map((item,index) => {
-            if (item.id === row.roomId && item.floor === row.floor) {
+            if (item.roomId === row.roomId && item.floor === row.floor) {
                 const startBooking = new Date(item.checkInDate);
                 const endBooking = new Date(item.checkOutDate);
                 const newStartBooking = new Date(row.checkInDate);
@@ -125,7 +125,7 @@ export function CreateBooking() {
 
         // This Data will be used to display the rooms in the table
         setReservations(prevData => [...prevData, {
-            id: row.roomId,
+            roomId: row.roomId,
             floor: row.floor,
             type: row.type,
             checkInDate: row.checkInDate,
@@ -158,12 +158,12 @@ export function CreateBooking() {
         const updatedReservations = reservations.map((item) => {
             console.log(dayjs(item.checkInDate).format('YYYY-MM-DD') === dayjs(oldReservation.checkInDate).format('YYYY-MM-DD'));
             if (
-                item.id === oldReservation.roomId &&
+                item.roomId === oldReservation.roomId &&
                 dayjs(item.checkInDate).format('YYYY-MM-DD') === dayjs(oldReservation.checkInDate).format('YYYY-MM-DD') &&
                 dayjs(item.checkOutDate).format('YYYY-MM-DD') === dayjs(oldReservation.checkOutDate).format('YYYY-MM-DD')) {
                 return {
                     ...item,
-                    id: newReservation.roomId,
+                    roomId: newReservation.roomId,
                     floor: newReservation.floor,
                     type: newReservation.type,
                     checkInDate: dayjs(newReservation.checkInDate).format('YYYY-MM-DD'),
@@ -192,10 +192,10 @@ export function CreateBooking() {
 
     const handleRemoveReservation = (row) => {
         // Remove the room from the table
-        setReservations(reservations.filter((room) => room.id !== row.id));
+        setReservations(reservations.filter((room) => !(room.roomId === row.roomId && room.checkInDate === row.checkInDate && room.checkOutDate === row.checkOutDate)));
         setRequestBody(prevState => ({
             ...prevState,
-            rooms: prevState.rooms.filter((room) => room.roomId !== row.id)
+            rooms: prevState.rooms.filter((room) => !(room.roomId === row.roomId && room.checkInDate === row.checkInDate && room.checkOutDate === row.checkOutDate))
         }));
     };
 
@@ -238,12 +238,12 @@ export function CreateBooking() {
             .then((res) => {
                 // if get successful response from api call
                 console.log(res.data);
+                navigate('/booking');
             })
             .catch((err) => {
                 console.log(err);
                 // setMessage("Unable to fetch from backend.");
             });
-        navigate('/booking');
     };
 
     const handleBack = () => {
@@ -271,7 +271,7 @@ export function CreateBooking() {
 
                 {/*TODO: Pass the guest id to this page from the 'Attach Guest' page*/}
                 <Grid container spacing={2} rowSpacing={2}>
-                    <Grid item sm={12} md={4}>
+                    <Grid item md={12} lg={4}>
                         <FormControl fullWidth>
                             <FormControl  style={{marginBottom: '20px'}}>
                                 <InputLabel> Guest Name</InputLabel>
@@ -327,7 +327,7 @@ export function CreateBooking() {
                         </FormControl>
                     </Grid>
 
-                    <Grid item sm={12} md={8} sx={{overflow: 'hidden'}}>
+                    <Grid item md={12} lg={8} sx={{overflow: 'hidden'}}>
                         <div style={{display: 'flex'}}>
                             <Typography style={{marginRight: '10px'}}>
                                 <h3>Reservations</h3>
@@ -417,19 +417,19 @@ const RoomTable = (props) => {
                     <TableBody>
                         {props.reservations.map((reservation, index) => (
                             <TableRow key={index}>
-                                <TableCell>{reservation.id}</TableCell>
+                                <TableCell>{reservation.roomId}</TableCell>
                                 <TableCell>{reservation.floor}</TableCell>
                                 <TableCell>{reservation.type}</TableCell>
                                 <TableCell>{reservation.checkInDate}</TableCell>
                                 <TableCell>{reservation.checkOutDate}</TableCell>
                                 <TableCell>{reservation.price}</TableCell>
                                 <TableCell>
-                                    <Button margin="dense" onClick={() => handleOpenDialog(reservation)} startIcon={<EditIcon />} style={{marginRight: '5px'}}>
-                                        Edit
-                                    </Button>
-                                    <Button margin="dense" onClick={() => props.handleRemoveReservation(reservation)} startIcon={<DeleteIcon/>}>
-                                        Remove
-                                    </Button>
+                                    <IconButton margin="dense" onClick={() => handleOpenDialog(reservation)} color={'primary'} style={{marginRight: '5px'}}>
+                                        <EditIcon />
+                                    </IconButton>
+                                    <IconButton margin="dense" onClick={() => props.handleRemoveReservation(reservation)} color={'primary'} >
+                                        <DeleteIcon/>
+                                    </IconButton>
                                 </TableCell>
                             </TableRow>
                         ))}
@@ -437,7 +437,7 @@ const RoomTable = (props) => {
                 ) : (
                     <TableHead>
                         <Typography>
-                            <p>No room selected.</p>
+                            <div style={{padding: '16px'}}>No room selected.</div>
                         </Typography>
                     </TableHead>
                 )}
@@ -449,7 +449,7 @@ const RoomTable = (props) => {
                     handleClose={handleCloseDialog}
                     handleEditReservation={props.handleEditReservation}
                     reservationToEdit={{
-                        roomId: selectedReservation.id,
+                        roomId: selectedReservation.roomId,
                         checkInDate: dayjs(new Date(selectedReservation.checkInDate)),
                         checkOutDate: dayjs(new Date(selectedReservation.checkOutDate)),
                         roomTypeId: selectedReservation.type,
