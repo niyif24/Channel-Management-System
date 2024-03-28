@@ -71,8 +71,13 @@ export function Layout({ children }) {
           </div>
         </div>
         <div className="headBarRight">
-          <span className="sessionMessage">Hello, {usernameSession} </span>
-          <button onClick={handleLogOut} className="logOutButton">Log Out</button>
+          <span className="sessionMessage">
+            Hello,{" "}
+            <span style={{ fontWeight: "bold" }}>{usernameSession} </span>
+          </span>
+          <button onClick={handleLogOut} className="logOutButton">
+            Log Out
+          </button>
         </div>
       </div>
       <div className="Body">

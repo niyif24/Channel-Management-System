@@ -225,22 +225,22 @@ export function Dashboard() {
             <p>{message} </p>
             <div className="main-grid">
               <div className="box box1">
-                <TopDealBox />
+                <TopDealBox topDealProp={topDeals} />
               </div>
               <div className="box box2">
-                <RevenueStatBox />
+                <RevenueStatBox month={month} revenueList={revenueList} />
               </div>
               <div className="box box3">
-                <OccupancyStatBox />
+                <OccupancyStatBox month={month} occupancyList={occupancyList} />
               </div>
               <div className="box box4">
-                <BookingStatBox />
+                <BookingStatBox month={month} numBookingList={numBookingList} />
               </div>
               <div className="box box5">
-                <BarChartBox />
+                <BarChartBox revenueList={revenueList} />
               </div>
               <div className="box box6">
-                <PieChartBox />
+                <PieChartBox revenueSource={revenueSource} />
               </div>
             </div>
           </div>
