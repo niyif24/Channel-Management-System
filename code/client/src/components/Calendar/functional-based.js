@@ -56,12 +56,22 @@ function CalendarScheduler() {
         const fetchData = async () => {
             try {
                 const roomRes = await axios.get(serverUrl + "/api/rooms");
+                const roomTypeRes = await axios.get(serverUrl + "/api/rooms/roomtype");
                 const reservationRes = await axios.get(serverUrl + "/api/reservations/");
+
+                const fetchedRoomTypes = roomTypeRes.data && Array.isArray(roomRes.data) ? roomTypeRes.data.map(roomType => ({
+                    id: `t${roomType.room_type_id}`,
+                    name: roomType.room_type_name,
+                    groupOnly: true,
+                })) : [];
 
                 const fetchedRooms = roomRes.data && Array.isArray(roomRes.data) ? roomRes.data.map(room => ({
                     id: room.room_id,
-                    name: 'Room ' + room.room_id + ' Type ' + room.room_type_id,
+                    name: `Room ${room.room_id}`,
+                    parentId: `t${room.room_type_id}`,
                 })) : [];
+
+                const fetchedResources = [...fetchedRoomTypes, ...fetchedRooms];
 
                 const fetchedReservations = reservationRes.data && Array.isArray(reservationRes.data) ? reservationRes.data.map(reservation => ({
                     id: reservation.reservation_id,
@@ -73,10 +83,10 @@ function CalendarScheduler() {
                     bgColor: getStatusColor(reservation.reservation_status),
                 })) : [];
 
-                setRooms(fetchedRooms);
+                setRooms(fetchedResources);
                 setReservations(fetchedReservations);
 
-                if (fetchedRooms.length && fetchedReservations.length) {
+                if (fetchedResources.length && fetchedReservations.length) {
                     const newSchedulerData = new SchedulerData(dayjs(new Date()), ViewType.Month, false, false, {
                         besidesWidth: window.innerWidth <= 1600 ? 100 : 350,
                         dayMaxEvents: 2,
@@ -86,7 +96,7 @@ function CalendarScheduler() {
                         yearMaxEvents: 4,
                     });
 
-                    newSchedulerData.setResources(fetchedRooms);
+                    newSchedulerData.setResources(fetchedResources);
                     newSchedulerData.setEvents(fetchedReservations);
                     setSchedulerData(newSchedulerData);
                     dispatch({ type: 'INITIALIZE', payload: newSchedulerData });
