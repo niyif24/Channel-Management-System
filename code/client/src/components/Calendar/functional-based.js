@@ -1,5 +1,5 @@
 import { useEffect, useReducer, useState } from 'react';
-import { Scheduler, SchedulerData, ViewType, AddMorePopover, DemoData, wrapperFun } from 'react-big-schedule';
+import { Scheduler, SchedulerData, ViewType, AddMorePopover, wrapperFun } from 'react-big-schedule';
 import dayjs from "dayjs";
 import axios from "axios";
 import serverUrl from "../../config/host";
@@ -40,13 +40,13 @@ function CalendarScheduler() {
     const getStatusColor = (status) => {
         switch (status) {
             case 'pending':
-                return '#74b5fa'; // Light blue for pending
+                return '#3875f6'; // Light blue for pending
             case 'paid':
-                return '#4CAF50'; // Green for paid
+                return '#efda36'; // Yellow for paid
             case 'checked-in':
-                return '#ecda3b'; // Yellow for checked-in
+                return '#EF3434'; // Red for checked-in
             case 'checked-out':
-                return '#EF3434'; // Red for checked-out
+                return '#4CAF50'; // Green for checked-out
             default:
                 return '#757575'; // Default color for unknown status
         }
@@ -59,16 +59,18 @@ function CalendarScheduler() {
                 const roomTypeRes = await axios.get(serverUrl + "/api/rooms/roomtype");
                 const reservationRes = await axios.get(serverUrl + "/api/reservations/");
 
-                const fetchedRoomTypes = roomTypeRes.data && Array.isArray(roomRes.data) ? roomTypeRes.data.map(roomType => ({
-                    id: `t${roomType.room_type_id}`,
-                    name: roomType.room_type_name,
-                    groupOnly: true,
-                })) : [];
-
                 const fetchedRooms = roomRes.data && Array.isArray(roomRes.data) ? roomRes.data.map(room => ({
                     id: room.room_id,
                     name: `Room ${room.room_id}`,
                     parentId: `t${room.room_type_id}`,
+                })) : [];
+
+                const fetchedRoomTypes = roomTypeRes.data && Array.isArray(roomTypeRes.data) ? roomTypeRes.data.filter(roomType =>
+                    fetchedRooms.some(room => room.parentId === `t${roomType.room_type_id}`) // Check if there's at least one room of this type
+                ).map(roomType => ({
+                    id: `t${roomType.room_type_id}`,
+                    name: roomType.room_type_name,
+                    groupOnly: true,
                 })) : [];
 
                 const fetchedResources = [...fetchedRoomTypes, ...fetchedRooms];
@@ -94,6 +96,11 @@ function CalendarScheduler() {
                         monthMaxEvents: 4,
                         quarterMaxEvents: 4,
                         yearMaxEvents: 4,
+                        monthCellWidth: 150,
+                        nonWorkingTimeHeadColor: `black`,
+                        nonWorkingTimeHeadBgColor: `#f7f8fe`,
+                        nonWorkingTimeBodyBgColor: `#f7f8fe`,
+                        views: [],
                     });
 
                     newSchedulerData.setResources(fetchedResources);
