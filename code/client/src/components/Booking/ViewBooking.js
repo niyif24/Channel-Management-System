@@ -12,9 +12,9 @@ import {
     InputLabel,
     MenuItem,
     OutlinedInput,
-    Select,
+    Select, Table, TableCell, TableRow, TableBody, TableContainer, TableHead,
     TextField,
-    Typography
+    Typography, Paper
 } from "@mui/material";
 import {LocalizationProvider} from '@mui/x-date-pickers';
 import {AdapterDayjs} from '@mui/x-date-pickers/AdapterDayjs'
@@ -23,8 +23,8 @@ import EditIcon from '@mui/icons-material/Edit';
 import ArrowBackIcon from '@mui/icons-material/ArrowBackIosRounded';
 import axios from 'axios';
 import serverUrl from '../../config/host';
-import {DataTable} from "../DataTable";
 import {format} from 'date-fns';
+import {TotalPrice} from "./CreateBooking";
 
 export function ViewBooking() {
     const navigate = useNavigate();
@@ -62,11 +62,11 @@ export function ViewBooking() {
                 }));
                 const transformedData = returnData.data.reservations.map(booking => ({
                     id: booking.reservation_id,
-                    room_id: booking.room_id,
+                    roomId: booking.room_id,
                     floor: booking.room_floor,
                     type: booking.room_type,
-                    checkInDate: format(new Date(booking.checkin_date), 'dd-MM-yyyy'),
-                    checkOutDate: format(new Date(booking.checkout_date), 'dd-MM-yyyy'),
+                    checkInDate: booking.checkin_date,
+                    checkOutDate: booking.checkout_date,
                     price: booking.price,
                     status: booking.reservation_status,
                 }));
@@ -109,7 +109,7 @@ export function ViewBooking() {
 
 
                 <Grid container spacing={2} rowSpacing={2}>
-                    <Grid item xs={4}>
+                    <Grid item xs="12" lg="4">
                     <FormControl fullWidth>
                             <FormControl style={{ marginBottom: '20px', marginTop: '20px' }}>
                             <LocalizationProvider dateAdapter={AdapterDayjs}>
@@ -144,7 +144,7 @@ export function ViewBooking() {
                                     <MenuItem value={"Loading"}>Loading</MenuItem>
                                 </Select>
                         </FormControl>
-                            <FormControl fullWidth style={{ marginBottom: '20px' }}>
+                            <FormControl fullWidth>
                                 <TextField
                                     id="outlined-multiline-static"
                                     label="Notes"
@@ -159,32 +159,47 @@ export function ViewBooking() {
                             </FormControl>
                     </FormControl>
                     </Grid>
-                    <Grid item xs="8">
+                    <Grid item xs="12" lg="8">
                         <div style={{ display: 'flex' }}>
                             <Typography style={{ marginRight: '10px' }}>
                                 <h3>Reservations</h3>
                             </Typography>
                         </div>
-                        <DataTable
-                            rows={reservationInfoTable}
-                            columns={dataColumns}
-                            getRowId={(row) => row.id}
-                        />
-                        <FormControl fullWidth>
-                            <FormControl fullWidth>
-                                <TextField
-                                    id="outlined-read-only-input"
-                                    label="Total Price"
-                                    value={currentBookingInfo.total_price}
-                                    InputProps={{
-                                        readOnly: true,
-                                        startAdornment: <InputAdornment position="start">£</InputAdornment>,
-                                    }}
-                                    variant="standard"
-                                    margin="dense"
-                                />
-                            </FormControl>
-                        </FormControl>
+                        <TableContainer component={Paper}>
+                            <Table>
+                                <TableHead>
+                                    <TableRow>
+                                        <TableCell>RoomId</TableCell>
+                                        <TableCell>Floor</TableCell>
+                                        <TableCell>Type</TableCell>
+                                        <TableCell>Checkin Date</TableCell>
+                                        <TableCell>Checkout Date</TableCell>
+                                        <TableCell>Price Per Night</TableCell>
+                                    </TableRow>
+                                </TableHead>
+                                <TableBody>
+                                    {reservationInfoTable.length > 0 ? (
+                                        reservationInfoTable.map((reservation, index) => (
+                                            <TableRow key={index}>
+                                                <TableCell>{reservation.roomId}</TableCell>
+                                                <TableCell>{reservation.floor}</TableCell>
+                                                <TableCell>{reservation.type}</TableCell>
+                                                <TableCell>{dayjs(reservation.checkInDate).format('DD/MM/YYYY')}</TableCell>
+                                                <TableCell>{dayjs(reservation.checkOutDate).format('DD/MM/YYYY')}</TableCell>
+                                                <TableCell>{reservation.price}</TableCell>
+                                            </TableRow>
+                                        ))
+                                    ) : (
+                                        <TableRow>
+                                            <TableCell colSpan={7} style={{ textAlign: 'center' }}>
+                                                <Typography>No room selected.</Typography>
+                                            </TableCell>
+                                        </TableRow>
+                                    )}
+                                </TableBody>
+                            </Table>
+                        </TableContainer>
+                        <TotalPrice reservations={reservationInfoTable}/>
                     </Grid>
                 </Grid>
             </div>

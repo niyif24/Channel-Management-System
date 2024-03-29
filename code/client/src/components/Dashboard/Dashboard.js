@@ -183,7 +183,8 @@ export function Dashboard() {
             Dashboard
           </Typography>
           <Box sx={{ minWidth: 120, width: isSmallScreen ? "180px" : "240px" }}>
-            <InputLabel style={{ fontSize: isSmallScreen ? "16px" : "18px" }}>
+            <FormControl>
+            <InputLabel style={{ fontSize: isSmallScreen ? "14px" : "16px" }}>
               Month
             </InputLabel>
             <Select
@@ -195,7 +196,7 @@ export function Dashboard() {
               onChange={handleChange}
               style={{
                 width: isSmallScreen ? "180px" : "240px",
-                fontSize: isSmallScreen ? "12px" : "16px",
+                fontSize: isSmallScreen ? "14px" : "16px",
               }}
               renderValue={(value) => {
                 const selectedOption = monthsList.find(
@@ -216,6 +217,7 @@ export function Dashboard() {
                 </MenuItem>
               ))}
             </Select>
+            </FormControl>
           </Box>
         </div>
         <p>{message} </p>

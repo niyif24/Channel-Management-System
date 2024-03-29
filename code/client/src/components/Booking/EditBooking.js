@@ -38,6 +38,7 @@ import { GridColDef } from "@mui/x-data-grid";
 import { format } from "date-fns";
 import toast from "react-hot-toast";
 import {EditReservationDialog} from "./EditReservationDialog";
+import {TotalPrice} from "./CreateBooking";
 
 // NOTES For Implementing save
 // Reservations are stored in reservationInfoTable
@@ -197,7 +198,8 @@ export function EditBooking() {
     setReservationInfoTable(prevData => [...prevData, {
       roomId: row.roomId,
       floor: row.floor,
-      type: row.type,
+      type: row.typeName,
+      typeId: row.type,
       checkInDate: row.checkInDate,
       checkOutDate: row.checkOutDate,
       price: row.price,
@@ -221,7 +223,7 @@ export function EditBooking() {
           ...item,
           roomId: newReservation.roomId,
           floor: newReservation.floor,
-          type: newReservation.type,
+          type: newReservation.typeName,
           checkInDate: dayjs(newReservation.checkInDate).format('YYYY-MM-DD'),
           checkOutDate: dayjs(newReservation.checkOutDate).format('YYYY-MM-DD'),
           price: newReservation.price,
@@ -270,6 +272,7 @@ export function EditBooking() {
           roomId: booking.room_id,
           floor: booking.room_floor,
           type: booking.room_type,
+          typeId: booking.room_type_id,
           checkInDate: format(new Date(booking.checkin_date), "yyyy-MM-dd"),
           checkOutDate: format(new Date(booking.checkout_date), "yyyy-MM-dd"),
           price: booking.price,
@@ -321,7 +324,7 @@ export function EditBooking() {
         </Typography>
         {/*TODO: Pass the guest id to this page from the 'Attach Guest' page*/}
         <Grid container spacing={2} rowSpacing={2}>
-          <Grid item md={12} lg={4}>
+          <Grid item xs={12} lg={4}>
             <FormControl fullWidth>
               <FormControl style={{ marginBottom: "20px", marginTop: "20px" }}>
                 <LocalizationProvider dateAdapter={AdapterDayjs}>
@@ -356,7 +359,7 @@ export function EditBooking() {
                   <MenuItem value={"Loading"}>Loading</MenuItem>
                 </Select>
               </FormControl>
-              <FormControl fullWidth style={{ marginBottom: "20px" }}>
+              <FormControl fullWidth>
                 <TextField
                   id="outlined-multiline-static"
                   label="Notes"
@@ -369,7 +372,7 @@ export function EditBooking() {
               </FormControl>
             </FormControl>
           </Grid>
-          <Grid item md={12} lg={8}>
+          <Grid item xs={12} lg={8}>
             <div style={{ display: "flex" }}>
               <Typography style={{ marginRight: "10px" }}>
                 <h3>Reservations</h3>
@@ -425,23 +428,7 @@ export function EditBooking() {
                 </TableBody>
               </Table>
             </TableContainer>
-            <FormControl fullWidth>
-              <FormControl fullWidth>
-                <TextField
-                  id="outlined-read-only-input"
-                  label="Total Price"
-                  value={currentBookingInfo.total_price}
-                  InputProps={{
-                    readOnly: true,
-                    startAdornment: (
-                      <InputAdornment position="start">£</InputAdornment>
-                    ),
-                  }}
-                  variant="standard"
-                  margin="dense"
-                />
-              </FormControl>
-            </FormControl>
+            <TotalPrice reservations={reservationInfoTable}/>
           </Grid>
         </Grid>
         <AddReservationDialog
@@ -458,7 +445,7 @@ export function EditBooking() {
                   roomId: selectedReservation.roomId,
                   checkInDate: dayjs(new Date(selectedReservation.checkInDate)),
                   checkOutDate: dayjs(new Date(selectedReservation.checkOutDate)),
-                  roomTypeId: selectedReservation.type,
+                  roomTypeId: selectedReservation.typeId,
                   floor: selectedReservation.floor
                 }}
             />
