@@ -79,6 +79,7 @@ const FloorSelect = (props) => {
                 <MenuItem value={"1"}>1</MenuItem>
                 <MenuItem value={"2"}>2</MenuItem>
                 <MenuItem value={"3"}>3</MenuItem>
+                <MenuItem value={"4"}>4</MenuItem>
             </Select>
         </FormControl>
     );
@@ -330,6 +331,7 @@ export const EditReservationDialog = (props) => {
                     let transformedData = res.data.map(row => ({
                         roomId: row.room_id,
                         type: row.room_type_id,
+                        typeName: row.room_type_name,
                         price: row.price_per_night,
                         status: row.room_status,
                         floor: row.floor,

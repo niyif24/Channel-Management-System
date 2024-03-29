@@ -10,6 +10,7 @@ import {
     InputLabel,
     MenuItem,
     OutlinedInput,
+    Paper,
     Select,
     Table,
     TableBody,
@@ -128,6 +129,7 @@ export function CreateBooking() {
             roomId: row.roomId,
             floor: row.floor,
             type: row.type,
+            typeName: row.typeName,
             checkInDate: row.checkInDate,
             checkOutDate: row.checkOutDate,
             price: row.price,
@@ -166,6 +168,7 @@ export function CreateBooking() {
                     roomId: newReservation.roomId,
                     floor: newReservation.floor,
                     type: newReservation.type,
+                    typeName: newReservation.typeName,
                     checkInDate: dayjs(newReservation.checkInDate).format('YYYY-MM-DD'),
                     checkOutDate: dayjs(newReservation.checkOutDate).format('YYYY-MM-DD'),
                     price: newReservation.price,
@@ -271,7 +274,7 @@ export function CreateBooking() {
 
                 {/*TODO: Pass the guest id to this page from the 'Attach Guest' page*/}
                 <Grid container spacing={2} rowSpacing={2}>
-                    <Grid item md={12} lg={4}>
+                    <Grid item xs={12} lg={4}>
                         <FormControl fullWidth>
                             <FormControl  style={{marginBottom: '20px'}}>
                                 <InputLabel> Guest Name</InputLabel>
@@ -313,7 +316,7 @@ export function CreateBooking() {
                                     <MenuItem value={"Reception"}>Reception</MenuItem>
                                 </Select>
                             </FormControl>
-                            <FormControl fullWidth style={{marginBottom: '20px'}}>
+                            <FormControl fullWidth>
                                 <TextField
                                     id="outlined-multiline-static"
                                     label="Notes"
@@ -327,7 +330,7 @@ export function CreateBooking() {
                         </FormControl>
                     </Grid>
 
-                    <Grid item md={12} lg={8} sx={{overflow: 'hidden'}}>
+                    <Grid item xs={12} lg={8} sx={{overflow: 'hidden'}}>
                         <div style={{display: 'flex'}}>
                             <Typography style={{marginRight: '10px'}}>
                                 <h3>Reservations</h3>
@@ -349,28 +352,22 @@ export function CreateBooking() {
     );
 }
 
-const TotalPrice = (props) => {
+export const TotalPrice = (props) => {
     // Calculate total price based on room data and the number of days booked for each room
     const totalPrice = props.reservations.reduce((sum, room) => {
         const checkInDate = dayjs(room.checkInDate);
         const checkOutDate = dayjs(room.checkOutDate);
         const duration = checkOutDate.diff(checkInDate, 'day');
-
-        console.log("Calculating Total Price...\n" +
-            "checkInDate: " + checkInDate.format('YYYY-MM-DD') + "\n" +
-            "checkOutDate: " + checkOutDate.format('YYYY-MM-DD') + "\n" +
-            "room.price: " + room.price + "\n" +
-            "duration: " + duration + "\n" +
-            "(prev) sum: " + sum);
-
         return sum + (room.price * duration);
     }, 0);
 
     return (
         <FormControl fullWidth>
+            <Typography>
+                <h3> Total Price </h3>
+            </Typography>
             <TextField
                 id="outlined-read-only-input"
-                label="Total Price"
                 value={totalPrice}
                 InputProps={{
                     readOnly: true,
@@ -399,7 +396,7 @@ const RoomTable = (props) => {
     };
 
     return (
-        <TableContainer>
+        <TableContainer component={Paper}>
             <Table>
                 <TableHead>
                     <TableRow>
@@ -419,7 +416,7 @@ const RoomTable = (props) => {
                             <TableRow key={index}>
                                 <TableCell>{reservation.roomId}</TableCell>
                                 <TableCell>{reservation.floor}</TableCell>
-                                <TableCell>{reservation.type}</TableCell>
+                                <TableCell>{reservation.typeName}</TableCell>
                                 <TableCell>{reservation.checkInDate}</TableCell>
                                 <TableCell>{reservation.checkOutDate}</TableCell>
                                 <TableCell>{reservation.price}</TableCell>
