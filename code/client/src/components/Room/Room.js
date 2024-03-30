@@ -2,8 +2,8 @@ import { Layout } from "../Layout";
 
 import React, { useEffect, useState } from "react";
 import Select from "@mui/material/Select";
-import { DataGrid, GridColDef, GridValueGetterParams } from "@mui/x-data-grid";
-import { Button, Typography } from "@mui/material";
+import {DataGrid, GridColDef, GridRowParams, GridValueGetterParams} from "@mui/x-data-grid";
+import {Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, Typography} from "@mui/material";
 import { useNavigate } from "react-router-dom";
 
 import { CreateRoom } from "./CreateRoom";
@@ -11,6 +11,8 @@ import { ViewRoom } from "./ViewRoom";
 import axios from "axios";
 import serverUrl from "../../config/host";
 import { format } from "date-fns";
+import EditIcon from "@mui/icons-material/Edit";
+import DeleteIcon from "@mui/icons-material/Delete";
 
 export function Dropdown({ children }) {
   const [value, setValue] = useState("");
@@ -50,6 +52,7 @@ export function Room() {
   };
   const [fetchedData, setFetchedData] = useState([]);
   const [roomTypeInfo, setRoomTypeInfo] = useState([]);
+  const [deleteId, setDeleteId] = useState(-1);
 
   const getRoomType = () => {
     console.log("Fetching room type ...");
@@ -95,25 +98,13 @@ export function Room() {
         console.log(err);
       });
   };
-  const updateRoomType = () => {
-    const setRoomTypeValue = fetchedData.map((room) => ({
-      id: room.id,
-      room_status: room.room_status,
-      floor: room.floor,
-      ppn: room.ppn,
-      room_type: roomTypeInfo.map((roomType) => {
-        if (roomType.id == room.id) {
-          return roomType.room_type;
-        }
-      }),
-    }));
-    setFetchedData(setRoomTypeValue);
-  };
 
   const handleEvent = (selectionModel) => {
     console.log(selectionModel);
     handleNavigation("ViewRoom");
   };
+
+  const [open, setOpenPopup] = useState(false);
 
   const columns: GridColDef[] = [
     { field: "id", headerName: "Room ID", width: 200 },
@@ -121,17 +112,68 @@ export function Room() {
     { field: "floor", headerName: "Floor", width: 200 },
     { field: "room_status", headerName: "Status", width: 200 },
     { field: "ppn", headerName: "Price per night", width: 200 },
+    {
+      field: "actions",
+      type: "actions",
+      headerName: "Actions",
+      width: 200,
+      getActions: (params: GridRowParams) => [
+        <IconButton
+            variant="text"
+            color="primary"
+            onClick={() => {
+              navigate("");
+            }}
+            style={{ marginRight: "5px" }}
+        >
+          <EditIcon />
+        </IconButton>,
+        <IconButton
+            variant="text"
+            color="primary"
+            onClick={() => {
+              setOpenPopup(true);
+              setDeleteId(params.id);
+            }}
+        >
+          <DeleteIcon />
+        </IconButton>,
+      ],
+    },
   ];
 
   useEffect(() => {
     getRoomType();
     getTableData();
-    updateRoomType();
   }, []);
+  const deleteValue = () => {
+    console.log("Deleting booking");
+    console.log(deleteId);
+    axios
+        .delete(serverUrl + "/api/rooms/delete/" + deleteId)
+        .then((r) => getTableData())
+  .catch((err) => {
+      console.log(err);
+    });
+    setOpenPopup(false);
+  };
 
+  const closePopup = () => {
+    setOpenPopup(false);
+  };
   return (
     <Layout>
       <div className="section-body-container content">
+        <Dialog open={open}>
+          <DialogTitle>{"Confirm deletion of record"}</DialogTitle>
+          <DialogContent>
+            Are you sure you want to permanently delete this Room?{" "}
+          </DialogContent>
+          <DialogActions>
+            <Button onClick={deleteValue}> Yes </Button>
+            <Button onClick={closePopup}> No </Button>
+          </DialogActions>
+        </Dialog>
         {/*<div className="title">*/}
         <Typography
           variant="h4"
@@ -150,12 +192,9 @@ export function Room() {
             },
           }}
           pageSizeOptions={[5, 10]}
-          checkboxSelection
-          onRowSelectionModelChange={handleEvent}
+          //onRowSelectionModelChange={}
         />
         <div>
-          <Button> Remove Room </Button>
-          <Button> Edit Room </Button>
           <Button onClick={() => handleNavigation("CreateRoom")}>
             {" "}
             Create Room{" "}
