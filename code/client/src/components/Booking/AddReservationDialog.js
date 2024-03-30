@@ -80,6 +80,7 @@ const FloorSelect = (props) => {
                 <MenuItem value={"1"}>1</MenuItem>
                 <MenuItem value={"2"}>2</MenuItem>
                 <MenuItem value={"3"}>3</MenuItem>
+                <MenuItem value={"4"}>4</MenuItem>
             </Select>
         </FormControl>
     );
@@ -257,8 +258,8 @@ export const AddReservationDialog = (props) => {
 
     const [reservedRooms, setReservedRooms] = useState({});
     const [selectedRoomTypeId, setSelectedRoomTypeId] = useState(1);
-    const [dateIn, setDateIn] = React.useState();
-    const [dateOut, setDateOut] = React.useState();
+    const [dateIn, setDateIn] = React.useState(dayjs(new Date()));
+    const [dateOut, setDateOut] = React.useState(dayjs(new Date()).add(1, 'day'));
     const [availableRooms, setAvailableRooms] = useState([]);
     const [selectedRoom, setSelectedRoom] = useState('');
     const [roomId, setRoomId] = React.useState('');
@@ -284,7 +285,7 @@ export const AddReservationDialog = (props) => {
     // Handle the click event when the 'Add' button in the dialog is clicked
     // TODO: More Frontend Restrictions
     const handleAddRoomClick = () => {
-        
+
         if (Object.keys(reservedRooms).length === 0) {
             toast.error('Please select a room to add', { duration: 1000 });
             return;
@@ -325,8 +326,8 @@ export const AddReservationDialog = (props) => {
         axios
             .post(serverUrl + "/api/bookings/filterRooms", {
                 roomTypeID: selectedRoomTypeId,
-                dateIn: dateIn.format('YYYY-MM-DD'),
-                dateOut: dateOut.format('YYYY-MM-DD'),
+                dateIn: dayjs(dateIn).format('YYYY-MM-DD'),
+                dateOut: dayjs(dateOut).format('YYYY-MM-DD'),
             })
             .then((res) => {
                 if (res.data && Array.isArray(res.data)) {
@@ -334,6 +335,7 @@ export const AddReservationDialog = (props) => {
                     let transformedData = res.data.map(row => ({
                         roomId: row.room_id,
                         type: row.room_type_id,
+                        typeName: row.room_type_name,
                         price: row.price_per_night,
                         status: row.room_status,
                         floor: row.floor,
@@ -362,8 +364,8 @@ export const AddReservationDialog = (props) => {
 
     const handleClose = () => {
         setSelectedRoom('');
-        setDateIn(null);
-        setDateOut(null);
+        setDateIn(dayjs(new Date()));
+        setDateOut(dayjs(new Date()).add(1, 'day'));
         setAvailableRooms([]);
         setReservedRooms({});
         setSelectedRoomTypeId(1);

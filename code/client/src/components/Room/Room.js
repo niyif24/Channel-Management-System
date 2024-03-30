@@ -1,6 +1,6 @@
 import {Layout} from "../Layout";
 
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import Select from '@mui/material/Select';
 import {DataGrid, GridColDef, GridValueGetterParams} from '@mui/x-data-grid';
 import {Button, Typography} from "@mui/material";
@@ -8,6 +8,9 @@ import {useNavigate} from "react-router-dom";
 
 import {CreateRoom} from "./CreateRoom";
 import {ViewRoom} from "./ViewRoom";
+import axios from "axios";
+import serverUrl from "../../config/host";
+import {format} from "date-fns";
 
 
 
@@ -45,13 +48,75 @@ export function Dropdown({children}) {
     // },
 
 
-
 export function Room() {
     const navigate = useNavigate();
 
     const handleNavigation = (param) => {
         navigate(`/Room/${param}`);
+    };
+    const [fetchedData, setFetchedData] = useState([]);
+    const [roomTypeInfo, setRoomTypeInfo] = useState([]);
+
+    const getRoomType = () => {
+        console.log("Fetching room type ...");
+        axios
+            .get(serverUrl + "/api/rooms/roomtype")
+            .then((restype) => {
+                if (restype.data && Array.isArray(restype.data)) {
+                    const transformedDataRooms = restype.data.map((room) => ({
+                        id: room.room_type_id, // Add an 'id' property based on 'booking_id'\
+                        room_type: room.room_type_name,
+                    }));
+                    setRoomTypeInfo(transformedDataRooms);
+                } else {
+                    console.error("Unexpected response structure:", restype.data);
+                    setRoomTypeInfo([]);
+                }
+            })
+            .catch((err) => {
+                console.log(err);
+            });
+    }
+
+    const getTableData = () => {
+        console.log("Fetching rooms ...");
+        axios
+            .get(serverUrl + "/api/rooms")
+            .then((res) => {
+                if (res.data && Array.isArray(res.data)) {
+                    const transformedData = res.data.map((room) => ({
+                        id: room.room_id,
+                        room_status: room.room_status,
+                        floor: room.floor,
+                        ppn: room.price_per_night,
+                        room_type: 'Loading ...'
+                    }));
+                    setFetchedData(transformedData);
+                } else {
+                    console.error("Unexpected response structure:", res.data);
+                    setFetchedData([]);
+                }
+            })
+            .catch((err) => {
+                console.log(err);
+            });
+
+    };
+    const updateRoomType = () => {
+        const setRoomTypeValue = fetchedData.map((room) => ({
+            id: room.id,
+            room_status: room.room_status,
+            floor: room.floor,
+            ppn: room.ppn,
+            room_type: roomTypeInfo.map((roomType) => {
+                if (roomType.id == room.id) {
+                    return roomType.room_type;
+                }
+            }),
+        }))
+    setFetchedData(setRoomTypeValue);
 };
+
 
     const handleEvent = (selectionModel) => {
         console.log(selectionModel);
@@ -59,18 +124,18 @@ export function Room() {
         };
 
     const columns: GridColDef[] = [
-        { field: 'room', headerName: 'Room', width: 200 },
+        { field: 'id', headerName: 'Room ID', width: 200 },
+        {field : 'room_type', headerName: 'Room Type', width: 200},
         { field: 'floor', headerName: 'Floor', width: 200 },
-        { field: 'status', headerName: 'Status', width: 200 },
-        { field: 'type', headerName: 'Type', width: 200 },
-        { field: 'channel', headerName: 'Channel', width: 200 },
+        { field: 'room_status', headerName: 'Status', width: 200 },
+        {field : 'ppn', headerName :'Price per night' , width : 200},
     ];
-    const rows = [
-        { id: 1, room: '1A', floor: '1', status: 'Available', type: 'Single', channel: 'Booking.com'},
-        { id: 2, room: '2B', floor: '2', status: 'Available', type: 'Double', channel: 'Airbnb'},
-        { id: 3, room: '3A', floor: '3', status: 'Available', type: 'Double', channel: 'Airbnb'},
-        { id: 4, room: '3C', floor: '3', status: 'Available', type: 'Double', channel: 'Airbnb'},
-    ];
+
+    useEffect(() =>{
+        getRoomType();
+        getTableData();
+        updateRoomType();
+    },[]);
 
     return (
         <Layout>
@@ -81,7 +146,7 @@ export function Room() {
                     </Typography>
                 {/*</div>*/}
                 <DataGrid
-                    rows={rows}
+                    rows={fetchedData}
                     columns={columns}
                     initialState={{
                         pagination: {
