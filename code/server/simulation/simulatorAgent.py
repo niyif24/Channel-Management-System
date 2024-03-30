@@ -1,67 +1,65 @@
 import requests
+import random
+import time
 
-def count_rows_in_json(endpoint_url):
+SERVER = 'http://localhost:8080/api'
+USER_API = 'https://api.api-ninjas.com/v1/randomuser'
+CHANNELS = ['Shopify', 'Booking.com', 'AirBnB']
 
-    url = endpoint_url
-    
-    try:
-        response = requests.get(url)
-        response.raise_for_status()  # Raise an exception for HTTP errors (status codes >= 400)
-        
-        # Parse JSON response
-        json_data = response.json()
-        
-        # Check if JSON data is list or array
-        if isinstance(json_data, list):
-            num_rows = len(json_data)
-            total_rooms = num_rows
-            return total_rooms
+
+# returns the available room Ids for a specific room type on a specific date
+def get_available_rooms(room_type_id, date):
+    endpoint = f"{SERVER}/bookings/availableRooms/{room_type_id}/{date}"
+    response = requests.get(endpoint)
+    if response.status_code == 200:
+        data = response.json()
+        return data['roomsIds']
+    else:
+        print(f"Failed to fetch available rooms. Status code: {response.status_code}")
+        return None
+
+
+# creates guest record in database for booking
+def create_guest():
+    # Making call to an API to generate random customer data
+    guest_data_api = requests.get(USER_API, headers={'X-Api-Key': 't9qbe2dlDpB9I2jaoButXA==aetGhAx7hTfWh6av'}).json()
+    endpoint = f"{SERVER}/guests/create"
+    guest_data = {
+        'first_name': guest_data_api['name'].split(" ")[0],
+        'last_name': guest_data_api['name'].split(" ")[1],
+        'email_address': guest_data_api['email'],
+        'phone_number': "+44" + ''.join(str(random.randint(0, 9)) for _ in range(11)),
+        'notes': "Random Notes"
+    }
+
+    # Posting data to endpoint to be stored in database
+    response = requests.post(endpoint, json=guest_data)
+    if response.status_code == 200:
+        data = response.json()
+        return [data['details']['guest_id'], data['details']['notes']]
+    else:
+        print(f"Failed to create guest. Status code: {response.status_code}")
+        return None
+
+
+# creates a booking if rooms are available and performs POST reqeust to API endpoint
+def create_booking(room_type_id, date):
+    available_rooms = get_available_rooms(room_type_id, date)
+    if available_rooms is not None and len(available_rooms) > 0:
+        # If rooms are available we create the guest
+        guest_data = create_guest()
+        booking_data = {
+            "rooms": [],
+            "channel": CHANNELS[random.randint(0, len(CHANNELS) - 1)],
+            "guestId": guest_data[0],
+            "notes": guest_data[1]
+        }
+        endpoint = f"{SERVER}/bookings/processBooking"
+        # Making API call for booking to be entered into the database
+        response = requests.post(endpoint, json=booking_data)
+        if response.status_code == 200:
+            print(f"Booking created successfully for guest id: {booking_data['guestId']}")
         else:
-            print("JSON data is not a list or array")
-        
-    except requests.exceptions.RequestException as e:
-        print("Error calling API:", e)
-
-def get_json(endpoint_url):
-    
-    url = endpoint_url
-    
-    try:
-        response = requests.get(url)
-        response.raise_for_status()  # Raise an exception for HTTP errors (status codes >= 400)
-        
-        # Parse the JSON response
-        json_data = response.json()
-        
-        # Check if the JSON data is a list or array
-        if isinstance(json_data, list):
-
-            return json_data
-        else:
-            print("JSON data is not a list or array")
-        
-    except requests.exceptions.RequestException as e:
-        print("Error calling API:", e)
-
-def filter_bookings_by_date(bookings, target_date):
-    filtered_bookings = []
-    for booking in bookings:
-        booking_date = booking['date_booking_made'].split('T')[0]  # Extracting date part
-        if booking_date == target_date:
-            filtered_bookings.append(booking)
-    return filtered_bookings
-    
-url_get_rooms = 'http://localhost:8080/api/rooms'
-url_get_bookings = 'http://localhost:8080/api/bookings'
-
-total_rooms = count_rows_in_json(url_get_rooms)
-bookings_json = get_json(url_get_bookings)
-
-booking_target_date = '2024-02-20'
-filtered_bookings = filter_bookings_by_date( bookings_json , booking_target_date )
-
-# Print statements
-print("Number of rooms:", total_rooms, "\n")
-
-for booking in filtered_bookings:
-    print(booking, "\n")
+            print(f"Failed to create booking. Status code: {response.status_code}")
+    else:
+        print("Booking failed. No available rooms.")
