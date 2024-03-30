@@ -26,7 +26,7 @@ const getRoom = async (req, res) => {
   const room_id = req.params.id;
 
   try {
-  const sql = "SELECT * FROM room WHERE room_id = ?";
+  const sql = "SELECT * FROM room, room_type WHERE room_id = ? AND room.room_type_id = room_type.room_type_id";
 
   await db.query(sql, [room_id], (err, result) => {
     if (err) {
