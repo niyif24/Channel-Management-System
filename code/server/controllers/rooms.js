@@ -3,7 +3,7 @@ const db = require("../config/db");
 // Select all rooms
 const getAllRooms = async (req, res) => {
   try {
-    const sql = "SELECT * FROM room";
+    const sql = "SELECT * FROM room, room_type where room.room_type_id = room_type.room_type_id";
     await db.query(sql, (err, result) => {
       if (err) {
         res.status(500).json({ message: err.message });
