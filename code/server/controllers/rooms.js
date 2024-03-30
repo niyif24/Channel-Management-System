@@ -22,6 +22,30 @@ const getAllRooms = async (req, res) => {
   }
 };
 
+const getRoom = async (req, res) => {
+  const room_id = req.params.id;
+
+  try {
+  const sql = "SELECT * FROM room WHERE room_id = ?";
+
+  await db.query(sql, [room_id], (err, result) => {
+    if (err) {
+      res.status(500).json({ message: err.message });
+      return;
+    }
+
+    if (result.length === 0) {
+      res.status(404).json({ message: "Room not found" });
+      return;
+    }
+
+    res.status(200).json(result[0]);
+  });
+} catch (err) {
+  res.status(500).json({ message: err.message });
+};
+};
+
 // Select all room types
 const getAllRoomTypes = async (req, res) => {
   const sql = "SELECT * FROM room_type";
@@ -228,6 +252,7 @@ const query = (sql, values) => {
 
 module.exports = {
   getAllRooms,
+  getRoom,
   getAllRoomTypes,
   createRoom,
   editRoom,

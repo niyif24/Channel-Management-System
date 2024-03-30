@@ -11,3 +11,4 @@ Priority 1 : Critical
 | 5        | 1                  | Restrict input values in input boxes                                                                      | YES - James  | #79              |
 | 6        | 1                  | Auto-update after booking edited without refreshing the page                                              | YES - Jay    | #122             |
 | 7        | 1                  | Wrong format check-in and check-out date when calling PUT request                                         | YES - Jay    | #122             |
+| 8        | 1                  | Foreign key constraint when deleting from table, set to ON DELETE CASCADE                                 | YES - Jay    | -                |
