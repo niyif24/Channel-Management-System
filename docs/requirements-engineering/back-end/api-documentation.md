@@ -52,7 +52,7 @@ All endpoints URL must be prefixed with the host IP and the port number, i.e. 80
 | RO4 | /api/rooms/edit            | PUT         | Edit room details based on room id | Marquese    | https://prnt.sc/-xqpvB0-ANb5 | https://prnt.sc/-LL8LFM1woGY |
 | RO5 | /api/rooms/delete/:id      | DELETE      | Delete room based on room id       | Marquese    | https://prnt.sc/wzGWqYean8tq | https://prnt.sc/EeuZqZcFql1H |
 | RO6 | /api/rooms/roomType/create | GET         | Create new room type               | Niyi        | -                            | https://prnt.sc/wg8JxXj05i-L |
-| RO7 | /api/rooms/:id             | GET         | Get details of a specific room     | Jay         | -                            | https://prnt.sc/bLiLj50eXU9F |
+| RO7 | /api/rooms/:id             | GET         | Get details of a specific room     | Jay         | -                            | https://prnt.sc/vkBr6lwXE1hJ |
 
 #### API Endpoint Reservations:
 `http://localhost:8080/api/reservations`
