@@ -33,8 +33,8 @@ const createGuest = async (req, res) => {
   {
     "first_name": "FirstNameTest",
     "last_name": "LastNameTesting",
-    "email_address": "email@email.example.com",
-    "phone_number": "444-333-222",#
+    "email_address": "email@example.com",
+    "phone_number": "444-333-222",
     "notes": "This is the test guest."  
   }
 */
