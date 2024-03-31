@@ -15,7 +15,9 @@ import {AllBookings} from "./Guest/AllBookings";
 import {Toaster} from "react-hot-toast";
 import {EditBooking} from "./Booking/EditBooking";
 import {ViewBooking} from "./Booking/ViewBooking";
+import {EditRoom} from "./Room/EditRoom";
 import 'react-big-schedule/dist/css/style.css';
+
 
 export const AppRoutes = () => {
     return (
@@ -36,6 +38,7 @@ export const AppRoutes = () => {
             <Route exact path="/guest/all-bookings" element={<AllBookings />} />
             <Route exact path="/EditBooking" element={<EditBooking />} />
             <Route exact path="/ViewBooking" element={<ViewBooking />} />
+            <Route exact path="/EditRoom" element={<EditRoom />} />
         </Routes>
     )
 }

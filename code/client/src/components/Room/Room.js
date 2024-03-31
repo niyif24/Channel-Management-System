@@ -5,12 +5,10 @@ import Select from "@mui/material/Select";
 import {DataGrid, GridColDef, GridRowParams, GridValueGetterParams} from "@mui/x-data-grid";
 import {Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, Typography} from "@mui/material";
 import { useNavigate } from "react-router-dom";
-
 import { CreateRoom } from "./CreateRoom";
 import { ViewRoom } from "./ViewRoom";
 import axios from "axios";
 import serverUrl from "../../config/host";
-import { format } from "date-fns";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 
@@ -28,22 +26,6 @@ export function Dropdown({ children }) {
   );
 }
 
-// {
-//     field: 'age',
-//     headerName: 'Age',
-//     type: 'number',
-//     width: 90,
-// },
-// {
-//     field: 'fullName',
-//     headerName: 'Full name',
-//     description: 'This column has a value getter and is not sortable.',
-//     sortable: false,
-//     width: 160,
-//     valueGetter: (params: GridValueGetterParams) =>
-//         `${params.row.firstName || ''} ${params.row.lastName || ''}`,
-// },
-
 export function Room() {
   const navigate = useNavigate();
 
@@ -51,29 +33,8 @@ export function Room() {
     navigate(`/Room/${param}`);
   };
   const [fetchedData, setFetchedData] = useState([]);
-  const [roomTypeInfo, setRoomTypeInfo] = useState([]);
   const [deleteId, setDeleteId] = useState(-1);
 
-  const getRoomType = () => {
-    console.log("Fetching room type ...");
-    axios
-      .get(serverUrl + "/api/rooms/roomtype")
-      .then((restype) => {
-        if (restype.data && Array.isArray(restype.data)) {
-          const transformedDataRooms = restype.data.map((room) => ({
-            id: room.room_type_id, // Add an 'id' property based on 'booking_id'\
-            room_type: room.room_type_name,
-          }));
-          setRoomTypeInfo(transformedDataRooms);
-        } else {
-          console.error("Unexpected response structure:", restype.data);
-          setRoomTypeInfo([]);
-        }
-      })
-      .catch((err) => {
-        console.log(err);
-      });
-  };
 
   const getTableData = () => {
     console.log("Fetching rooms ...");
@@ -122,7 +83,8 @@ export function Room() {
             variant="text"
             color="primary"
             onClick={() => {
-              navigate("");
+              navigate("/EditRoom");
+              localStorage.setItem("roomID", params.id);
             }}
             style={{ marginRight: "5px" }}
         >
@@ -143,7 +105,6 @@ export function Room() {
   ];
 
   useEffect(() => {
-    getRoomType();
     getTableData();
   }, []);
   const deleteValue = () => {
