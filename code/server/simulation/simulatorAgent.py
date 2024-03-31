@@ -50,7 +50,7 @@ def create_guest():
         return None
 
 
-# creates a random number of room reservation for each guest, between 1 - 5 (inclusive)
+# creates a random number of room reservation for each guest, between 1 - 3 (inclusive)
 def create_room_reservations(start_date, list_room_ids, amount_of_rooms):
     end_date = start_date + timedelta(days=random.randint(1, 3))
 
