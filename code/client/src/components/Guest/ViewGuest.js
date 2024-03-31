@@ -5,9 +5,6 @@ import {useNavigate} from "react-router-dom";
 
 export function ViewGuest() {
     const navigate = useNavigate();
-    const handleNavigation = (path) => {
-        navigate(path);
-    };
 
     return (
         <Layout>
@@ -15,11 +12,6 @@ export function ViewGuest() {
                 <Typography variant="h4" fontWeight="bold" style={{margin:'25px 0px 25px 0px'}}>
                     View Guest
                 </Typography>
-
-                <Button className="tab" variant="outlined"
-                        onClick={() => handleNavigation('/guest/all-bookings')}>All Bookings</Button>
-                <Button className="tab" variant="outlined"
-                        onClick={() => handleNavigation('/guest/edit-guest')}>Edit Guest</Button>
             </div>
         </Layout>
     )
