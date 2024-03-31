@@ -1,5 +1,6 @@
 import requests
 import random
+from datetime import datetime, timedelta
 import time
 
 SERVER = 'http://localhost:8080/api'
@@ -8,14 +9,14 @@ CHANNELS = ['Shopify', 'Booking.com', 'AirBnB']
 
 
 # returns the available room Ids for a specific room type on a specific date
-def get_available_rooms(room_type_id, date):
-    endpoint = f"{SERVER}/bookings/availableRooms/{room_type_id}/{date}"
+def get_available_rooms(room_type_id, start_date):
+    endpoint = f"{SERVER}/bookings/availableRooms/{room_type_id}/{start_date.strftime('%Y-%m-%d')}"
     response = requests.get(endpoint)
     if response.status_code == 200:
         data = response.json()
         return data['roomsIds']
     else:
-        print(f"Failed to fetch available rooms. Status code: {response.status_code}")
+        print(f"Failed to fetch available rooms. Status code: {response.status_code}, Message: {response.text}")
         return None
 
 
@@ -25,10 +26,10 @@ def create_guest():
     guest_data_api = requests.get(USER_API, headers={'X-Api-Key': 't9qbe2dlDpB9I2jaoButXA==aetGhAx7hTfWh6av'}).json()
     endpoint = f"{SERVER}/guests/create"
     guest_data = {
-        'first_name': guest_data_api['name'].split(" ")[0],
-        'last_name': guest_data_api['name'].split(" ")[1],
-        'email_address': guest_data_api['email'],
-        'phone_number': "+44" + ''.join(str(random.randint(0, 9)) for _ in range(11)),
+        'firstName': guest_data_api['name'].split(" ")[0],
+        'lastName': guest_data_api['name'].split(" ")[1],
+        'emailAddress': guest_data_api['email'],
+        'phoneNumber': "+44" + ''.join(str(random.randint(0, 9)) for _ in range(11)),
         'notes': "Random Notes"
     }
 
@@ -42,14 +43,34 @@ def create_guest():
         return None
 
 
+# creates a random number of room reservation for each guest, between 1 - 5 (inclusive)
+def create_room_reservations(start_date, list_room_ids, amount_of_rooms):
+    end_date = start_date + timedelta(days=random.randint(1, 30))
+
+    # formatting dates in desired format
+    start_date, end_date = start_date.strftime('%Y-%m-%d'), end_date.strftime('%Y-%m-%d')
+
+    json_data_list = []
+    for _ in range(amount_of_rooms):
+        check_in_date, check_out_date = start_date, end_date
+        data = {
+            'roomId': random.choice(list_room_ids),
+            'checkInDate': check_in_date,
+            'checkOutDate': check_out_date
+        }
+        list_room_ids.remove(data['roomId'])  # removes room ID once allocated to a guest
+        json_data_list.append(data)
+    return json_data_list
+
+
 # creates a booking if rooms are available and performs POST reqeust to API endpoint
-def create_booking(room_type_id, date):
-    available_rooms = get_available_rooms(room_type_id, date)
+def create_booking(room_type_id, start_date):
+    available_rooms = get_available_rooms(room_type_id, start_date)  # available room IDs
     if available_rooms is not None and len(available_rooms) > 0:
         # If rooms are available we create the guest
         guest_data = create_guest()
         booking_data = {
-            "rooms": [],
+            "rooms": create_room_reservations(start_date, available_rooms, random.randint(1, 5)),
             "channel": CHANNELS[random.randint(0, len(CHANNELS) - 1)],
             "guestId": guest_data[0],
             "notes": guest_data[1]
@@ -62,4 +83,13 @@ def create_booking(room_type_id, date):
         else:
             print(f"Failed to create booking. Status code: {response.status_code}")
     else:
-        print("Booking failed. No available rooms.")
+        print("Booking failed. No available rooms for this room type on this date.")
+
+# Simulate bookings coming in at regular intervals
+while True:
+    # Generate random room type ID and date
+    room_type_id = random.randint(1, 20)  # Update with actual room type IDs
+    date = datetime.now()  # Update with actual date format
+
+    create_booking(room_type_id, date)
+    time.sleep(5)  # Sleep for 5 seconds between each booking simulation
