@@ -14,6 +14,7 @@ def get_available_rooms(room_type_id, start_date):
     response = requests.get(endpoint)
     if response.status_code == 200:
         data = response.json()
+        print(data['roomsIds'])
         return data['roomsIds']
     else:
         print(f"Failed to fetch available rooms. Status code: {response.status_code}, Message: {response.text}")
@@ -66,11 +67,13 @@ def create_room_reservations(start_date, list_room_ids, amount_of_rooms):
 # creates a booking if rooms are available and performs POST reqeust to API endpoint
 def create_booking(room_type_id, start_date):
     available_rooms = get_available_rooms(room_type_id, start_date)  # available room IDs
-    if available_rooms is not None and len(available_rooms) > 0:
+    rooms_to_be_booked = random.randint(1, 5)
+    print(rooms_to_be_booked)
+    if available_rooms is not None and len(available_rooms) >= rooms_to_be_booked:
         # If rooms are available we create the guest
         guest_data = create_guest()
         booking_data = {
-            "rooms": create_room_reservations(start_date, available_rooms, random.randint(1, 5)),
+            "rooms": create_room_reservations(start_date, available_rooms, rooms_to_be_booked),
             "channel": CHANNELS[random.randint(0, len(CHANNELS) - 1)],
             "guestId": guest_data[0],
             "notes": guest_data[1]
@@ -92,4 +95,4 @@ while True:
     date = datetime.now()  # Update with actual date format
 
     create_booking(room_type_id, date)
-    time.sleep(5)  # Sleep for 5 seconds between each booking simulation
+    time.sleep(1)  # Sleep for 5 seconds between each booking simulation
