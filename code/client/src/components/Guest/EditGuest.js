@@ -17,7 +17,7 @@ export function EditGuest() {
                 </Typography>
 
                 <Button className="tab" variant="outlined"
-                        onClick={() => handleNavigation('/guest/view-guest')}>Back</Button>
+                        onClick={() => handleNavigation(-1)}>Back</Button>
             </div>
         </Layout>
     )
