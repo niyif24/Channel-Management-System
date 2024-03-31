@@ -37,9 +37,9 @@ All endpoints URL must be prefixed with the host IP and the port number, i.e. 80
 | ID  | Endpoint           | HTTP method | Description                   | Contributor | Request body/ Params         | Response                     |
 | --- | ------------------ | ----------- | ----------------------------- | ----------- | ---------------------------- | ---------------------------- |
 | G1  | /api/guests        | GET         | Select all guests for display | Casey       | -                            | https://prnt.sc/vP6wOg-PRONh |
-| G2  | /api/guests/create | POST        | Create a new guest            | Casey       | https://prnt.sc/7NkVzbezac7k | https://prnt.sc/YJo3DVQQC-Fx |
-| G3  | /api/guests/edit   | PUT         | Edit an existing guest        | Casey       | https://prnt.sc/Ep67duodYzsm | https://prnt.sc/oCDrD7KDxD1a |
-| G4  | /api/guests/delete | DELETE      | Delete an existing guest      | Casey       | https://prnt.sc/zwKY_hvXQpaq | https://prnt.sc/aGpdf_PdQudW |
+| G2  | /api/guests/create | POST        | Create a new guest            | Casey       | https://prnt.sc/U4QpLjkhtPrb | https://prnt.sc/0vziqXcK_WPt |
+| G3  | /api/guests/edit   | PUT         | Edit an existing guest        | Casey       | https://prnt.sc/Xj7_X4E59_0R | https://prnt.sc/7pW_neSl_iZw |
+| G4  | /api/guests/delete/:id | DELETE      | Delete an existing guest      | Casey       |  | https://prnt.sc/rOWGIcWxBK18 |
 
 #### API Endpoint Rooms:
 `http://localhost:8080/api/rooms`

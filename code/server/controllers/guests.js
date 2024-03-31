@@ -147,13 +147,8 @@ const editGuest = async (req, res) => {
 
 // DELETE
 const deleteGuest = async (req, res) => {
-  let { guest_id } = req.body;
 
-/* // input body `Delete Guest`
-{
-  "guest_id": "62",
-}
-*/
+  const guest_id = req.params.id;
 
   // Start a transaction
   await query("START TRANSACTION");

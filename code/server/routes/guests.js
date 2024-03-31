@@ -11,6 +11,6 @@ router.route("/create").post(createGuest);
 
 router.route("/edit").put(editGuest);
 
-router.route("/delete").delete(deleteGuest);
+router.route("/delete/:id").delete(deleteGuest);
 
 module.exports = router;
