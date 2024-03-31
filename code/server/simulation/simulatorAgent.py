@@ -88,11 +88,12 @@ def create_booking(room_type_id, start_date):
     else:
         print("Booking failed. No available rooms for this room type on this date.")
 
+
 # Simulate bookings coming in at regular intervals
 while True:
     # Generate random room type ID and date
     room_type_id = random.randint(1, 20)  # Update with actual room type IDs
-    date = datetime.now()  # Update with actual date format
+    date = datetime.now() + timedelta(days=random.randint(1, 30))  # Update with actual date format
 
     create_booking(room_type_id, date)
     time.sleep(1)  # Sleep for 5 seconds between each booking simulation
