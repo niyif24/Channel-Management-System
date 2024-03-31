@@ -7,6 +7,13 @@ SERVER = 'http://localhost:8080/api'
 USER_API = 'https://api.api-ninjas.com/v1/randomuser'
 CHANNELS = ['Shopify', 'Booking.com', 'AirBnB']
 
+"""
+1. This script simulates the booking process by generating random guest data and creating bookings for a specific room type at 3 second intervals.
+2. Run this script until no availabilities are left for the specific room type.
+3. Then, delete some of the bookings from the UI to free up some rooms while keeping the script running.
+4. This will allow the script to continue creating bookings until no availabilities are left.
+5. This demonstrates how the system avoid double bookings.
+"""
 
 # returns the available room Ids for a specific room type on a specific date
 def get_available_rooms(room_type_id, start_date):
@@ -14,7 +21,6 @@ def get_available_rooms(room_type_id, start_date):
     response = requests.get(endpoint)
     if response.status_code == 200:
         data = response.json()
-        print(data['roomsIds'])
         return data['roomsIds']
     else:
         print(f"Failed to fetch available rooms. Status code: {response.status_code}, Message: {response.text}")
@@ -46,7 +52,7 @@ def create_guest():
 
 # creates a random number of room reservation for each guest, between 1 - 5 (inclusive)
 def create_room_reservations(start_date, list_room_ids, amount_of_rooms):
-    end_date = start_date + timedelta(days=random.randint(1, 30))
+    end_date = start_date + timedelta(days=random.randint(1, 3))
 
     # formatting dates in desired format
     start_date, end_date = start_date.strftime('%Y-%m-%d'), end_date.strftime('%Y-%m-%d')
@@ -67,8 +73,15 @@ def create_room_reservations(start_date, list_room_ids, amount_of_rooms):
 # creates a booking if rooms are available and performs POST reqeust to API endpoint
 def create_booking(room_type_id, start_date):
     available_rooms = get_available_rooms(room_type_id, start_date)  # available room IDs
-    rooms_to_be_booked = random.randint(1, 5)
-    print(rooms_to_be_booked)
+    
+    rooms_to_be_booked = random.randint(1, 3)
+
+    print("-------BOOKING INFORMATION-------")
+    print(f"Check-in Date: {start_date.strftime('%Y-%m-%d')}")
+    print(f"Number of rooms: {rooms_to_be_booked}")
+    print(f"Room type ID: {room_type_id}")
+    print(f"Available rooms: {available_rooms}")
+
     if available_rooms is not None and len(available_rooms) >= rooms_to_be_booked:
         # If rooms are available we create the guest
         guest_data = create_guest()
@@ -82,18 +95,22 @@ def create_booking(room_type_id, start_date):
         # Making API call for booking to be entered into the database
         response = requests.post(endpoint, json=booking_data)
         if response.status_code == 200:
-            print(f"Booking created successfully for guest id: {booking_data['guestId']}")
+            data = response.json()
+            print(f"Booking ID {data['details']['bookingId']} created successfully for guest id: {booking_data['guestId']}.")
+            print(f"Room ID(s) assigned: {[room['roomId'] for room in data['details']['rooms']]}\n")
         else:
             print(f"Failed to create booking. Status code: {response.status_code}")
     else:
-        print("Booking failed. No available rooms for this room type on this date.")
+        print(f"Booking failed. No available rooms for room type {room_type_id} on {start_date.strftime('%Y-%m-%d')}.\n")
 
 
 # Simulate bookings coming in at regular intervals
 while True:
     # Generate random room type ID and date
-    room_type_id = random.randint(1, 20)  # Update with actual room type IDs
-    date = datetime.now() + timedelta(days=random.randint(1, 30))  # Update with actual date format
+    room_type_id = 2  
+
+    # change the date here
+    date = datetime.strptime("2024-05-10", '%Y-%m-%d')
 
     create_booking(room_type_id, date)
-    time.sleep(1)  # Sleep for 5 seconds between each booking simulation
+    time.sleep(3)  # Sleep for 3 seconds between each booking simulation
