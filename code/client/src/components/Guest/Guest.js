@@ -63,15 +63,7 @@ export function Guest() {
                     color="primary"
                     onClick={() => {
                         navigate('/guest/edit-guest');
-                        const editData = {
-                            guest_id : params.row.id,
-                            first_name : params.row.first_name,
-                            last_name : params.row.last_name,
-                            email_address : params.row.email,
-                            phone_number : params.row.telephone,
-                            notes : params.row.notes,
-                        }
-                        broadcastValues(editData);
+                        broadcastValues(params.row.id);
                     }}
                     style={{ marginRight: "5px" }}
                 >
@@ -97,9 +89,8 @@ export function Guest() {
         localStorage.setItem("guestID", id.toString());
         console.log(id);
     };
-    const broadcastValues = (val_array) => {
-        localStorage.setItem("editGuest", val_array);
-        console.log(val_array);
+    const broadcastValues = (id) => {
+        localStorage.setItem("editGuest", id);
     };
     const getAllGuests = () => {
         console.log("Fetching bookings...");
@@ -109,7 +100,7 @@ export function Guest() {
                 if (res.data && Array.isArray(res.data)) {
                     console.log(res.data);
                     const transformedData = res.data.map((booking) => ({
-                        id: booking.guest_id, // Add an 'id' property based on 'booking_id'\
+                        id: booking.guest_id,
                         name: booking.first_name + " " + booking.last_name,
                         telephone: booking.phone_number,
                         email: booking.email_address,
@@ -163,13 +154,15 @@ export function Guest() {
                     fontWeight="bold"
                     style={{ margin: "25px 0px 25px 0px" }}
                 >
-                    Booking Search
+                    Guest Search
                 </Typography>
                 <DataTable
                     rows={dataRows}
                     columns={dataColumns}
                     getRowId={(row) => row.id} // Use 'booking_id' as the unique row identifier
                 />
+                <Button className="tab" variant="outlined">Merge Guest</Button>
+
             </div>
         </Layout>
     );
