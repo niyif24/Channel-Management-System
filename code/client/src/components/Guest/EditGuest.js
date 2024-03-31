@@ -173,7 +173,7 @@ export function EditGuest() {
                         Save
                     </Button>
                     <Typography variant="h6" fontWeight="bold">
-                        Room ID : {currentID}
+                        Guest ID : {currentID}
                     </Typography>
                     <Grid container spacing={2} rowSpacing={2}>
                         <Grid item xs={12} lg={4}>
@@ -206,7 +206,7 @@ export function EditGuest() {
                                 <FormControl style={{ marginBottom: "20px"}}>
                                     <InputLabel>Email</InputLabel>
                                     <OutlinedInput
-                                        label="Name"
+                                        label="Email"
                                         value={currentGuestInfo.email || ""}
                                         onChange = {handleUpdateEmail}
                                     />
