@@ -83,7 +83,7 @@ def create_booking(room_type_id, start_date):
     print(f"Available rooms: {available_rooms}")
 
     if available_rooms is not None and len(available_rooms) >= rooms_to_be_booked:
-        # If rooms are available we create the guest
+        # if rooms are available we create the guest
         guest_data = create_guest()
         booking_data = {
             "rooms": create_room_reservations(start_date, available_rooms, rooms_to_be_booked),
@@ -92,7 +92,7 @@ def create_booking(room_type_id, start_date):
             "notes": guest_data[1]
         }
         endpoint = f"{SERVER}/bookings/processBooking"
-        # Making API call for booking to be entered into the database
+        # making API call for booking to be entered into the database
         response = requests.post(endpoint, json=booking_data)
         if response.status_code == 200:
             data = response.json()
@@ -104,13 +104,13 @@ def create_booking(room_type_id, start_date):
         print(f"Booking failed. No available rooms for room type {room_type_id} on {start_date.strftime('%Y-%m-%d')}.\n")
 
 
-# Simulate bookings coming in at regular intervals
+# simulate bookings coming in at regular intervals
 while True:
-    # Generate random room type ID and date
+    # generate random room type ID and date
     room_type_id = 2  
 
     # change the date here
     date = datetime.strptime("2024-05-10", '%Y-%m-%d')
 
     create_booking(room_type_id, date)
-    time.sleep(3)  # Sleep for 3 seconds between each booking simulation
+    time.sleep(3)  # sleep for 3 seconds between each booking simulation
