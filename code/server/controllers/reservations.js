@@ -49,7 +49,6 @@ const reservationRoom = async (req, res) => {
     });
 };
 
-// TO DO: Implement way to differentiate from checkin_date and checkout_date
 const reservationDateRoom = async (req, res) => {
   // Getting the URL and storing them in variables
   const id = req.params.id;
