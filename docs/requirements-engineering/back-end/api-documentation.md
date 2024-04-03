@@ -58,11 +58,12 @@ All endpoints URL must be prefixed with the host IP and the port number, i.e. 80
 #### API Endpoint Reservations:
 `http://localhost:8080/api/reservations`
 
-| ID  | Endpoint                             | HTTP method | Description                                                                    | Contributor | Request body/ Params | Response |
-|-----|--------------------------------------|-------------|--------------------------------------------------------------------------------|-------------|----------------------|----------|
-| RE1 | /api/reservations/:id                | GET         | Select all reservations for a specific room id                                 | Niyi        | -                    |          |
-| RE2 | /api/reservations/:id/:date          | GET         | Select all reservations for a specific room id and date                        | Niyi        | -                    |          |
-| RE3 | /api/reservations/bookingDetails/:id | GET         | Select booking details (and associated reservations) for a specific booking id | Niyi        | -                    |          |
+| ID  | Endpoint                             | HTTP method | Description                                                                    | Contributor | Request body/ Params         | Response                     |
+|-----|--------------------------------------|-------------|--------------------------------------------------------------------------------|-------------|------------------------------|------------------------------|
+| RE1 | /api/reservations/:id                | GET         | Select all reservations for a specific room id                                 | Niyi        | https://prnt.sc/4D1Jm_C0vSm0 | https://prnt.sc/NESegmE-o86B |
+| RE2 | /api/reservations/:id/:date          | GET         | Select all reservations for a specific room id and date                        | Niyi        | https://prnt.sc/8Or2x0zammmg | https://prnt.sc/NESegmE-o86B |
+| RE3 | /api/reservations/bookingDetails/:id | GET         | Select booking details (and associated reservations) for a specific booking id | Niyi        | -                            |                              |
+| RE4 | /api/reservations                    | GET         | Select all reservations                                                        | Niyi        | -                            | https://prnt.sc/6401gCxXbT4L |
 
 
 
