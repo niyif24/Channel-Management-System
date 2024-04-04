@@ -16,8 +16,13 @@ function RevenueStatBox(props) {
 
   if (data && data.length !== 0) {
     const monthIndex = data.findIndex((item) => item.month === month);
+    if(monthIndex !== -1) {
     revenue = data[monthIndex].revenue;
-    revenuePercentageChange = data[monthIndex].percentage_change;
+    revenuePercentageChange = data[monthIndex].percentage_change;// Transforming revenue values by halving them
+    data.forEach(item => {
+      item.revenueHalved = (parseFloat(item.revenue) / 2).toFixed(2); // The purpose of this is to ensure that the line chart is not too high
+    });
+    }
   }
 
   return (
@@ -43,8 +48,8 @@ function RevenueStatBox(props) {
           <ResponsiveContainer width="100%" height="100%">
             <LineChart
               width={600}
-              height={100}
-              data={data ? data : []}
+              height={200}
+              data={data}
               margin={{
                 top: 5,
                 right: 30,
@@ -52,13 +57,14 @@ function RevenueStatBox(props) {
                 bottom: 5,
               }}
             >
-              <Tooltip
+              {/* Disabled tooltip because we're using revenueHalved */}
+              {/* <Tooltip
                 contentStyle={{ background: "transparent", border: "none" }}
                 labelStyle={{ display: "none" }}
-              />
+              /> */}
               <Line
                 type="monotone"
-                dataKey="revenue"
+                dataKey="revenueHalved"
                 stroke="#8884d8"
                 strokeWidth={2}
               />

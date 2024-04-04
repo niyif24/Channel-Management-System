@@ -25,8 +25,10 @@ function BookingStatBox(props) {
 
   if (data && data.length != 0) {
     const monthIndex = data.findIndex((item) => item.month === month);
-    numBookings = data[monthIndex].num_bookings;
-    numBookingsChange = data[monthIndex].percentage_change;
+    if (monthIndex !== -1) {
+      numBookings = data[monthIndex].num_bookings;
+      numBookingsChange = data[monthIndex].percentage_change;
+    }
   }
 
   return (

@@ -21,8 +21,10 @@ function OccupancyStatBox(props) {
 
   if (data && data.length != 0) {
     const monthIndex = data.findIndex((item) => item.month === month);
-    occupancyRate = data[monthIndex].occupancyRate;
-    occupancyRateChange = data[monthIndex].percentageChange;
+    if(monthIndex !== -1) {
+      occupancyRate = data[monthIndex].occupancyRate;
+      occupancyRateChange = data[monthIndex].percentageChange;
+    }
   }
 
   return (
