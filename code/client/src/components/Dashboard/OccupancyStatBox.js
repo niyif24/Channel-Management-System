@@ -11,7 +11,7 @@ import "../../styles/dashboard.css";
 function OccupancyStatBox(props) {
   const data = props.occupancyList;
 
-  if (data.length > 6) {
+  if (data && data.length > 6) {
     data.splice(0, data.length - 6);
   }
 
@@ -19,7 +19,7 @@ function OccupancyStatBox(props) {
   let occupancyRate = 0;
   let occupancyRateChange = 0;
 
-  if (data.length != 0) {
+  if (data && data.length != 0) {
     const monthIndex = data.findIndex((item) => item.month === month);
     occupancyRate = data[monthIndex].occupancyRate;
     occupancyRateChange = data[monthIndex].percentageChange;

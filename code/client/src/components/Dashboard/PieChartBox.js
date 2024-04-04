@@ -6,29 +6,32 @@ const COLORS = ["#0088FE", "#00C49F", "#FFBB28", "#FF8042"];
 
 function PieChartBox(props) {
   const data = props.revenueSource;
+  let transformedData = [];
 
-  const transformedData = data.map((item, index) => {
-    let color = "";
-    switch (index) {
-      case 0:
-        color = "#0088FE";
-        break;
-      case 1:
-        color = "#00C49F";
-        break;
-      case 2:
-        color = "#FFBB28";
-        break;
-      case 3:
-        color = "#FF8042";
-        break;
-    }
-    return {
-      name: item.channel,
-      value: item.total_revenue,
-      color: color,
-    };
-  });
+  if (data) {
+    transformedData = data.map((item, index) => {
+      let color = "";
+      switch (index) {
+        case 0:
+          color = "#0088FE";
+          break;
+        case 1:
+          color = "#00C49F";
+          break;
+        case 2:
+          color = "#FFBB28";
+          break;
+        case 3:
+          color = "#FF8042";
+          break;
+      }
+      return {
+        name: item.channel,
+        value: item.total_revenue,
+        color: color,
+      };
+    });
+  }
 
   return (
     <div style={{ height: "100%" }}>

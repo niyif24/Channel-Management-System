@@ -14,7 +14,7 @@ function RevenueStatBox(props) {
   let revenue = 0;
   let revenuePercentageChange = 0;
 
-  if (data.length != 0) {
+  if (data && data.length !== 0) {
     const monthIndex = data.findIndex((item) => item.month === month);
     revenue = data[monthIndex].revenue;
     revenuePercentageChange = data[monthIndex].percentage_change;

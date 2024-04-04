@@ -236,20 +236,6 @@ const getTopBookings = async (req, res) => {
         return;
       }
 
-      if (result.length < 5) {
-        // Message to indicate that there are less 5 bookings made that month
-        const message = {
-          message:
-            result.length > 0
-              ? `Only ${result.length} booking for this month.`
-              : "No bookings for this month.",
-        };
-        result.push(message);
-
-        res.status(200).json(result);
-        return;
-      }
-
       res.status(200).json(result);
     });
   } catch (error) {
