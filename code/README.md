@@ -6,7 +6,7 @@ This README file serves as a guide to set up the project and run the application
 
 ## Quickstart
 
-In both directory `/client` and `/server`, run:
+In two separate terminals, `cd` to `/client` and `/server` respectively, run:
 
 ```bash
 npm i
@@ -49,3 +49,11 @@ Enter [http://localhost:3000](http://localhost:3000) in your browser to view the
 
 For Server:
 Enter [http://localhost:8080](http://localhost:8080) in your browser to view the application.
+
+## Testing
+
+To run the tests, run the following command in the `/server` directory:
+
+```bash
+npm test
+```
