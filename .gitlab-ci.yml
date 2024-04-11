@@ -14,7 +14,7 @@ frontend_build:
   stage: frontend_build
   image: node:latest
   tags:
-    - ec2
+    - local
   before_script:
     - cd code/client
     - npm install
@@ -28,7 +28,7 @@ frontend_test:
   stage: frontend_test
   image: node:latest
   tags:
-    - ec2
+    - local
   before_script:
     - cd code/client
     - npm install
@@ -40,7 +40,7 @@ backend_build:
   stage: backend_build
   image: node:latest
   tags:
-    - ec2
+    - local
   before_script:
     - cd code/server
     - npm install
@@ -54,7 +54,7 @@ backend_test:
   stage: backend_test
   image: node:latest
   tags:
-    - ec2
+    - local
   before_script:
     - cd code/server
     - npm install
@@ -68,7 +68,7 @@ docker_build_frontend:
   services:
     - docker:dind
   tags:
-    - ec2
+    - local
   variables:
     DOCKER_HOST: tcp://docker:2375/
   before_script:
@@ -85,7 +85,7 @@ docker_build_backend:
   services:
     - docker:dind
   tags:
-    - ec2
+    - local
   variables:
     DOCKER_HOST: tcp://docker:2375/
   before_script:
