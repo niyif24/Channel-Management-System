@@ -13,6 +13,8 @@ stages:
 frontend_build:
   stage: frontend_build
   image: node:latest
+  tags:
+    - ec2
   before_script:
     - cd code/client
     - npm install
@@ -25,6 +27,8 @@ frontend_build:
 frontend_test:
   stage: frontend_test
   image: node:latest
+  tags:
+    - ec2
   before_script:
     - cd code/client
     - npm install
@@ -35,6 +39,8 @@ frontend_test:
 backend_build:
   stage: backend_build
   image: node:latest
+  tags:
+    - ec2
   before_script:
     - cd code/server
     - npm install
@@ -47,6 +53,8 @@ backend_build:
 backend_test:
   stage: backend_test
   image: node:latest
+  tags:
+    - ec2
   before_script:
     - cd code/server
     - npm install
@@ -59,6 +67,8 @@ docker_build_frontend:
   image: docker:latest
   services:
     - docker:dind
+  tags:
+    - ec2
   variables:
     DOCKER_HOST: tcp://docker:2375/
   before_script:
@@ -74,6 +84,8 @@ docker_build_backend:
   image: docker:latest
   services:
     - docker:dind
+  tags:
+    - ec2
   variables:
     DOCKER_HOST: tcp://docker:2375/
   before_script:
