@@ -1,0 +1,86 @@
+# .gitlab-ci.yml
+
+# Define stages
+stages:
+  - frontend_build
+  - frontend_test
+  - backend_build
+  - backend_test
+  - docker_build_frontend
+  - docker_build_backend
+
+# Frontend jobs
+frontend_build:
+  stage: frontend_build
+  image: node:latest
+  before_script:
+    - cd code/client
+    - npm install
+  script:
+    - npm run build
+  artifacts:
+    paths:
+      - code/client/build
+
+frontend_test:
+  stage: frontend_test
+  image: node:latest
+  before_script:
+    - cd code/client
+    - npm install
+  script:
+    - npm test
+
+# Backend jobs
+backend_build:
+  stage: backend_build
+  image: node:latest
+  before_script:
+    - cd code/server
+    - npm install
+  script:
+    - npm run build
+  artifacts:
+    paths:
+      - code/server/dist
+
+backend_test:
+  stage: backend_test
+  image: node:latest
+  before_script:
+    - cd code/server
+    - npm install
+  script:
+    - npm test
+
+
+docker_build_frontend:
+  stage: docker_build_frontend
+  image: docker:latest
+  services:
+    - docker:dind
+  variables:
+    DOCKER_HOST: tcp://docker:2375/
+  before_script:
+    - cd code/client
+  script:
+    - docker build -t $DOCKERHUB_USERNAME/team-29-client-image .
+    - echo "$DOCKERHUB_PASSWORD" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+    - docker push $DOCKERHUB_USERNAME/team-29-client-image
+
+
+docker_build_backend:
+  stage: docker_build_backend
+  image: docker:latest
+  services:
+    - docker:dind
+  variables:
+    DOCKER_HOST: tcp://docker:2375/
+  before_script:
+    - cd code/server
+  script:
+    - docker build -t $DOCKERHUB_USERNAME/team-29-server-image .
+    - echo "$DOCKERHUB_PASSWORD" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+    - docker push $DOCKERHUB_USERNAME/team-29-server-image
+
+
