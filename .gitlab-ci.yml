@@ -14,7 +14,6 @@ frontend_build:
   stage: frontend_build
   image: node:latest
   tags:
-    - local
     - ec2
   before_script:
     - cd code/client
@@ -29,7 +28,6 @@ frontend_test:
   stage: frontend_test
   image: node:latest
   tags:
-    - local
     - ec2
   before_script:
     - cd code/client
@@ -42,7 +40,6 @@ backend_build:
   stage: backend_build
   image: node:latest
   tags:
-    - local
     - ec2
   before_script:
     - cd code/server
@@ -57,7 +54,6 @@ backend_test:
   stage: backend_test
   image: node:latest
   tags:
-    - local
     - ec2
   before_script:
     - cd code/server
@@ -72,7 +68,6 @@ docker_build_frontend:
   services:
     - docker:dind
   tags:
-    - local
     - ec2
   variables:
     DOCKER_HOST: tcp://docker:2375/
@@ -90,7 +85,6 @@ docker_build_backend:
   services:
     - docker:dind
   tags:
-    - local
     - ec2
   variables:
     DOCKER_HOST: tcp://docker:2375/
