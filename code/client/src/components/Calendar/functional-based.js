@@ -37,11 +37,13 @@ function CalendarScheduler() {
     const [rooms, setRooms] = useState([]);
     const [reservations, setReservations] = useState([]);
     const [schedulerData, setSchedulerData] = useState(null);
+    const [backUpSchedulerData, setBackUpSchedulerData] = useState(null);
     const [dialogState, dispatchDialog] = useReducer(dialogReducer, {
         showConfirmDialog: false,
         dialogData: null,
     });
     const [dialogType, setDialogType] = useState('');
+    const [history, setHistory] = useState([]);
 
     function dialogReducer(state, action) {
         switch (action.type) {
@@ -123,6 +125,7 @@ function CalendarScheduler() {
                     newSchedulerData.setResources(fetchedResources);
                     newSchedulerData.setEvents(fetchedReservations);
                     setSchedulerData(newSchedulerData);
+                    setBackUpSchedulerData(newSchedulerData);
                     dispatch({ type: 'INITIALIZE', payload: newSchedulerData });
                 }
             } catch (error) {
@@ -191,46 +194,8 @@ function CalendarScheduler() {
         dispatchDialog({ type: 'OPEN_DIALOG', payload: eventData });
     };
 
-    function handleCancelNewEvent() {
-        // TODO: Reverse the new event creation
-        dispatchDialog({ type: 'CLOSE_DIALOG' });
-    }
-
-    function handleCancelNewEventUpdateStart() {
-        // TODO: Reverse the start update
-        dispatch({ type: 'UPDATE_SCHEDULER', payload: schedulerData });
-        dispatchDialog({ type: 'CLOSE_DIALOG' });
-    }
-
-    function handleCancelNewEventUpdateEnd() {
-        // TODO: Reverse the end update
-        dispatch({ type: 'UPDATE_SCHEDULER', payload: schedulerData });
-        dispatchDialog({ type: 'CLOSE_DIALOG' });
-    }
-
-    function handleCancelNewEventMoveEvent() {
-        // TODO: Reverse the event move
-        dispatch({ type: 'UPDATE_SCHEDULER', payload: schedulerData });
-        dispatchDialog({ type: 'CLOSE_DIALOG' });
-    }
-
-    function handleCancelDeleteEvent() {
-        dispatch({ type: 'UPDATE_SCHEDULER', payload: schedulerData });
-        dispatchDialog({ type: 'CLOSE_DIALOG' });
-    }
-
     const handleCancel = () => {
-        if (dialogType === 'newEvent') {
-            handleCancelNewEvent();
-        } else if (dialogType === 'updateStart') {
-            handleCancelNewEventUpdateStart();
-        } else if (dialogType === 'updateEnd') {
-            handleCancelNewEventUpdateEnd();
-        } else if (dialogType === 'moveEvent') {
-            handleCancelNewEventMoveEvent();
-        } else if (dialogType === 'deleteEvent') {
-            handleCancelDeleteEvent();
-        }
+        undoChange();
         dispatchDialog({ type: 'CLOSE_DIALOG' });
     };
 
@@ -293,12 +258,36 @@ function CalendarScheduler() {
             </DialogContent>
             <DialogActions>
                 <Button onClick={handleCancel}>Cancel</Button>
-                <Button onClick={handleConfirm} autoFocus>
+                <Button onClick={handleConfirm}>
                     Confirm
                 </Button>
             </DialogActions>
         </Dialog>
     );
+
+    const undoChange = () => {
+        const lastEvent = history.pop();
+        setHistory(history);
+
+        if (lastEvent) {
+            const event = schedulerData.events.find(e => e.id === lastEvent.id);
+            if (event) {
+                schedulerData.updateEventStart(event, lastEvent.start);
+                schedulerData.updateEventEnd(event, lastEvent.end);
+                schedulerData.moveEvent(event, lastEvent.resourceId, event.slotName, lastEvent.start, lastEvent.end);
+                dispatch({ type: 'UPDATE_SCHEDULER', payload: schedulerData });
+            }
+        }
+    };
+
+    const saveToHistory = (event) => {
+        setHistory(currentHistory => [...currentHistory, {
+            id: event.id,
+            start: event.start,
+            end: event.end,
+            resourceId: event.resourceId
+        }]);
+    };
 
     // Example of how you might trigger the dialog
     const newEvent = (schedulerData, slotId, slotName, start, end, type, item) => {
@@ -308,6 +297,7 @@ function CalendarScheduler() {
     };
 
     const updateEventStart = (schedulerData, event, newStart) => {
+        saveToHistory(event);
         const eventData = { schedulerData, event, newStart };
         schedulerData.updateEventStart(event, newStart);
         dispatch({ type: 'UPDATE_SCHEDULER', payload: schedulerData });
@@ -316,6 +306,7 @@ function CalendarScheduler() {
     };
 
     const updateEventEnd = (schedulerData, event, newEnd) => {
+        saveToHistory(event);
         const eventData = { schedulerData, event, newEnd };
         schedulerData.updateEventEnd(event, newEnd);
         dispatch({ type: 'UPDATE_SCHEDULER', payload: schedulerData });
@@ -324,6 +315,7 @@ function CalendarScheduler() {
     };
 
     const moveEvent = (schedulerData, event, slotId, slotName, start, end) => {
+        saveToHistory(event);
         const eventData = { schedulerData, event, slotId, slotName, start, end };
         dispatch({ type: 'UPDATE_SCHEDULER', payload: schedulerData });
         setDialogType('moveEvent')
