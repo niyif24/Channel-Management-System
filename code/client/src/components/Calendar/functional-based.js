@@ -4,6 +4,7 @@ import dayjs from "dayjs";
 import axios from "axios";
 import serverUrl from "../../config/host";
 import {useNavigate} from "react-router-dom";
+import {Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle} from "@mui/material";
 
 let schedulerData;
 
@@ -36,6 +37,22 @@ function CalendarScheduler() {
     const [rooms, setRooms] = useState([]);
     const [reservations, setReservations] = useState([]);
     const [schedulerData, setSchedulerData] = useState(null);
+    const [dialogState, dispatchDialog] = useReducer(dialogReducer, {
+        showConfirmDialog: false,
+        dialogData: null,
+    });
+    const [dialogType, setDialogType] = useState('');
+
+    function dialogReducer(state, action) {
+        switch (action.type) {
+            case 'OPEN_DIALOG':
+                return { ...state, showConfirmDialog: true, dialogData: action.payload };
+            case 'CLOSE_DIALOG':
+                return { ...state, showConfirmDialog: false, dialogData: null };
+            default:
+                return state;
+        }
+    }
 
     const getStatusColor = (status) => {
         switch (status) {
@@ -161,56 +178,157 @@ function CalendarScheduler() {
     };
 
     const ops1 = (schedulerData, event) => {
-        alert(`You just executed ops1 to event: {id: ${event.id}, title: ${event.title}}`);
+        broadcastID(event.bookingId);
+        navigate('/ViewBooking');
     };
 
     const ops2 = (schedulerData, event) => {
-        alert(`You just executed ops2 to event: {id: ${event.id}, title: ${event.title}}`);
+        setDialogType('deleteEvent')
+        handleOpenDialog(event);
     };
 
-    const newEvent = (schedulerData, slotId, slotName, start, end, type, item) => {
-        // if (confirm(`Do you want to create a new event? {slotId: ${slotId}, slotName: ${slotName}, start: ${start}, end: ${end}, type: ${type}, item: ${item}}`)) {
-            let newFreshId = 0;
-            schedulerData.events.forEach(item => {
-                if (item.id >= newFreshId) newFreshId = item.id + 1;
-            });
+    const handleOpenDialog = (eventData) => {
+        dispatchDialog({ type: 'OPEN_DIALOG', payload: eventData });
+    };
 
-            let newEvent = {
-                id: newFreshId,
-                title: 'New event you just created',
-                start: start,
-                end: end,
-                resourceId: slotId,
-                bgColor: 'purple',
-            };
-            schedulerData.addEvent(newEvent);
-            dispatch({ type: 'UPDATE_SCHEDULER', payload: schedulerData });
-        // }
+    function handleCancelNewEvent() {
+        // TODO: Reverse the new event creation
+        dispatchDialog({ type: 'CLOSE_DIALOG' });
+    }
+
+    function handleCancelNewEventUpdateStart() {
+        // TODO: Reverse the start update
+        dispatch({ type: 'UPDATE_SCHEDULER', payload: schedulerData });
+        dispatchDialog({ type: 'CLOSE_DIALOG' });
+    }
+
+    function handleCancelNewEventUpdateEnd() {
+        // TODO: Reverse the end update
+        dispatch({ type: 'UPDATE_SCHEDULER', payload: schedulerData });
+        dispatchDialog({ type: 'CLOSE_DIALOG' });
+    }
+
+    function handleCancelNewEventMoveEvent() {
+        // TODO: Reverse the event move
+        dispatch({ type: 'UPDATE_SCHEDULER', payload: schedulerData });
+        dispatchDialog({ type: 'CLOSE_DIALOG' });
+    }
+
+    function handleCancelDeleteEvent() {
+        dispatch({ type: 'UPDATE_SCHEDULER', payload: schedulerData });
+        dispatchDialog({ type: 'CLOSE_DIALOG' });
+    }
+
+    const handleCancel = () => {
+        if (dialogType === 'newEvent') {
+            handleCancelNewEvent();
+        } else if (dialogType === 'updateStart') {
+            handleCancelNewEventUpdateStart();
+        } else if (dialogType === 'updateEnd') {
+            handleCancelNewEventUpdateEnd();
+        } else if (dialogType === 'moveEvent') {
+            handleCancelNewEventMoveEvent();
+        } else if (dialogType === 'deleteEvent') {
+            handleCancelDeleteEvent();
+        }
+        dispatchDialog({ type: 'CLOSE_DIALOG' });
+    };
+
+    const handleConfirmNewEvent = () => {
+        // TODO：Save the start, end, resourceId, and other data in local storage and pass the data to the CreateBooking page
+        navigate('/CreateBooking')
+    };
+
+    const handleConfirmUpdateStart = () => {
+        // TODO: API Call to update start (Edit reservation)
+        console.log('Update start');
+    };
+
+    const handleConfirmUpdateEnd = () => {
+        // TODO: API Call to update end (Edit reservation)
+        console.log('Update end');
+    };
+
+    const handleConfirmMoveEvent = () => {
+        // TODO: API Call to move event (Edit reservation)
+        console.log('Move event');
+    };
+
+    const handleConfirmDeleteEvent = () => {
+        // TODO: API Call to delete event
+        console.log('Delete event');
+    };
+
+    const handleConfirm = () => {
+        if (dialogType === 'newEvent') {
+            handleConfirmNewEvent();
+        } else if (dialogType === 'updateStart') {
+            handleConfirmUpdateStart();
+        } else if (dialogType === 'updateEnd') {
+            handleConfirmUpdateEnd();
+        } else if (dialogType === 'moveEvent') {
+            handleConfirmMoveEvent();
+        } else if (dialogType === 'deleteEvent') {
+            handleConfirmDeleteEvent();
+        }
+        dispatchDialog({ type: 'CLOSE_DIALOG' });
+    };
+
+    const ConfirmDialog = () => (
+        <Dialog
+            open={dialogState.showConfirmDialog}
+            onClose={handleCancel}
+            aria-labelledby="alert-dialog-title"
+            aria-describedby="alert-dialog-description"
+        >
+            <DialogTitle id="alert-dialog-title">{"Confirm Action"}</DialogTitle>
+            <DialogContent>
+                <DialogContentText id="alert-dialog-description">
+                    {dialogType === 'newEvent' && `Do you want to create a new event ?`}
+                    {dialogType === 'updateStart' && `Do you want to adjust the start of the event?`}
+                    {dialogType === 'updateEnd' && `Do you want to adjust the end of the event?`}
+                    {dialogType === 'moveEvent' && `Do you want to move the event?`}
+                    {dialogType === 'deleteEvent' && `Do you want to delete the event?`}
+                </DialogContentText>
+            </DialogContent>
+            <DialogActions>
+                <Button onClick={handleCancel}>Cancel</Button>
+                <Button onClick={handleConfirm} autoFocus>
+                    Confirm
+                </Button>
+            </DialogActions>
+        </Dialog>
+    );
+
+    // Example of how you might trigger the dialog
+    const newEvent = (schedulerData, slotId, slotName, start, end, type, item) => {
+        const eventData = { schedulerData, slotId, slotName, start, end, type, item };
+        setDialogType('newEvent')
+        handleOpenDialog(eventData);
     };
 
     const updateEventStart = (schedulerData, event, newStart) => {
-        // if (confirm(`Do you want to adjust the start of the event? {eventId: ${event.id}, eventTitle: ${event.title}, newStart: ${newStart}}`)) {
-            schedulerData.updateEventStart(event, newStart);
-        // }
+        const eventData = { schedulerData, event, newStart };
+        schedulerData.updateEventStart(event, newStart);
         dispatch({ type: 'UPDATE_SCHEDULER', payload: schedulerData });
+        setDialogType('updateStart')
+        handleOpenDialog(eventData);
     };
 
     const updateEventEnd = (schedulerData, event, newEnd) => {
-        // if (confirm(`Do you want to adjust the end of the event? {eventId: ${event.id}, eventTitle: ${event.title}, newEnd: ${newEnd}}`)) {
-            schedulerData.updateEventEnd(event, newEnd);
-        // }
+        const eventData = { schedulerData, event, newEnd };
+        schedulerData.updateEventEnd(event, newEnd);
         dispatch({ type: 'UPDATE_SCHEDULER', payload: schedulerData });
+        setDialogType('updateEnd')
+        handleOpenDialog(eventData);
     };
 
     const moveEvent = (schedulerData, event, slotId, slotName, start, end) => {
-        // if (
-        //   confirm(
-        //     `Do you want to move the event? {eventId: ${event.id}, eventTitle: ${event.title}, newSlotId: ${slotId}, newSlotName: ${slotName}, newStart: ${start}, newEnd: ${end}`
-        //   )
-        // ) {
-            schedulerData.moveEvent(event, slotId, slotName, start, end);
-            dispatch({ type: 'UPDATE_SCHEDULER', payload: schedulerData });
-        // }
+        const eventData = { schedulerData, event, slotId, slotName, start, end };
+        dispatch({ type: 'UPDATE_SCHEDULER', payload: schedulerData });
+        setDialogType('moveEvent')
+        schedulerData.moveEvent(event, slotId, slotName, start, end);
+        handleOpenDialog(eventData);
     };
 
     const onSetAddMoreState = newState => {
@@ -240,9 +358,9 @@ function CalendarScheduler() {
                 headerItem={popoverState.headerItem}
                 eventItemClick={eventClicked}
                 viewEventClick={ops1}
-                viewEventText="Ops 1"
+                viewEventText="View"
                 viewEvent2Click={ops2}
-                viewEvent2Text="Ops 2"
+                viewEvent2Text="Delete"
                 schedulerData={state.viewModel}
                 closeAction={onSetAddMoreState}
                 left={popoverState.left}
@@ -276,6 +394,7 @@ function CalendarScheduler() {
                         toggleExpandFunc={toggleExpandFunc}
                         views={['month']} // Only the month view is available
                     />
+                    <ConfirmDialog />
                     {popover}
                 </div>
             )}
