@@ -76,7 +76,7 @@ function CalendarScheduler() {
         const fetchData = async () => {
             try {
                 const roomRes = await axios.get(serverUrl + "/api/rooms");
-                const roomTypeRes = await axios.get(serverUrl + "/api/rooms/roomtype");
+                const roomTypeRes = await axios.get(serverUrl + "/api/rooms/roomType/search");
                 const reservationRes = await axios.get(serverUrl + "/api/reservations/");
 
                 const fetchedRooms = roomRes.data && Array.isArray(roomRes.data) ? roomRes.data.map(room => ({

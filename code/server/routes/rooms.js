@@ -7,8 +7,8 @@ const { getAllRooms, getAllRoomTypes, createRoom, editRoom, deleteRoom, newRoomT
 //Select all rooms for display
 router.route("/").get(getAllRooms);
 
-//Select all room types for dropdown display 
-router.route("/roomtype").get(getAllRoomTypes);
+//Select all room types for dropdown display
+router.route("/roomType/search").get(getAllRoomTypes);
 
 // Create new room
 router.route("/create").post(createRoom);
