@@ -84,10 +84,10 @@ export function GuestList() {
     ];
 
     const rows = [
-        { id: 1, name: 'Johnny Johnson', email: 'example@email.com', telephone: '555-5555 5555', recent_booking: 'link', source: 'Booking.com', uid: 1},
-        { id: 2, name: 'Ben Benson', email: 'example@email.com', telephone: '555-5555 5555', recent_booking: 'link', source: 'Airbnb', uid: 2},
-        { id: 3, name: 'Abu bin Ali', email: 'example@email.com', telephone: '555-5555 5555', recent_booking: 'link', source: 'Agoda', uid: 3},
-        { id: 4, name: 'Bulat bin Leper', email: 'example@email.com', telephone: '555-5555 5555', recent_booking: 'link', source: 'Airbnb', uid: 4},
+        { id: 10, name: 'John Doe', email: 'john.doe@example.com', telephone: '123456789', recent_booking: 'link', source: 'Booking.com', uid: 1},
+        { id: 11, name: 'Jane Smith', email: 'jane.smith@example.com', telephone: '987654321', recent_booking: 'link', source: 'Airbnb', uid: 2},
+        { id: 12, name: 'Michael Johnson', email: 'michael.johnson@example.com', telephone: '456123789', recent_booking: 'link', source: 'Agoda', uid: 3},
+        { id: 13, name: 'Sarah Williams', email: 'sarah.williams@example.com', telephone: '789456123', recent_booking: 'link', source: 'Airbnb', uid: 4},
     ];
 
     return (
