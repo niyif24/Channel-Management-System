@@ -5,6 +5,7 @@ import axios from "axios";
 import serverUrl from "../../config/host";
 import {useNavigate} from "react-router-dom";
 import {Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle} from "@mui/material";
+import toast from "react-hot-toast";
 
 let schedulerData;
 
@@ -59,7 +60,7 @@ function CalendarScheduler() {
     const getStatusColor = (status) => {
         switch (status) {
             case 'pending':
-                return '#3875f6'; // Light blue for pending
+                return '#6ea4f6'; // Light blue for pending
             case 'paid':
                 return '#efda36'; // Yellow for paid
             case 'checked-in':
@@ -96,6 +97,7 @@ function CalendarScheduler() {
 
                 const fetchedReservations = reservationRes.data && Array.isArray(reservationRes.data) ? reservationRes.data.map(reservation => ({
                     id: reservation.reservation_id,
+                    reservationId: reservation.reservation_id,
                     title: `${reservation.first_name} ${reservation.last_name} (${reservation.reservation_status.toUpperCase()})`,
                     start: reservation.checkin_date,
                     end: reservation.checkout_date,
@@ -204,19 +206,80 @@ function CalendarScheduler() {
         navigate('/CreateBooking')
     };
 
+
     const handleConfirmUpdateStart = () => {
-        // TODO: API Call to update start (Edit reservation)
-        console.log('Update start');
+        const reservation_id = dialogState.dialogData.event.reservationId;
+        const room_id = dialogState.dialogData.event.resourceId;
+        const checkin_date = dayjs(dialogState.dialogData.newStart).format('YYYY-MM-DD');
+        const checkout_date = dayjs(dialogState.dialogData.event.end).format('YYYY-MM-DD');
+
+        const requestBody = {
+            reservation_id: reservation_id,
+            room_id: room_id,
+            checkin_date: checkin_date,
+            checkout_date: checkout_date,
+        };
+        console.log("Updating Reservation: " + JSON.stringify(requestBody));
+        axios
+            .put(serverUrl + "/api/reservations/edit", requestBody)
+            .then((res) => {
+                // if get successful response from api call
+                console.log(res.data);
+                toast.success(`Room ${room_id} booked from ${checkin_date} to ${checkout_date}.`);
+            })
+            .catch((err) => {
+                console.log(err);
+            });
     };
 
     const handleConfirmUpdateEnd = () => {
-        // TODO: API Call to update end (Edit reservation)
-        console.log('Update end');
+        const reservation_id = dialogState.dialogData.event.reservationId;
+        const room_id = dialogState.dialogData.event.resourceId;
+        const checkin_date = dayjs(dialogState.dialogData.event.start).format('YYYY-MM-DD');
+        const checkout_date = dayjs(dialogState.dialogData.newEnd).format('YYYY-MM-DD');
+
+        const requestBody = {
+            reservation_id: reservation_id,
+            room_id: room_id,
+            checkin_date: checkin_date,
+            checkout_date: checkout_date,
+        };
+        console.log("Updating Reservation: " + JSON.stringify(requestBody));
+        axios
+          .put(serverUrl + "/api/reservations/edit", requestBody)
+          .then((res) => {
+              // if get successful response from api call
+              console.log(res.data);
+              toast.success(`Room ${room_id} booked from ${checkin_date} to ${checkout_date}.`);
+          })
+          .catch((err) => {
+              console.log(err);
+          });
     };
 
     const handleConfirmMoveEvent = () => {
-        // TODO: API Call to move event (Edit reservation)
-        console.log('Move event');
+        const reservation_id = dialogState.dialogData.event.reservationId;
+        const room_id = dialogState.dialogData.event.resourceId;
+        const checkin_date = dayjs(dialogState.dialogData.event.start).format('YYYY-MM-DD');
+        const checkout_date = dayjs(dialogState.dialogData.event.end).format('YYYY-MM-DD');
+
+        const requestBody = {
+            reservation_id: reservation_id,
+            room_id: room_id,
+            checkin_date: checkin_date,
+            checkout_date: checkout_date,
+        };
+        console.log("Updating Reservation: " + JSON.stringify(requestBody));
+        axios
+          .put(serverUrl + "/api/reservations/edit", requestBody)
+          .then((res) => {
+              // if get successful response from api call
+              console.log(res.data);
+              toast.success(`Room ${room_id} booked from ${checkin_date} to ${checkout_date}.`);
+          })
+          .catch((err) => {
+              console.log(err);
+          });
     };
 
     const handleConfirmDeleteEvent = () => {
@@ -225,17 +288,26 @@ function CalendarScheduler() {
     };
 
     const handleConfirm = () => {
-        if (dialogType === 'newEvent') {
-            handleConfirmNewEvent();
-        } else if (dialogType === 'updateStart') {
-            handleConfirmUpdateStart();
-        } else if (dialogType === 'updateEnd') {
-            handleConfirmUpdateEnd();
-        } else if (dialogType === 'moveEvent') {
-            handleConfirmMoveEvent();
-        } else if (dialogType === 'deleteEvent') {
-            handleConfirmDeleteEvent();
+        switch (dialogType) {
+            case 'newEvent':
+                handleConfirmNewEvent();
+                break;
+            case 'updateStart':
+                handleConfirmUpdateStart();
+                break;
+            case 'updateEnd':
+                handleConfirmUpdateEnd();
+                break;
+            case 'moveEvent':
+                handleConfirmMoveEvent();
+                break;
+            case 'deleteEvent':
+                handleConfirmDeleteEvent();
+                break;
+            default:
+                break;
         }
+        dispatch({ type: 'UPDATE_SCHEDULER', payload: schedulerData });
         dispatchDialog({ type: 'CLOSE_DIALOG' });
     };
 
