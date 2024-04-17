@@ -1,8 +1,12 @@
 const express = require('express')
 
 // require controllers
-const { reservationDateRoom, reservationRoom, bookingDetails} = require('../controllers/reservations.js');
-const {reservationAll} = require("../controllers/reservations");
+const {
+  reservationDateRoom,
+  reservationRoom,
+  reservationAll,
+  reservationEdit
+} = require("../controllers/reservations");
 
 const router = express.Router()
 
@@ -17,5 +21,9 @@ router.get('/:id', reservationRoom);
 // select all reservations for a specific room id and date (for calendar)
 // TO BE LOOKED AT HOW TO PARSE MULTIPLE URL PARAMS
 router.get('/:id/:date', reservationDateRoom);
+
+// edit a reservation
+// router.put('/edit', reservationEdit);
+router.route("/edit").put(reservationEdit);
 
 module.exports = router;

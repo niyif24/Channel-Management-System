@@ -10,8 +10,8 @@ router.route("/").get(getAllRooms);
 // Get the details for a specific room based on room id
 router.route("/:id").get(getRoom);
 
-//Select all room types for dropdown display 
-router.route("/roomtype").get(getAllRoomTypes);
+//Select all room types for dropdown display
+router.route("/roomType/search").get(getAllRoomTypes);
 
 // Create new room
 router.route("/create").post(createRoom);
