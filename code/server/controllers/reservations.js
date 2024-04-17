@@ -78,8 +78,62 @@ const reservationDateRoom = async (req, res) => {
   });
 };
 
+
+// Request body example:
+// {
+//   "reservation_id": 1,
+//   "checkin_date": "2022-12-01",
+//   "checkout_date": "2022-12-03",
+//   "room_id": 1
+// }
+const reservationEdit = async (req, res) => {
+
+  try {
+    const { reservation_id, checkin_date, checkout_date, room_id } = req.body;
+
+    // Start a transaction
+    await db.query("START TRANSACTION");
+
+    try {
+      // update the booking table with the new total price, total rooms booked, and notes
+      const updateReservation =
+        "UPDATE reservation SET checkin_date = ?, checkout_date = ?, room_id = ? WHERE reservation_id = ?";
+      await db.query(updateReservation, [
+        checkin_date,
+        checkout_date,
+        room_id,
+        reservation_id
+      ]);
+
+      // Commit the transaction
+      await db.query("COMMIT");
+
+      res.status(200).json({
+        message: "Edited reservation ID: " + reservation_id,
+        details: {
+          reservationId: reservation_id,
+          roomId: room_id,
+          checkinDate: checkin_date,
+          checkoutDate: checkout_date,
+        },
+      });
+    } catch (error) {
+      // Rollback the transaction in case of an error
+      await db.query("ROLLBACK");
+      throw error; // Re-throw the error for the outer catch block
+    }
+  } catch (error) {
+    res.status(500).json({
+      message: "An error occurred",
+      error: error.message,
+    });
+  }
+}
+
+
 module.exports = {
   reservationAll,
   reservationRoom,
   reservationDateRoom,
+  reservationEdit,
 };
