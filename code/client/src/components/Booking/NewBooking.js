@@ -38,8 +38,10 @@ export function NewBooking() {
 
 export function GuestList() {
     const updateSelection = (selectionInput) => {
-        localStorage.setItem('attachGuestName',selectionInput.row.name.toString())
-        console.log(selectionInput.row.name)
+        localStorage.setItem('attachGuestName',selectionInput.row.name.toString());
+        localStorage.setItem('guestId', selectionInput.row.id.toString());
+        console.log(selectionInput.id);
+        console.log(selectionInput.row.name);
     };
     const navigate = useNavigate();
     const [dataRows, setDataRows] = useState([]); // Step 2
@@ -64,10 +66,10 @@ export function GuestList() {
         { field: "last_name", headerName: "Surname", width: 150 },
         { field: "telephone", headerName: "Telephone", width: 150 },
         { field: "email", headerName: "Email", width: 300 },
-        { field: "notes", headerName: "Notes", width: 120 },
+        { field: "notes", headerName: "Notes", width: 300 },
     ];
     const broadcastID = (id) => {
-        localStorage.setItem("guestID", id.toString());
+        localStorage.setItem("guestIdRow", id.toString());
         console.log(id);
     };
 

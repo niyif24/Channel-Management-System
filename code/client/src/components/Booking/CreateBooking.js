@@ -64,17 +64,28 @@ import toast from "react-hot-toast";
 
 export function CreateBooking() {
     const [guestName,setGuestName] = useState('');
+    const [guestId, setGuestId] = useState();
 
     useEffect(() => {
-        const guestAttached = localStorage.getItem('attachGuestName')
+        const guestAttached = localStorage.getItem('attachGuestName');
+        const guestIdAttached = localStorage.getItem('guestId');
         setGuestName(guestAttached);
+        const parsedGuestId = Number(guestIdAttached);
+        setGuestId(parsedGuestId);
+        console.log("guestAttached: " + guestAttached);
+        console.log("guestIdAttached: " + guestIdAttached);
+        console.log("guestId: " + parsedGuestId); // Log the parsed value
+        setRequestBody(prevState => ({
+            ...prevState,
+            guestId: parsedGuestId // Update requestBody with parsedGuestId
+        }));
     },[]);
 
     const navigate = useNavigate();
     const [reservations, setReservations] = useState([]);
     const [requestBody, setRequestBody] = useState({
         newBooking: true,
-        guestId: 11, // Sample data, replace with actual guest ID when the attach guest feature is implemented
+        guestId: guestId, // Sample data, replace with actual guest ID when the attach guest feature is implemented
         rooms: [],
         channel: "Reception",
         notes: "",
