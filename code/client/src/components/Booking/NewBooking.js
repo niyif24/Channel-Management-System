@@ -1,32 +1,11 @@
 import {Layout} from "../Layout";
 
-import React, {useState} from 'react';
-import {Select, MenuItem, FormControl, InputLabel, TextField, Button, Link} from '@mui/material';
-import {DataGrid, GridColDef} from '@mui/x-data-grid';
+import React, {useEffect, useState} from 'react';
+import {Button, Typography} from '@mui/material';
+import {DataGrid, GridColDef, GridToolbar} from '@mui/x-data-grid';
 import {useNavigate} from "react-router-dom";
-
-function SourceDropDown() {
-    const [value, setValue] = React.useState('');
-    const handleChange = (event) => {
-        setValue(event.target.value);
-    };
-    return (
-        <FormControl>
-            <InputLabel id="source_dropdown">Source</InputLabel>
-            <Select
-                labelId="source_dropdown"
-                id="demo-simple-select"
-                value={value}
-                label="Source"
-                onChange={handleChange}
-            >
-                <MenuItem value={"Booking.com"}>Booking.com</MenuItem>
-                <MenuItem value={"Airbnb"}>Airbnb</MenuItem>
-                <MenuItem value={"Agoda"}>Agoda</MenuItem>
-            </Select>
-        </FormControl>
-    );
-}
+import axios from "axios";
+import serverUrl from "../../config/host";
 
 export function NewBooking() {
     const navigate = useNavigate();
@@ -37,12 +16,13 @@ export function NewBooking() {
 
     return (
         <Layout>
-            <h1>Attach Guest</h1>
-
-            <TextField label="Name" variant="outlined" margin="dense" />
-            <TextField label="Telephone" variant="outlined" margin="dense" />
-            <TextField label="Email" variant="outlined" margin="dense" />
-            <SourceDropDown/>
+            <Typography
+                variant="h4"
+                fontWeight="bold"
+                style={{ margin: "25px 0px 25px 0px" }}
+            >
+                Attach Guest
+            </Typography>
 
             <GuestList/>
 
@@ -61,46 +41,86 @@ export function GuestList() {
         localStorage.setItem('attachGuestName',selectionInput.row.name.toString())
         console.log(selectionInput.row.name)
     };
-    const columns: GridColDef[] = [
-        { field: 'name', headerName: 'Name', width: 200,
-            renderCell: (params) => {
-                return <Link href={`guest/view-guest/`}>{params.row.name}</Link>
-                // return <Link href={`guest/view-guest/${params.row.id}`}>{params.row.name}</Link>
-            }
+    const navigate = useNavigate();
+    const [dataRows, setDataRows] = useState([]); // Step 2
+    const dataColumns: GridColDef[] = [
+        {
+            field: "id",
+            headerName: "Guest ID",
+            width: 150,
+            renderCell: (params) => (
+                <Button
+                    variant="text"
+                    onClick={() => {
+                        navigate("/guest/view-guest");
+                        broadcastID(params.id);
+                    }}
+                >
+                    {params.value}
+                </Button>
+            ),
         },
-        { field: 'email', headerName: 'Email', width: 200 },
-        { field: 'telephone', headerName: 'Telephone', width: 200 },
-        { field: 'recent_booking', headerName: 'Recent Booking', width: 200,
-            /*
-            renderCell: (params) => {
-                return <Link href={`INSERT_RECENT_BOOKING_URL`}>Link</Link>
-            }
-            */
-
-        },
-        { field: 'source', headerName: 'Source', width: 200 },
-        { field: 'uid', headerName: 'UID', width: 200},
-
+        { field: "first_name", headerName: "First Name", width: 150 },
+        { field: "last_name", headerName: "Surname", width: 150 },
+        { field: "telephone", headerName: "Telephone", width: 150 },
+        { field: "email", headerName: "Email", width: 300 },
+        { field: "notes", headerName: "Notes", width: 120 },
     ];
+    const broadcastID = (id) => {
+        localStorage.setItem("guestID", id.toString());
+        console.log(id);
+    };
 
-    const rows = [
-        { id: 10, name: 'John Doe', email: 'john.doe@example.com', telephone: '123456789', recent_booking: 'link', source: 'Booking.com', uid: 1},
-        { id: 11, name: 'Jane Smith', email: 'jane.smith@example.com', telephone: '987654321', recent_booking: 'link', source: 'Airbnb', uid: 2},
-        { id: 12, name: 'Michael Johnson', email: 'michael.johnson@example.com', telephone: '456123789', recent_booking: 'link', source: 'Agoda', uid: 3},
-        { id: 13, name: 'Sarah Williams', email: 'sarah.williams@example.com', telephone: '789456123', recent_booking: 'link', source: 'Airbnb', uid: 4},
-    ];
+    const getAllGuests = () => {
+        console.log("Fetching bookings...");
+        axios
+            .get(serverUrl + "/api/guests")
+            .then((res) => {
+                if (res.data && Array.isArray(res.data)) {
+                    console.log(res.data);
+                    const transformedData = res.data.map((booking) => ({
+                        id: booking.guest_id,
+                        name: booking.first_name + " " + booking.last_name,
+                        telephone: booking.phone_number,
+                        email: booking.email_address,
+                        notes: booking.notes,
+                        first_name : booking.first_name,
+                        last_name : booking.last_name,
+                    }));
+                    setDataRows(transformedData);
+                } else {
+                    console.error("Unexpected response structure:", res.data);
+                    setDataRows([]);
+                }
+            })
+            .catch((err) => {
+                console.log(err);
+            });
+    };
+
+    useEffect(() => {
+        getAllGuests();
+    }, []);
 
     return (
-        <div style={{ height: 250, width: '100%' }}>
+        <div style={{height: "75%", width: "100%"}}>
             <DataGrid
-                rows={rows}
-                columns={columns}
+                rows={dataRows}
+                columns={dataColumns}
                 initialState={{
                     pagination: {
-                        paginationModel: { page: 0, pageSize: 10},
+                        paginationModel: {page: 0, pageSize: 9},
                     },
                 }}
-                pageSizeOptions={[5, 10]}
+                disableColumnSelector
+                disableDensitySelector
+                slots={{toolbar: GridToolbar}}
+                slotProps={{
+                    toolbar: {
+                        showQuickFilter: true,
+                    },
+                }}
+                selection={true}
                 disableMultipleSelection={true}
                 onRowClick={updateSelection}
             />
