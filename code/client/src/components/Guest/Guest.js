@@ -156,13 +156,19 @@ export function Guest() {
                 >
                     Guest Search
                 </Typography>
+                <Button
+                  startIcon={<AddRoundedIcon />}
+                  variant="contained"
+                  onClick={() => navigate("/guest/create-guest")}
+                  sx={{ marginBottom: "20px" }}
+                >
+                    Create Guest
+                </Button>
                 <DataTable
                     rows={dataRows}
                     columns={dataColumns}
                     getRowId={(row) => row.id} // Use 'booking_id' as the unique row identifier
                 />
-                <Button className="tab" variant="outlined">Merge Guest</Button>
-
             </div>
         </Layout>
     );
