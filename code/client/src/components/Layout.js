@@ -51,7 +51,7 @@ export function Layout({ children }) {
                 borderRadius: "5px",
               }}
             ></div>
-            <img src={logo} className="App-logo" alt="logo" />
+            <img src={logo} className="App-logo" alt="logo" style={{ width: "13vh" }}/>
           </FormControl>
         </div>
       </div>

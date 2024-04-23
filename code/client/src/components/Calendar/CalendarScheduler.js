@@ -1,23 +1,9 @@
-import { Suspense, lazy, useState } from 'react';
-import { Row, Tabs } from 'antd';
-import { Typography } from 'antd';
-import { Link } from 'react-router-dom';
-
-import { Spin } from 'antd';
-import { LoadingOutlined } from '@ant-design/icons';
+import {lazy, Suspense} from 'react';
+import {Spin} from 'antd';
+import {LoadingOutlined} from '@ant-design/icons';
 
 const antIcon = <LoadingOutlined style={{ fontSize: 24 }} spin />;
-const FunctionalComponent = lazy(() => import('./functional-based'));
-
-function SourceCode({ value }) {
-    return (
-        <Row align="middle" justify="center">
-            <Link to={value} target="_blank">
-                &lt;/&gt; Source Code
-            </Link>
-        </Row>
-    );
-}
+const FunctionalComponent = lazy(() => import('./FunctionalComponent'));
 
 const Fallback = () => {
     return (

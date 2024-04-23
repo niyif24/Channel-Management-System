@@ -157,7 +157,7 @@ export function EditRoom() {
                 >
                     Save
                 </Button>
-                <Typography variant="h6" fontWeight="bold">
+                <Typography variant="h6" fontWeight="bold" style={{ marginBottom: "20px" }}>
                     Room ID : {editRoomID}
                 </Typography>
                 <Grid container spacing={2} rowSpacing={2}>

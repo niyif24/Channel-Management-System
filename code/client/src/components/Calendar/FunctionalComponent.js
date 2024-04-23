@@ -6,6 +6,7 @@ import serverUrl from "../../config/host";
 import {useNavigate} from "react-router-dom";
 import {Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle} from "@mui/material";
 import toast from "react-hot-toast";
+import {Col, Row} from "antd";
 
 let schedulerData;
 
@@ -38,7 +39,6 @@ function CalendarScheduler() {
     const [rooms, setRooms] = useState([]);
     const [reservations, setReservations] = useState([]);
     const [schedulerData, setSchedulerData] = useState(null);
-    const [backUpSchedulerData, setBackUpSchedulerData] = useState(null);
     const [dialogState, dispatchDialog] = useReducer(dialogReducer, {
         showConfirmDialog: false,
         dialogData: null,
@@ -127,7 +127,6 @@ function CalendarScheduler() {
                     newSchedulerData.setResources(fetchedResources);
                     newSchedulerData.setEvents(fetchedReservations);
                     setSchedulerData(newSchedulerData);
-                    setBackUpSchedulerData(newSchedulerData);
                     dispatch({ type: 'INITIALIZE', payload: newSchedulerData });
                 }
             } catch (error) {
@@ -177,6 +176,29 @@ function CalendarScheduler() {
 
     const navigate = useNavigate();
 
+    const eventItemPopoverTemplateResolver = (schedulerData, eventItem, title, start, end) => {
+        return (
+              <div style={{width: '300px'}}>
+                  <Row type="flex" align="middle">
+                      <Col span={2}>
+                          <div className="status-dot" style={{backgroundColor: eventItem.bgColor}} />
+                      </Col>
+                      <Col span={22} className="overflow-text">
+                          <span className="header2-text" title={title}>{title}</span>
+                      </Col>
+                  </Row>
+                  <Row type="flex" align="middle">
+                      <Col span={2}>
+                          <div />
+                      </Col>
+                      <Col span={22}>
+                          <span className="header1-text">{start.format("MMM. DD")} - {end.format("MMM. DD")}</span>
+                      </Col>
+                  </Row>
+              </div>
+        );
+    };
+
     const eventClicked = (schedulerData, event) => {
         broadcastID(event.bookingId);
         navigate('/ViewBooking');
@@ -202,7 +224,19 @@ function CalendarScheduler() {
     };
 
     const handleConfirmNewEvent = () => {
-        // TODO：Save the start, end, resourceId, and other data in local storage and pass the data to the CreateBooking page
+        // axios
+        //   .get(serverUrl + "/api/rooms/" + roomId)
+        //   .then((res) => {
+        //       // if get successful response from api call
+        //       localStorage.setItem("roomDataFromCalendar", JSON.stringify(res.data));
+        //       navigate('/CreateBooking?calendarEvent=true')
+        //   })
+        //   .catch((err) => {
+        //       console.log(err);
+        //       localStorage.setItem("roomDataFromCalendar", undefined);
+        //       localStorage.setItem("roomStartFromCalendar", undefined);
+        //       localStorage.setItem("roomEndFromCalendar", undefined);
+        //   });
         navigate('/CreateBooking')
     };
 
@@ -321,7 +355,7 @@ function CalendarScheduler() {
             <DialogTitle id="alert-dialog-title">{"Confirm Action"}</DialogTitle>
             <DialogContent>
                 <DialogContentText id="alert-dialog-description">
-                    {dialogType === 'newEvent' && `Do you want to create a new event ?`}
+                    {dialogType === 'newEvent' && `Do you want to create a new event?`}
                     {dialogType === 'updateStart' && `Do you want to adjust the start of the event?`}
                     {dialogType === 'updateEnd' && `Do you want to adjust the end of the event?`}
                     {dialogType === 'moveEvent' && `Do you want to move the event?`}
@@ -330,7 +364,7 @@ function CalendarScheduler() {
             </DialogContent>
             <DialogActions>
                 <Button onClick={handleCancel}>Cancel</Button>
-                <Button onClick={handleConfirm}>
+                <Button onClick={handleConfirm} variant={"contained"}>
                     Confirm
                 </Button>
             </DialogActions>
@@ -365,6 +399,11 @@ function CalendarScheduler() {
     const newEvent = (schedulerData, slotId, slotName, start, end, type, item) => {
         const eventData = { schedulerData, slotId, slotName, start, end, type, item };
         setDialogType('newEvent')
+        // setRoomId(slotId)
+        // localStorage.setItem("roomStartFromCalendar", start);
+        // let endDate = new Date(end);
+        // endDate.setHours(24, 0, 0, 0);
+        // localStorage.setItem("roomEndFromCalendar", endDate);
         handleOpenDialog(eventData);
     };
 
@@ -446,6 +485,7 @@ function CalendarScheduler() {
                         onSelectDate={onSelectDate}
                         onViewChange={onViewChange}
                         eventItemClick={eventClicked}
+                        eventItemPopoverTemplateResolver={eventItemPopoverTemplateResolver}
                         viewEventClick={ops1}
                         viewEventText="View"
                         viewEvent2Text="Delete"
