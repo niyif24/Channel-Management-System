@@ -5,7 +5,6 @@ import Select from "@mui/material/Select";
 import {DataGrid, GridColDef, GridRowParams, GridValueGetterParams} from "@mui/x-data-grid";
 import {Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, Typography} from "@mui/material";
 import { useNavigate } from "react-router-dom";
-import { CreateRoom } from "./CreateRoom";
 import { ViewRoom } from "./ViewRoom";
 import axios from "axios";
 import serverUrl from "../../config/host";
@@ -132,7 +131,7 @@ export function Room() {
           </DialogContent>
           <DialogActions>
             <Button onClick={deleteValue}> Yes </Button>
-            <Button onClick={closePopup}> No </Button>
+            <Button onClick={closePopup} variant={"contained"}> No </Button>
           </DialogActions>
         </Dialog>
         {/*<div className="title">*/}
@@ -155,12 +154,6 @@ export function Room() {
           pageSizeOptions={[5, 10]}
           //onRowSelectionModelChange={}
         />
-        <div>
-          <Button onClick={() => handleNavigation("CreateRoom")}>
-            {" "}
-            Create Room{" "}
-          </Button>
-        </div>
       </div>
     </Layout>
   );
