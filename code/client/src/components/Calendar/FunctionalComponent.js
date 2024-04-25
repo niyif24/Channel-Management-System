@@ -6,9 +6,6 @@ import serverUrl from "../../config/host";
 import {useNavigate} from "react-router-dom";
 import {Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle} from "@mui/material";
 import toast from "react-hot-toast";
-import {Col, Row} from "antd";
-
-let schedulerData;
 
 const initialState = {
     showScheduler: false,
@@ -175,29 +172,6 @@ function CalendarScheduler() {
     };
 
     const navigate = useNavigate();
-
-    const eventItemPopoverTemplateResolver = (schedulerData, eventItem, title, start, end) => {
-        return (
-              <div style={{width: '300px'}}>
-                  <Row type="flex" align="middle">
-                      <Col span={2}>
-                          <div className="status-dot" style={{backgroundColor: eventItem.bgColor}} />
-                      </Col>
-                      <Col span={22} className="overflow-text">
-                          <span className="header2-text" title={title}>{title}</span>
-                      </Col>
-                  </Row>
-                  <Row type="flex" align="middle">
-                      <Col span={2}>
-                          <div />
-                      </Col>
-                      <Col span={22}>
-                          <span className="header1-text">{start.format("MMM. DD")} - {end.format("MMM. DD")}</span>
-                      </Col>
-                  </Row>
-              </div>
-        );
-    };
 
     const eventClicked = (schedulerData, event) => {
         broadcastID(event.bookingId);
@@ -485,7 +459,6 @@ function CalendarScheduler() {
                         onSelectDate={onSelectDate}
                         onViewChange={onViewChange}
                         eventItemClick={eventClicked}
-                        eventItemPopoverTemplateResolver={eventItemPopoverTemplateResolver}
                         viewEventClick={ops1}
                         viewEventText="View"
                         viewEvent2Text="Delete"
