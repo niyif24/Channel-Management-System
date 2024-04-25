@@ -15,7 +15,7 @@ const getAllBookings = async (req, res) => {
       res.status(404).json({ message: "No bookings found" });
       return;
     }
-    
+
     res.status(200).json(result);
   });
 };
@@ -228,7 +228,7 @@ const filterRooms = async (req, res) => {
   // select all rooms of the specified room type that the required check-in and check-out dates are not between the existing check-in and check-out dates
   // if reservation status is cancelled, it is considered available
   const sql =
-    "SELECT * FROM room WHERE room_type_id = ? AND room_id NOT IN (SELECT room_id FROM reservation WHERE reservation_status != " +
+    "SELECT room.*, room_type.room_type_name FROM room NATURAL JOIN room_type WHERE room_type_id = ? AND room_id NOT IN (SELECT room_id FROM reservation WHERE reservation_status != " +
     "'cancelled'" +
     "AND (checkin_date BETWEEN ? AND ?) OR (checkout_date BETWEEN ? AND ?))";
   const params = [
@@ -298,6 +298,7 @@ const getBookingDetails = async (req, res) => {
               room_id: entry.room_id,
               room_floor: entry.floor,
               room_type: entry.room_type_name,
+              room_type_id: entry.room_type_id,
               checkin_date: entry.checkin_date,
               checkout_date: entry.checkout_date,
               price: entry.price,

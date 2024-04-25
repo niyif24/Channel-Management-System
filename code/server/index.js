@@ -15,8 +15,8 @@ dotenv.config();
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: false }));
 const corsOptions = {
-  origin: ["http://localhost:3000", "https://team-29-project.vercel.app"],
-  credentials: true,
+  origin: ["http://localhost:3000", "https://team-29-project.vercel.app", "http://localhost"],
+  credential: true,
   optionSuccessStatus: 200, // return status for success
 };
 app.use(cors(corsOptions));
@@ -59,6 +59,8 @@ db.connect((err) => {
 });
 
 // Listen for requests
-app.listen(process.env.PORT, () => {
+app.listen(process.env.PORT, "0.0.0.0", () => {
   console.log(`Server is running on port ${process.env.PORT}`);
 });
+
+module.exports = app;

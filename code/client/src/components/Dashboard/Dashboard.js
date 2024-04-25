@@ -49,9 +49,9 @@ export function Dashboard() {
     generateMonths();
   }, []);
 
-  const fetchTopDeals = () => {
+  const fetchTopDeals = async () => {
     if (!month) return;
-    axios
+    await axios
       .get(serverUrl + `/api/dashboard/top5/${month}`)
       .then((res) => {
         const topDealUsers = res.data.map((user, index) => ({
@@ -61,14 +61,15 @@ export function Dashboard() {
           amount: user.price_of_booking.toFixed(2),
         }));
         setTopDeals(topDealUsers);
+        
       })
       .catch((err) => {
         console.log(err);
       });
   };
 
-  const fetchRevenue = () => {
-    axios
+  const fetchRevenue = async () => {
+    await axios
       .get(serverUrl + `/api/dashboard/revenue`)
       .then((res) => {
         setRevenueList(res.data);
@@ -78,8 +79,8 @@ export function Dashboard() {
       });
   };
 
-  const fetchOccupancy = () => {
-    axios
+  const fetchOccupancy = async () => {
+    await axios
       .get(serverUrl + "/api/dashboard/occupancy")
       .then((res) => {
         setOccupancyList(res.data);
@@ -89,8 +90,8 @@ export function Dashboard() {
       });
   };
 
-  const fetchTotalBookings = () => {
-    axios
+  const fetchTotalBookings = async () => {
+    await axios
       .get(serverUrl + "/api/dashboard/bookings")
       .then((res) => {
         setNumBookingList(res.data);
@@ -100,9 +101,9 @@ export function Dashboard() {
       });
   };
 
-  const fetchRevenueSource = () => {
+  const fetchRevenueSource = async () => {
     if (!month) return;
-    axios
+    await axios
       .get(serverUrl + `/api/dashboard/sourcerevenue/${month}`)
       .then((res) => {
         setRevenueSource(res.data);
@@ -162,94 +163,88 @@ export function Dashboard() {
 
   return (
     <Layout>
-      {roleSession === "manager" ? (
-        <>
-          <div data-testid="dashboard-title" className="section-title">
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-              }}
-            >
-              <Typography
-                variant="h4"
-                fontWeight="bold"
+      <div
+        data-testid="dashboard-title"
+        className="section-title"
+        style={{ marginBottom: "10%" }}
+      >
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
+          <Typography
+            variant="h4"
+            fontWeight="bold"
+            style={{
+              margin: "25px 30px 15px 0px",
+              fontSize: isSmallScreen ? "30px" : "38px",
+            }}
+          >
+            Dashboard
+          </Typography>
+          <Box sx={{ minWidth: 120, width: isSmallScreen ? "180px" : "240px" }}>
+            <FormControl>
+              <InputLabel style={{ fontSize: isSmallScreen ? "14px" : "16px" }}>
+                Month
+              </InputLabel>
+              <Select
+                labelId="demo-simple-select-label"
+                id="demo-simple-select"
+                displayEmpty
+                value={month}
+                label="Month"
+                onChange={handleChange}
                 style={{
-                  margin: "25px 30px 15px 0px",
-                  fontSize: isSmallScreen ? "30px" : "38px",
+                  width: isSmallScreen ? "180px" : "240px",
+                  fontSize: isSmallScreen ? "14px" : "16px",
+                }}
+                renderValue={(value) => {
+                  const selectedOption = monthsList.find(
+                    (option) => option.value === value
+                  );
+                  return selectedOption
+                    ? selectedOption.label
+                    : monthsList[0]?.label || "";
                 }}
               >
-                Dashboard
-              </Typography>
-              <Box
-                sx={{ minWidth: 120, width: isSmallScreen ? "180px" : "240px" }}
-              >
-                <InputLabel
-                  style={{ fontSize: isSmallScreen ? "16px" : "18px" }}
-                >
-                  Month
-                </InputLabel>
-                <Select
-                  labelId="demo-simple-select-label"
-                  id="demo-simple-select"
-                  displayEmpty
-                  value={month}
-                  label="Month"
-                  onChange={handleChange}
-                  style={{
-                    width: isSmallScreen ? "180px" : "240px",
-                    fontSize: isSmallScreen ? "12px" : "16px",
-                  }}
-                  renderValue={(value) => {
-                    const selectedOption = monthsList.find(
-                      (option) => option.value === value
-                    );
-                    return selectedOption
-                      ? selectedOption.label
-                      : monthsList[0]?.label || "";
-                  }}
-                >
-                  {monthsList.map((option) => (
-                    <MenuItem
-                      key={option.value}
-                      value={option.value}
-                      style={{ fontSize: isSmallScreen ? "12px" : "16px" }}
-                    >
-                      {option.label}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </Box>
-            </div>
-            <p>{message} </p>
-            <div className="main-grid">
-              <div className="box box1">
-                <TopDealBox topDealProp={topDeals} />
-              </div>
-              <div className="box box2">
-                <RevenueStatBox month={month} revenueList={revenueList} />
-              </div>
-              <div className="box box3">
-                <OccupancyStatBox month={month} occupancyList={occupancyList} />
-              </div>
-              <div className="box box4">
-                <BookingStatBox month={month} numBookingList={numBookingList} />
-              </div>
-              <div className="box box5">
-                <BarChartBox revenueList={revenueList} />
-              </div>
-              <div className="box box6">
-                <PieChartBox revenueSource={revenueSource} />
-              </div>
-            </div>
+                {monthsList.map((option) => (
+                  <MenuItem
+                    key={option.value}
+                    value={option.value}
+                    style={{ fontSize: isSmallScreen ? "12px" : "16px" }}
+                  >
+                    {option.label}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+          </Box>
+        </div>
+        <p>{message} </p>
+        <div className="main-grid">
+          <div className="box box1">
+            <TopDealBox topDealProp={topDeals} />
           </div>
-        </>
-      ) : (
-        <p style={{ textAlign: "center" }}>
-          You don't have access to this section. Please contact your admin.
-        </p>
-      )}
+          <div className="box box2">
+            <RevenueStatBox month={month} revenueList={revenueList} />
+          </div>
+          <div className="box box3">
+            <OccupancyStatBox month={month} occupancyList={occupancyList} />
+          </div>
+          <div className="box box4">
+            <BookingStatBox month={month} numBookingList={numBookingList} />
+          </div>
+          <div className="box box5">
+            <BarChartBox revenueList={revenueList} />
+          </div>
+          <div className="box box6">
+            <PieChartBox revenueSource={revenueSource} />
+          </div>
+        </div>
+      </div>
     </Layout>
   );
 }

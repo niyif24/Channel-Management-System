@@ -146,7 +146,7 @@ export function Booking({ navigation }) {
           </DialogContent>
           <DialogActions>
             <Button onClick={deleteValue}> Yes </Button>
-            <Button onClick={closePopup}> No </Button>
+            <Button onClick={closePopup} variant={"contained"}> No </Button>
           </DialogActions>
         </Dialog>
         <Typography

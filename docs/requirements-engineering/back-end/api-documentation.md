@@ -32,35 +32,39 @@ All endpoints URL must be prefixed with the host IP and the port number, i.e. 80
 | B6 | /api/bookings/bookingDetails/:id | GET | Select booking details (and associated reservations) for a specific booking id (for auto-input when editing) | Jay | - | https://prnt.sc/nmfhx0KJs_ft |
 
 #### API Endpoint Guests:
-`http://localhost:8080/api/bookings`
+`http://localhost:8080/api/guests`
 	
 | ID  | Endpoint           | HTTP method | Description                   | Contributor | Request body/ Params         | Response                     |
 | --- | ------------------ | ----------- | ----------------------------- | ----------- | ---------------------------- | ---------------------------- |
 | G1  | /api/guests        | GET         | Select all guests for display | Casey       | -                            | https://prnt.sc/vP6wOg-PRONh |
-| G2  | /api/guests/create | POST        | Create a new guest            | Casey       | https://prnt.sc/7NkVzbezac7k | https://prnt.sc/YJo3DVQQC-Fx |
-| G3  | /api/guests/edit   | PUT         | Edit an existing guest        | Casey       | https://prnt.sc/Ep67duodYzsm | https://prnt.sc/oCDrD7KDxD1a |
-| G4  | /api/guests/delete | DELETE      | Delete an existing guest      | Casey       | https://prnt.sc/zwKY_hvXQpaq | https://prnt.sc/aGpdf_PdQudW |
+| G2  | /api/guests/create | POST        | Create a new guest            | Casey       | https://prnt.sc/U4QpLjkhtPrb | https://prnt.sc/0vziqXcK_WPt |
+| G3  | /api/guests/edit   | PUT         | Edit an existing guest        | Casey       | https://prnt.sc/Xj7_X4E59_0R | https://prnt.sc/7pW_neSl_iZw |
+| G4  | /api/guests/delete/:id | DELETE      | Delete an existing guest  | Casey       |                              | https://prnt.sc/rOWGIcWxBK18 |
+| G5  | /api/guests/:id    | GET          | Select a specific guest      | Jay         |        -                     | https://prnt.sc/Fl1A10qGLVSS |
 
 #### API Endpoint Rooms:
 `http://localhost:8080/api/rooms`
 	
 | ID  | Endpoint                   | HTTP method | Description                        | Contributor | Request body/ Params         | Response                     |
 |-----|----------------------------|-------------|------------------------------------|-------------|------------------------------|------------------------------|
-| RO1 | /api/rooms                 | GET         | Select all rooms for display       | Marquese    | -                            | https://prnt.sc/NcH8kRMc41Ab |
-| RO2 | /api/rooms/roomtype        | GET         | Select all guests for display      | Marquese    | -                            | https://prnt.sc/vhKLoEV0CXld |
+| RO1 | /api/rooms                 | GET         | Select all rooms for display       | Marquese    | -                            | https://prnt.sc/3BjxZQxn-Ff4 |
+| RO2 | /api/rooms/roomType/search | GET         | Select all guests for display      | Marquese    | -                            | https://prnt.sc/vhKLoEV0CXld |
 | RO3 | /api/rooms/create          | POST        | Create new room                    | Marquese    | https://prnt.sc/c6tRagLfFcqE | https://prnt.sc/qLMS9Z_68dI5 |
 | RO4 | /api/rooms/edit            | PUT         | Edit room details based on room id | Marquese    | https://prnt.sc/-xqpvB0-ANb5 | https://prnt.sc/-LL8LFM1woGY |
 | RO5 | /api/rooms/delete/:id      | DELETE      | Delete room based on room id       | Marquese    | https://prnt.sc/wzGWqYean8tq | https://prnt.sc/EeuZqZcFql1H |
 | RO6 | /api/rooms/roomType/create | GET         | Create new room type               | Niyi        | -                            | https://prnt.sc/wg8JxXj05i-L |
+| RO7 | /api/rooms/:id             | GET         | Get details of a specific room     | Jay         | -                            | https://prnt.sc/vkBr6lwXE1hJ |
 
 #### API Endpoint Reservations:
 `http://localhost:8080/api/reservations`
 
-| ID  | Endpoint                             | HTTP method | Description                                                                    | Contributor | Request body/ Params | Response |
-|-----|--------------------------------------|-------------|--------------------------------------------------------------------------------|-------------|----------------------|----------|
-| RE1 | /api/reservations/:id                | GET         | Select all reservations for a specific room id                                 | Niyi        | -                    |          |
-| RE2 | /api/reservations/:id/:date          | GET         | Select all reservations for a specific room id and date                        | Niyi        | -                    |          |
-| RE3 | /api/reservations/bookingDetails/:id | GET         | Select booking details (and associated reservations) for a specific booking id | Niyi        | -                    |          |
+| ID  | Endpoint                             | HTTP method | Description                                                                    | Contributor | Request body/ Params         | Response                     |
+|-----|--------------------------------------|-------------|--------------------------------------------------------------------------------|-------------|------------------------------|------------------------------|
+| RE1 | /api/reservations/:id                | GET         | Select all reservations for a specific room id                                 | Niyi        | https://prnt.sc/4D1Jm_C0vSm0 | https://prnt.sc/NESegmE-o86B |
+| RE2 | /api/reservations/:id/:date          | GET         | Select all reservations for a specific room id and date                        | Niyi        | https://prnt.sc/8Or2x0zammmg | https://prnt.sc/NESegmE-o86B |
+| RE3 | /api/reservations/bookingDetails/:id | GET         | Select booking details (and associated reservations) for a specific booking id | Niyi        | -                            |                              |
+| RE4 | /api/reservations                    | GET         | Select all reservations                                                        | Niyi        | -                            | https://prnt.sc/6401gCxXbT4L |
+| RE5 | /api/reservations/edit               | PUT         | Edit an existing reservation                                                   |Tianyu      | https://prnt.sc/u-100xxycadr | https://prnt.sc/TZBgZJHX6NS5 |
 
 
 

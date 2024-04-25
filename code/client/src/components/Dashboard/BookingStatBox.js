@@ -15,7 +15,7 @@ import "../../styles/dashboard.css";
 function BookingStatBox(props) {
   const data = props.numBookingList;
 
-  if (data.length > 6) {
+  if (data && data.length > 6) {
     data.splice(0, data.length - 6);
   }
 
@@ -23,10 +23,12 @@ function BookingStatBox(props) {
   let numBookings = 0;
   let numBookingsChange = 0;
 
-  if (data.length != 0) {
+  if (data && data.length != 0) {
     const monthIndex = data.findIndex((item) => item.month === month);
-    numBookings = data[monthIndex].num_bookings;
-    numBookingsChange = data[monthIndex].percentage_change;
+    if (monthIndex !== -1) {
+      numBookings = data[monthIndex].num_bookings;
+      numBookingsChange = data[monthIndex].percentage_change;
+    }
   }
 
   return (
