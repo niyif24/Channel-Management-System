@@ -14,12 +14,12 @@ dotenv.config();
 // Middleware
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: false }));
-const corsOptions = {
-  origin: ["http://localhost:3000", "https://team-29-project.vercel.app", "http://localhost"],
-  credential: true,
-  optionSuccessStatus: 200, // return status for success
-};
-app.use(cors(corsOptions));
+// const corsOptions = {
+//   origin: ["http://localhost:3000", "https://team-29-project.vercel.app", "http://localhost"],
+//   credential: true,
+//   optionSuccessStatus: 200, // return status for success
+// };
+// app.use(cors(corsOptions));
 app.use(cookieParser());
 app.use(
   session({
@@ -32,6 +32,18 @@ app.use(
     },
   })
 );
+
+app.use(function(req, res, next) {
+  const allowedOrigins = ['http://localhost:3000', 'https://team-29-project.vercel.app', "http://localhost"];
+  const origin = req.headers.origin;
+  if (allowedOrigins.includes(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+  }
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  res.setHeader('Access-Control-Allow-Credentials', 'true'); // Ensure this is set to true
+  next();
+});
 
 const testsRoutes = require("./routes/tests");
 const bookingsRoutes = require("./routes/bookings");
@@ -48,6 +60,7 @@ app.use("/api/bookings", bookingsRoutes);
 app.use("/api/guests", guestsRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/login", loginRoutes);
+
 
 // Connect to the database
 db.connect((err) => {
