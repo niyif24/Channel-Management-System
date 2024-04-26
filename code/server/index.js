@@ -34,7 +34,7 @@ app.use(
     key: "userId",
     secret: "REMOVED",
     resave: false,
-    saveUninitialized: false,
+    saveUninitialized: true,
     secure: true,
     cookie: {
       expires: 60 * 60 * 4 * 1000, // expire in 4 hours
