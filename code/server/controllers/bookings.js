@@ -11,7 +11,7 @@ const getAllBookings = async (req, res) => {
       return;
     }
 
-    if(result.length === 0) {
+    if (result.length === 0) {
       res.status(404).json({ message: "No bookings found" });
       return;
     }
@@ -322,6 +322,131 @@ const getBookingDetails = async (req, res) => {
   }
 };
 
+// get the number of rooms available for a specific room type on a specific date
+const getAvailableRooms = async (req, res) => {
+  const roomTypeId = req.params.roomTypeId;
+  const date = req.params.date;
+
+  // select the number of rooms available for the specified room type on the specified date
+  const sql =
+    "SELECT COUNT(*) AS available_rooms FROM room WHERE room_type_id = ? AND room_id NOT IN (SELECT room_id FROM reservation WHERE reservation_status != " +
+    "'cancelled'" +
+    "AND ? BETWEEN checkin_date AND checkout_date)";
+  const params = [roomTypeId, date];
+
+  // Start a transaction
+  await query("START TRANSACTION");
+
+  try {
+    await db.query(sql, params, (err, result) => {
+      if (err) {
+        res.status(500).json({ message: err.message });
+        return;
+      }
+
+      if (result && result.length > 0) {
+        const quantity = result[0].available_rooms;
+        const sql2 =
+          "SELECT * FROM room WHERE room_type_id = ? AND room_id NOT IN (SELECT room_id FROM reservation WHERE reservation_status != " +
+          "'cancelled'" +
+          "AND ? BETWEEN checkin_date AND checkout_date)";
+
+        db.query(sql2, params, (err, result) => {
+          if (err) {
+            res.status(500).json({ message: err.message });
+            return;
+          }
+          res.status(200).json({
+            available_rooms: quantity,
+            roomsIds: result.map((entry) => {
+              return entry.room_id;
+            }),
+          });
+        });
+      } else {
+        res.status(404).json({ message: "Room type not available" });
+        return;
+      }
+    });
+  } catch (error) {
+    // Rollback the transaction in case of an error
+    await query("ROLLBACK");
+    res.status(500).json({
+      message: "An error occurred",
+      error: error.message,
+    });
+  }
+};
+
+// simulating new bookings from external platforms, e.g. AirBnB, Booking.com, etc.
+const processBookingRequest = async (req, res) => {
+
+  try {
+
+    let { bookingId, rooms, guestId, channel, notes } = req.body;
+    const { socketModule } = req;
+
+    // Start a transaction
+    await query("START TRANSACTION");
+
+    try {
+      // insert new reservations for each room
+      const { totalPrice, newReservationIds } = await insertIntoReservation(
+        true,
+        bookingId,
+        rooms
+      );
+
+      // insert a new booking with the guest ID, channel, total price, total rooms booked, and notes with booking ID as auto-increment
+      const insertBooking =
+        "INSERT INTO booking (guest_id, date_booking_made, channel, total_price, total_rooms_booked, notes) VALUES (?, ?, ?, ?, ?, ?)";
+      const bookingResult = await query(insertBooking, [
+        guestId,
+        getCurrentDateTime(),
+        channel,
+        totalPrice,
+        rooms.length,
+        notes,
+      ]);
+
+      // get the booking ID of the newly inserted booking
+      bookingId = bookingResult.insertId;
+
+      // update the reservation table with the booking ID
+      const updateReservation =
+        "UPDATE reservation SET booking_id = ? WHERE reservation_id IN (?)";
+      await query(updateReservation, [bookingId, newReservationIds]);
+
+      // Commit the transaction
+      await query("COMMIT");
+
+      // emit event "bookingProcessed" to all connected clients
+      socketModule.emitEvent("bookingProcessed", { message: "New booking created with booking ID: " + bookingId });
+
+      res.status(200).json({
+        message: "New booking created with booking ID: " + bookingId,
+        details: {
+          bookingId: bookingId,
+          rooms: rooms,
+          guestId: guestId,
+          channel: channel,
+          notes: notes,
+        },
+      });
+    } catch (error) {
+      // Rollback the transaction in case of an error
+      await query("ROLLBACK");
+      throw error; // Re-throw the error for the outer catch block
+    }
+  } catch (error) {
+    res.status(500).json({
+      message: "An error occurred",
+      error: error.message,
+    });
+  }
+};
+
+
 // Helper function to execute queries with a promise
 const query = (sql, values) => {
   return new Promise((resolve, reject) => {
@@ -392,4 +517,6 @@ module.exports = {
   deleteBooking,
   filterRooms,
   getBookingDetails,
+  processBookingRequest,
+  getAvailableRooms,
 };

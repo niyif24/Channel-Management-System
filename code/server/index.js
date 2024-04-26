@@ -20,6 +20,14 @@ app.use(bodyParser.urlencoded({ extended: false }));
 //   optionSuccessStatus: 200, // return status for success
 // };
 // app.use(cors(corsOptions));
+
+// Set up Socket.io server (imported from webSocket.js)
+const socketModule = require('./config/webSocket.js');
+// Create an HTTP server， bind app to server
+const http = require('http').Server(app);
+
+// Initialize Socket.IO
+socketModule.initializeSocket(http);
 app.use(cookieParser());
 app.use(
   session({
@@ -54,6 +62,11 @@ const guestsRoutes = require("./routes/guests");
 const dashboardRoutes = require("./routes/dashboard");
 const loginRoutes = require("./routes/login");
 
+// All APIs will receive the socket module
+app.use((req, res, next) => {
+  req.socketModule = socketModule; // Pass socket module to the controllers (whichever needs it)
+  next();
+});
 app.use("/api/tests", testsRoutes);
 app.use("/api/reservations", reservationRoutes);
 app.use("/api/rooms", roomRoutes);
@@ -73,7 +86,7 @@ db.connect((err) => {
 });
 
 // Listen for requests
-app.listen(process.env.PORT, "0.0.0.0", () => {
+http.listen(process.env.PORT, "0.0.0.0", () => {
   console.log(`Server is running on port ${process.env.PORT}`);
 });
 

@@ -25,7 +25,7 @@ export function Layout({ children }) {
   };
 
   const handleLogOut = () => {
-    Axios.get(serverUrl + "/api/login/logout")
+    Axios.get(serverUrl +  "/api/login/logout")
       .then((res) => {
         console.log(res);
         window.location = "/login";
