@@ -38,6 +38,7 @@ app.use(
     cookie: {
       secure: true,
       httpOnly: true,
+      sameSite: 'none',
       expires: 60 * 60 * 4 * 1000, // expire in 4 hours
     },
   })
