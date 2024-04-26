@@ -48,7 +48,7 @@ export function Dashboard() {
   }, [month]);
 
   useEffect(() => {
-    getQuote();
+    // getQuote();
     generateMonths();
 
     const handleBookingProcessed = (data) => {
