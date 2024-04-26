@@ -3,8 +3,16 @@ const cors = require("cors");
 const bodyParser = require("body-parser"); // For Form Posts
 const dotenv = require("dotenv");
 const db = require("./config/db");
-const session = require("cookie-session");
+const session = require("express-session");
 const cookieParser = require("cookie-parser");
+const MongoDBStore = require('connect-mongodb-session')(session);
+
+const mongoURI = 'mongodb+srv://REMOVED';
+
+const store = new MongoDBStore({
+  uri: mongoURI,
+  collection: 'sessions'
+});
 
 // server setup 
 const app = express();
@@ -41,6 +49,7 @@ app.use(
       sameSite: 'none',
       expires: 60 * 60 * 4 * 1000, // expire in 4 hours
     },
+    store: store
   })
 );
 
