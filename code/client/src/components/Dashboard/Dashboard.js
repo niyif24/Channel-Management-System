@@ -21,7 +21,7 @@ import PieChartBox from "./PieChartBox";
 import toast from "react-hot-toast";
 import io from "socket.io-client";
 import { useAuth } from "../../auth/AuthProvider.js";
-const socket = io("http://localhost:8080");
+const socket = io(serverUrl);
 
 export function Dashboard() {
   const [message, setMessage] = useState("");
@@ -54,6 +54,11 @@ export function Dashboard() {
     const handleBookingProcessed = (data) => {
       toast.success(data.message, { duration: 5000 });
       console.log("Booking processed:", data.message);
+      fetchTopDeals();
+      fetchRevenue();
+      fetchOccupancy();
+      fetchTotalBookings();
+      fetchRevenueSource();
     };
 
     // Listen for the bookingProcessed event
@@ -77,7 +82,6 @@ export function Dashboard() {
           amount: user.price_of_booking.toFixed(2),
         }));
         setTopDeals(topDealUsers);
-        
       })
       .catch((err) => {
         console.log(err);
@@ -178,7 +182,6 @@ export function Dashboard() {
   };
 
   const testSocket = () => {
-    
     // axios
     //   .post(serverUrl + "/api/bookings/processBooking")
     //   .then((res) => {
