@@ -248,7 +248,7 @@ export function CreateBooking() {
         console.log("Posting...");
         console.log(requestBody);
         axios
-            .post(serverUrl + "/api/bookings/create", requestBody)
+            .post(serverUrl + "/api/bookings/processBooking", requestBody)
             .then((res) => {
                 // if get successful response from api call
                 console.log(res.data);
