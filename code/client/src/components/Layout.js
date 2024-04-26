@@ -13,6 +13,7 @@ import {
 } from "@mui/material";
 import MenuRoundedIcon from "@mui/icons-material/MenuRounded";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
+import serverUrl from "../config/host";
 
 export function Layout({ children }) {
   const { isAuthenticated, usernameSession, roleSession } = useAuth();
@@ -24,7 +25,7 @@ export function Layout({ children }) {
   };
 
   const handleLogOut = () => {
-    Axios.get("http://localhost:8080/api/login/logout")
+    Axios.get(serverUrl + "/api/login/logout")
       .then((res) => {
         console.log(res);
         window.location = "/login";
