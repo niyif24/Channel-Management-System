@@ -5,14 +5,6 @@ const dotenv = require("dotenv");
 const db = require("./config/db");
 const session = require("express-session");
 const cookieParser = require("cookie-parser");
-const MongoDBStore = require('connect-mongodb-session')(session);
-
-const mongoURI = 'mongodb+srv://REMOVED';
-
-const store = new MongoDBStore({
-  uri: mongoURI,
-  collection: 'sessions'
-});
 
 // server setup 
 const app = express();
@@ -44,12 +36,8 @@ app.use(
     resave: false,
     saveUninitialized: true,
     cookie: {
-      secure: true,
-      httpOnly: true,
-      sameSite: 'none',
       expires: 60 * 60 * 4 * 1000, // expire in 4 hours
     },
-    store: store
   })
 );
 
