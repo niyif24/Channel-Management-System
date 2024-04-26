@@ -35,6 +35,7 @@ app.use(
     secret: "REMOVED",
     resave: false,
     saveUnititialized: false,
+    secure: true,
     cookie: {
       expires: 60 * 60 * 4 * 1000, // expire in 4 hours
     },
