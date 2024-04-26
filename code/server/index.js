@@ -3,7 +3,7 @@ const cors = require("cors");
 const bodyParser = require("body-parser"); // For Form Posts
 const dotenv = require("dotenv");
 const db = require("./config/db");
-const session = require("express-session");
+const session = require("cookie-session");
 const cookieParser = require("cookie-parser");
 
 // server setup 
