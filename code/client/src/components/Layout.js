@@ -13,6 +13,7 @@ import {
 } from "@mui/material";
 import MenuRoundedIcon from "@mui/icons-material/MenuRounded";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
+import serverUrl from "../config/host";
 
 export function Layout({ children }) {
   const { isAuthenticated, usernameSession, roleSession } = useAuth();
