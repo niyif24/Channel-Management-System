@@ -57,6 +57,16 @@ const createGuest = async (req, res) => {
   try {
     let { firstName, lastName, emailAddress, phoneNumber, notes } = req.body;
 
+/* // input body `Create Guest`
+  {
+    "first_name": "FirstNameTest",
+    "last_name": "LastNameTesting",
+    "email_address": "email@example.com",
+    "phone_number": "444-333-222",
+    "notes": "This is the test guest."  
+  }
+*/
+
     // Start a transaction
     await query("START TRANSACTION");
 

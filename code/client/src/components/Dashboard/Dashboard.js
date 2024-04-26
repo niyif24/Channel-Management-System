@@ -18,7 +18,10 @@ import OccupancyStatBox from "./OccupancyStatBox";
 import RevenueStatBox from "./RevenueStatBox";
 import BarChartBox from "./BarChartBox";
 import PieChartBox from "./PieChartBox";
+import toast from "react-hot-toast";
+import io from "socket.io-client";
 import { useAuth } from "../../auth/AuthProvider.js";
+const socket = io("http://localhost:8080");
 
 export function Dashboard() {
   const [message, setMessage] = useState("");
@@ -47,6 +50,19 @@ export function Dashboard() {
   useEffect(() => {
     getQuote();
     generateMonths();
+
+    const handleBookingProcessed = (data) => {
+      toast.success(data.message, { duration: 5000 });
+      console.log("Booking processed:", data.message);
+    };
+
+    // Listen for the bookingProcessed event
+    socket.on("bookingProcessed", handleBookingProcessed);
+
+    // Cleanup the listener when the component unmounts or as needed
+    return () => {
+      socket.off("bookingProcessed", handleBookingProcessed);
+    };
   }, []);
 
   const fetchTopDeals = async () => {
@@ -159,6 +175,19 @@ export function Dashboard() {
         console.log(err);
         setMessage("Unable to fetch from backend.");
       });
+  };
+
+  const testSocket = () => {
+    
+    // axios
+    //   .post(serverUrl + "/api/bookings/processBooking")
+    //   .then((res) => {
+    //   })
+    //   .catch((err) => {
+    //     console.log(err);
+    //   });
+
+    socket.emit("send_message", "Hello from client");
   };
 
   return (
