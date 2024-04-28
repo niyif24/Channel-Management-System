@@ -16,13 +16,32 @@ import Login from "./Login";
 import { Toaster } from "react-hot-toast";
 import { useAuth, AuthProvider } from "../auth/AuthProvider.js";
 import { Navigate } from "react-router-dom";
-import {EditRoom} from "./Room/EditRoom";
+import { EditRoom } from "./Room/EditRoom";
 import "react-big-schedule/dist/css/style.css";
-
+import serverUrl from "../config/host.js";
+import { useEffect } from "react";
+import toast from "react-hot-toast";
+import io from "socket.io-client";
+const socket = io(serverUrl);
 
 export const AppRoutes = () => {
   const { isAuthenticated } = useAuth();
   const { roleSession } = useAuth();
+
+  useEffect(() => {
+      const handleBookingProcessed = (data) => {
+        toast.success(data.message, { duration: 5000 });
+        console.log("Booking processed:", data.message);
+      };
+
+      // Listen for the bookingProcessed event
+      socket.on("bookingProcessed", handleBookingProcessed);
+
+      // Cleanup the listener when the component unmounts or as needed
+      return () => {
+        socket.off("bookingProcessed", handleBookingProcessed);
+      };
+  }, []);
 
   // Define the default path based on the role
   let defaultPath = "/";

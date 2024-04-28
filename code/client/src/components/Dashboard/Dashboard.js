@@ -52,8 +52,6 @@ export function Dashboard() {
     generateMonths();
 
     const handleBookingProcessed = (data) => {
-      toast.success(data.message, { duration: 5000 });
-      console.log("Booking processed:", data.message);
       fetchTopDeals();
       fetchRevenue();
       fetchOccupancy();

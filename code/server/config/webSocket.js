@@ -4,7 +4,7 @@ let io;
 function initializeSocket(httpServer) {
   io = require("socket.io")(httpServer, {
     cors: {
-      origin: ["http://localhost:3000", "https://team-29-project.vercel.app"],
+      origin: ["http://localhost:3000", "https://team-29-project.vercel.app", "http://localhost"],
       methods: ["GET", "POST"],
       credentials: true,
     },
