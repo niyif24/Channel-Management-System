@@ -22,6 +22,8 @@ import serverUrl from "../config/host.js";
 import { useEffect } from "react";
 import toast from "react-hot-toast";
 import io from "socket.io-client";
+import {EditBooking} from "./Booking/EditBooking";
+import {ViewBooking} from "./Booking/ViewBooking";
 const socket = io(serverUrl);
 
 export const AppRoutes = () => {
@@ -70,6 +72,8 @@ export const AppRoutes = () => {
           <Route path="/guest/view-guest" element={<ViewGuest />} />
           <Route path="/guest/create-guest" element={<CreateGuest />} />
           <Route path="/guest/all-bookings" element={<AllBookings />} />
+          <Route exact path="/EditBooking" element={<EditBooking />} />
+          <Route exact path="/ViewBooking" element={<ViewBooking />} />
           <Route exact path="/EditRoom" element={<EditRoom />} />
         </>
       ) : (
