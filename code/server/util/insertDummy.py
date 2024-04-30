@@ -8,12 +8,10 @@ warnings.filterwarnings('ignore')
 
 # Define actual prices for each room ID
 room_prices = {
-    1: 49,
     2: 49,
     3: 72,
     4: 72,
     5: 80,
-    6: 80,
     7: 80,
     8: 105,
     9: 105,
@@ -70,11 +68,11 @@ def random_date(start_date, end_date):
 def generate_booking_queries(num_records, start_booking_id):
     queries = []
     channels = ['Shopify', 'booking.com', 'AirBnB']
-    start_date = datetime(2023, 11, 1)
-    end_date = datetime(2024, 3, 31)
+    start_date = datetime(2024, 7, 1) # Change here
+    end_date = datetime(2024, 7, 31) # Change here
     
     for i in range(start_booking_id, start_booking_id + num_records):
-        guest_id = random.randint(10, 58)
+        guest_id = random.randint(12, 58)
         channel = random.choice(channels)
         rooms = random.randint(1, 3)
         amount = sum(room_prices[room_id] for room_id in random.sample(room_prices.keys(), rooms))
@@ -106,8 +104,8 @@ def generate_reservation_queries(booking_id, num_rooms, date_booking_made):
     return queries
 
 # Number of dummy bookings to generate
-num_records = 30
-start_booking_id = 156
+num_records = 70 # Change here
+start_booking_id = 678 # Change here
 booking_queries = generate_booking_queries(num_records, start_booking_id)
 reservation_queries = []
 
