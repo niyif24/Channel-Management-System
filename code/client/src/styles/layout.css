@@ -1,6 +1,5 @@
 .App {
-    text-align: center;
-    background-color: #e8e8e8; /* Light grey background */
+    background-color: #f9f9ff; /* Light grey background */
     height: 100vh; /* Make the app fill the whole viewport height */
 }
 .Head {
@@ -11,13 +10,71 @@
     font-family: Arial, sans-serif; /* Use Arial font for the header text */
 }
 .HeadBar {
+    /*background: white;*/
     display: flex;
     flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.headBarLeft{
+    display: flex;
+}
+
+.headBarRight {
+    margin-top: 10px;
+    margin-right: 20px;
+}
+
+.sessionMessage {
+    font-size: 17px;
+    margin-right: 5px;
+}
+
+.logOutButton{
+    border-radius: 30px;
+    border: none;
+    padding: 13px 19px;
+    cursor: pointer;
+    background-color: rgb(7, 65, 127);
+    font-size: 13px;
+    color : whitesmoke;
+    font-weight: bold;
+}
+
+.logOutButton:hover{
+    background-color: rgb(207, 228, 249);
+    color: black;
+    transition: all 0.2s ease-in-out;
+}
+
+.section-title {
+    font-family: Arial, sans-serif;
+    margin-left: 20px;
+}
+
+.section-body-header {
+    margin-bottom: 20px;
+}
+
+.section-body-item {
+    margin-bottom: 20px;
+}
+
+.section-body-container {
+    display: flex;
+    flex-direction: column;
     justify-content: start;
+    margin: 20px;
+}
+.title {
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    margin: auto;
 }
 
 .headbar-item {
-    margin: 8px 20px 5px 20px;
+    margin: 8px 20px 5px 18px;
     display: flex;
     flex-direction: row;
     justify-content: start;
@@ -27,28 +84,57 @@
     display: flex;
     flex: 1; /* Fill the available space */
     padding: 10px; /* Add padding around the content for aesthetics */
-    height: calc(100vh - 60px); /* Take up remaining height minus the header */
+    height: 100vh;
 }
 
 .Sidebar {
-    width: 150px; /* Set width - all content is displayed */
+    min-width: 200px; /* Set width - all content is displayed */
     background-color: white;
-    border-radius: 15px;
+    border-radius: 8px;
     margin-right: 10px;
-    margin-bottom: 15px;
-    overflow: hidden;
+    margin-bottom: 2px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    overflow-y: auto;
 }
 
 .MainContent {
+    width: calc(100vw - 230px);
     flex: 1; /* Fill the remaining space */
     background-color: white;
-    border-radius: 15px;
-    margin-bottom: 15px;
-    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 2px;
     padding: 20px;
     display: flex;
     flex-direction: column;
+    overflow-y: auto; /* Allows scrolling inside the MainContent area */
+    height: calc(100vh - 100px); /* Set the height to fill the remaining space */
+}
+
+.content {
+    margin: 0 20px 20px 20px;
+}
+
+.logo{
+    margin:50px 0;
+}
+
+@media screen and (max-width: 522px) {
+    .headBarRight {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .sessionMessage {
+        font-size: 15px;
+    }
+
+    .logOutButton {
+        padding: 10px 20px;
+        width: 80%;
+    }
 }

@@ -7,6 +7,29 @@
     line-height: normal;
 }
 
-.tab {
-    width: 100%;
+/* Default Style */
+.nav-tab {
+    background-color: white; /* Grey background */
+    color: black; /* Black text */
+    text-transform: none; /* If you don't want uppercase text */
+    border: none; /* No border by default */
+    width: 100%; /* Make the button full width of the container */
+    justify-content: flex-start; /* Align text to the left */
+    text-align: left;
+}
+
+/* Hover Style */
+.nav-tab:hover {
+    background-color: #DDDEEB; /* Lighter grey on hover */
+    /* If you want a hover effect for the border, you can add it here */
+}
+
+/* Active Style */
+.nav-tab.active {
+    display: flex; /* Use flexbox for alignment */
+    background-color: #D1E4FC; /* White background for active tab */
+}
+
+.nav-tab.active:hover {
+    background-color: #D1E4FC; /* White background for active tab */
 }

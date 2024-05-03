@@ -1,0 +1,160 @@
+import { Layout } from "../Layout";
+
+import React, { useEffect, useState } from "react";
+import Select from "@mui/material/Select";
+import {DataGrid, GridColDef, GridRowParams, GridValueGetterParams} from "@mui/x-data-grid";
+import {Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, Typography} from "@mui/material";
+import { useNavigate } from "react-router-dom";
+import { ViewRoom } from "./ViewRoom";
+import axios from "axios";
+import serverUrl from "../../config/host";
+import EditIcon from "@mui/icons-material/Edit";
+import DeleteIcon from "@mui/icons-material/Delete";
+
+export function Dropdown({ children }) {
+  const [value, setValue] = useState("");
+
+  const handleChange = (event) => {
+    setValue(event.target.value);
+  };
+
+  return (
+    <Select value={value} onChange={handleChange}>
+      {children}
+    </Select>
+  );
+}
+
+export function Room() {
+  const navigate = useNavigate();
+
+  const handleNavigation = (param) => {
+    navigate(`/Room/${param}`);
+  };
+  const [fetchedData, setFetchedData] = useState([]);
+  const [deleteId, setDeleteId] = useState(-1);
+
+
+  const getTableData = () => {
+    console.log("Fetching rooms ...");
+    axios
+      .get(serverUrl + "/api/rooms")
+      .then((res) => {
+        if (res.data && Array.isArray(res.data)) {
+          const transformedData = res.data.map((room) => ({
+            id: room.room_id,
+            room_status: room.room_status,
+            floor: room.floor,
+            ppn: room.price_per_night,
+            room_type: room.room_type_name,
+          }));
+          setFetchedData(transformedData);
+        } else {
+          console.error("Unexpected response structure:", res.data);
+          setFetchedData([]);
+        }
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
+
+  const handleEvent = (selectionModel) => {
+    console.log(selectionModel);
+    handleNavigation("ViewRoom");
+  };
+
+  const [open, setOpenPopup] = useState(false);
+
+  const columns: GridColDef[] = [
+    { field: "id", headerName: "Room ID", width: 200 },
+    { field: "room_type", headerName: "Room Type", width: 200 },
+    { field: "floor", headerName: "Floor", width: 200 },
+    { field: "room_status", headerName: "Status", width: 200 },
+    { field: "ppn", headerName: "Price per night", width: 200 },
+    {
+      field: "actions",
+      type: "actions",
+      headerName: "Actions",
+      width: 200,
+      getActions: (params: GridRowParams) => [
+        <IconButton
+            variant="text"
+            color="primary"
+            onClick={() => {
+              navigate("/EditRoom");
+              localStorage.setItem("roomID", params.id);
+            }}
+            style={{ marginRight: "5px" }}
+        >
+          <EditIcon />
+        </IconButton>,
+        <IconButton
+            variant="text"
+            color="primary"
+            onClick={() => {
+              setOpenPopup(true);
+              setDeleteId(params.id);
+            }}
+        >
+          <DeleteIcon />
+        </IconButton>,
+      ],
+    },
+  ];
+
+  useEffect(() => {
+    getTableData();
+  }, []);
+  const deleteValue = () => {
+    console.log("Deleting booking");
+    console.log(deleteId);
+    axios
+        .delete(serverUrl + "/api/rooms/delete/" + deleteId)
+        .then((r) => getTableData())
+  .catch((err) => {
+      console.log(err);
+    });
+    setOpenPopup(false);
+  };
+
+  const closePopup = () => {
+    setOpenPopup(false);
+  };
+  return (
+    <Layout>
+      <div className="section-body-container content">
+        <Dialog open={open}>
+          <DialogTitle>{"Confirm deletion of record"}</DialogTitle>
+          <DialogContent>
+            Are you sure you want to permanently delete this Room?{" "}
+          </DialogContent>
+          <DialogActions>
+            <Button onClick={deleteValue}> Yes </Button>
+            <Button onClick={closePopup} variant={"contained"}> No </Button>
+          </DialogActions>
+        </Dialog>
+        {/*<div className="title">*/}
+        <Typography
+          variant="h4"
+          fontWeight="bold"
+          style={{ margin: "25px 0px 25px 0px" }}
+        >
+          Rooms
+        </Typography>
+        {/*</div>*/}
+        <DataGrid
+          rows={fetchedData}
+          columns={columns}
+          initialState={{
+            pagination: {
+              paginationModel: { page: 0, pageSize: 5 },
+            },
+          }}
+          pageSizeOptions={[5, 10]}
+          //onRowSelectionModelChange={}
+        />
+      </div>
+    </Layout>
+  );
+}
