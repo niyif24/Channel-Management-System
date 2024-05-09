@@ -29,7 +29,38 @@
     grid-row: span 2;
 }
 
-@media screen and (max-width: 1080px) {
+@media screen and (max-width: 470px) {
+    .main-grid {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .box5 {
+        height: 250px;
+    }
+
+    .barChartContent{
+        height: 200%;
+    }
+
+    .statBoxLeft h1 {
+        font-size: 24px;
+    }
+
+    .topDealDiv span.email {
+        font-size: 13px; 
+    }
+
+    div.options div.title span {
+        font-size: 15px;
+    }
+
+    div.options span {
+        font-size: 13px;
+    }
+}
+
+@media screen and (max-width: 1080px) and (min-width: 470px){
     .main-grid {
         display: flex;
         flex-direction: column;
