@@ -6,7 +6,8 @@ import CalendarScheduler from "./CalendarScheduler";
 export function Calendar() {
     return (
         <Layout>
-            <div className={"content"}>
+
+            <div style={{ margin: "0 20px 20px 20px"}}>
                 <Typography variant="h4" fontWeight="bold" style={{margin:'25px 0px 25px 0px'}}>
                     Room Calendar
                 </Typography>
