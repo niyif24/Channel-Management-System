@@ -138,3 +138,13 @@
         width: 80%;
     }
 }
+@media screen and (max-width: 900px) {
+    .MainContent {
+        padding: 5px;
+    }
+    .content {
+        margin: 0 2px 2px 2px;
+    }
+}
+
+

@@ -7,17 +7,19 @@ import {
   Dialog,
   DialogActions,
   DialogContent,
-  DialogTitle,
-  IconButton,
-  Typography,
+  DialogTitle, FormControl,
+  IconButton, InputAdornment, InputBase, Paper, Table, TextField,
+  Typography, useMediaQuery,
 } from "@mui/material";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
-import { GridColDef, GridRowParams } from "@mui/x-data-grid";
+import {DataGrid, GridColDef, GridRowParams, GridToolbar} from "@mui/x-data-grid";
 import axios from "axios";
 import serverUrl from "../../config/host";
 import { format } from "date-fns";
+import Box from "@mui/material/Box";
+import SearchIcon from '@mui/icons-material/Search';
 
 /**
  * The `main` function for booking search
@@ -31,7 +33,9 @@ export function Booking({ navigation }) {
   const [deleteId, setDeleteId] = useState(-1);
   const [dataRows, setDataRows] = useState([]); // Step 2
   // Define dummy data for the source dropdown
-  const sourceOptions = ["Option 1", "Option 2", "Option 3"];
+  const [filter, setFilter] = useState(""); // New state for filters input
+  const isSmallScreen = useMediaQuery("(max-width:1000px)");
+  const isMobileScreen = useMediaQuery("(max-width:750px)");
   const dataColumns: GridColDef[] = [
     {
       field: "bookingId",
@@ -95,7 +99,6 @@ export function Booking({ navigation }) {
       .get(serverUrl + "/api/bookings")
       .then((res) => {
         if (res.data && Array.isArray(res.data)) {
-          console.log(res.data);
           const transformedData = res.data.map((booking) => ({
             id: booking.booking_id, // Add an 'id' property based on 'booking_id'\
             bookingId: booking.booking_id,
@@ -108,6 +111,7 @@ export function Booking({ navigation }) {
             ),
             channel: booking.channel,
           }));
+          transformedData.sort((a, b) => b.bookingId - a.bookingId); // Sort the data by booking id
           setDataRows(transformedData);
         } else {
           console.error("Unexpected response structure:", res.data);
@@ -130,10 +134,21 @@ export function Booking({ navigation }) {
   const closePopup = () => {
     setOpenPopup(false);
   };
+  const handleSearchChange = (event) => {
+    setFilter(event.target.value);
+  };
 
+  const getFilteredData = () => {
+    const filterTerms = filter.toLowerCase().split(' ').filter(term => term.length > 0);
+    return dataRows.filter(row => {
+      const textData = [row.bookingId.toString() + ".",row.name.toLowerCase(),row.telephone.toString(), row.email.toLowerCase(), row.dateBookingMade.toString()].join(' ');
+      return filterTerms.every(term => textData.includes(term));
+    });
+  };
   useEffect(() => {
     getAllBookings();
   }, []);
+
 
   return (
     <Layout>
@@ -152,72 +167,124 @@ export function Booking({ navigation }) {
         <Typography
           variant="h4"
           fontWeight="bold"
-          style={{ margin: "25px 0px 25px 0px" }}
+          style={{ margin: "25px 0px 25px 0px", fontSize: isSmallScreen ? "30px" : "38px"}}
         >
           Booking Search
         </Typography>
-        {/*<TextField label="Reference" type={"number"} variant="outlined" margin="dense"/>*/}
-        {/*<TextField label="Name" variant="outlined" margin="dense"/>*/}
-        {/*<TextField label="Telephone" type={"number"} variant="outlined" margin="dense"/>*/}
-        {/*<TextField label="Email" variant="outlined" margin="dense"/>*/}
-
-        {/*/!* Dropdown for Source *!/*/}
-        {/*<FormControl sx= {{*/}
-        {/*    maxWidth: 223,*/}
-        {/*    width: "100%",*/}
-        {/*    marginTop: "8px",*/}
-        {/*    marginBottom: "4px",*/}
-        {/*}}>*/}
-        {/*    <InputLabel> Source </InputLabel>*/}
-        {/*    <Select*/}
-        {/*        label="Source"*/}
-        {/*        variant="outlined"*/}
-        {/*        margin="dense"*/}
-        {/*        displayEmpty*/}
-        {/*        defaultValue=""*/}
-        {/*    >*/}
-        {/*        {sourceOptions.map((option, index) => (*/}
-        {/*            <MenuItem key={index} value={option}>*/}
-        {/*                {option}*/}
-        {/*            </MenuItem>*/}
-        {/*        ))}*/}
-        {/*    </Select>*/}
-        {/*</FormControl>*/}
-
-        {/*/!* Updated date option *!/*/}
-        {/*<FormControl sx={{*/}
-        {/*    maxWidth: 223,*/}
-        {/*    width: "100%",*/}
-        {/*    marginTop: "8px",*/}
-        {/*    marginBottom: "8px",*/}
-        {/*}}>*/}
-        {/*    <LocalizationProvider dateAdapter={AdapterDayjs}>*/}
-        {/*        <DatePicker*/}
-        {/*            label="Date"*/}
-        {/*            inputFormat="YYYY-MM-DD"*/}
-        {/*            value={null}*/}
-        {/*            onChange={() => {}}*/}
-        {/*            renderInput={(params) => <TextField {...params} />}*/}
-        {/*        />*/}
-        {/*    </LocalizationProvider>*/}
-        {/*</FormControl>*/}
-        {/* Insert a table with specific fields */}
         <Button
           startIcon={<AddRoundedIcon />}
           variant="contained"
           onClick={() => navigate("/CreateBooking")}
           sx={{ marginBottom: "20px" }}
+          size={isSmallScreen ? "small" : "normal"}
         >
           Create Booking
         </Button>
-        <DataTable
-          rows={dataRows}
-          columns={dataColumns}
-          getRowId={(row) => row.id} // Use 'booking_id' as the unique row identifier
-        />
+        {isSmallScreen ? (
+
+          <div style={{minHeight: '300px'}}>
+            <Box
+              component="form"
+              sx={{ p: '2px 4px', display: 'flex', flexDirection: 'space-between', alignItems: 'center', width: 200, marginBotton: '5px' }}
+            >
+              <InputAdornment position={"left"}>
+                {/*<IconButton variant="outlined">*/}
+                <SearchIcon />
+                {/*</IconButton>*/}
+              </InputAdornment>
+              <InputBase
+                sx={{ ml: 1, flex: 1 }}
+                onChange={handleSearchChange}
+                placeholder="Search..."
+              />
+            </Box>
+            {getFilteredData().length > 0 ? (
+              getFilteredData().map(row => (
+                <Box key={row.id} style={{ padding: '8px', marginBottom: '10px',  backgroundColor: '#f0f6ff' }}>
+                  <div>
+                  <span>
+                    <em><Typography color={'primary'} sx={{ marginBottom: '5px', fontSize: isMobileScreen ? "14px" : "18px"}}>{`${row.bookingId}. ${row.name}`}</Typography></em>
+                  </span>
+                    <div className={'userRight'}>
+                      <div className={'userTexts'}>
+                      <span>
+                        <Typography sx={{
+                          fontSize: isMobileScreen ? "14px" : "18px",
+                          maxWidth: isMobileScreen ? "250px" :  "1000px", // Adjust based on the available space
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                          whiteSpace: "nowrap"
+                        }}>
+                          {`Email: ` + row.email}
+                        </Typography>
+                      </span>
+                      <span>
+                        <Typography
+                          sx={{fontSize: isMobileScreen ? "14px" : "18px"}}
+                        >
+                          {`Telephone: ${row.telephone}`}
+                        </Typography>
+                      </span>
+                      <span>
+                        <Typography
+                          sx={{fontSize: isMobileScreen ? "14px" : "18px"}}
+                        >
+                          {`Booking Made: ${row.dateBookingMade}`}
+                        </Typography>
+                      </span>
+
+                      </div>
+
+                      <span>
+                    <IconButton
+                      variant="text"
+                      color="primary"
+                      size="small"
+                      onClick={() => {
+                        navigate("/EditBooking");
+                        broadcastID(row.bookingId);
+                      }}
+                    >
+                      <EditIcon />
+                    </IconButton>
+                    <IconButton
+                      variant="text"
+                      color="primary"
+                      size="small"
+                      onClick={() => {
+                        setOpenPopup(true);
+                        setDeleteId(row.bookingId);
+                      }}
+                    >
+                      <DeleteIcon />
+                    </IconButton>
+                  </span>
+                    </div>
+                  </div>
+                </Box>
+              ))
+            ) : (
+              <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%' }}>
+                <Typography fontSize={'14px'}>No Data.</Typography>
+              </Box>
+            )}
+          </div>
+        ) : (
+          <div>
+            <DataTable
+              rows={dataRows}
+              columns={dataColumns}
+              getRowId={(row) => row.id}
+            />
+          </div>
+        )}
+          {/*<DataTable*/}
+          {/*  rows={dataRows}*/}
+          {/*  columns={dataColumns}*/}
+          {/*  getRowId={(row) => row.id}*/}
+          {/*/>*/}
       </div>
     </Layout>
   );
 }
-
 export default Booking;
