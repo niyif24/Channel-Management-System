@@ -19,6 +19,9 @@ RUN npm run build
 # Use the official nginx Alpine image as the base image for the final stage
 FROM nginx:alpine
 
+# Copy custom NGINX configuration file to the container
+COPY nginx.conf /etc/nginx/nginx.conf
+
 # Copy the built React app from the previous stage to nginx's HTML directory
 COPY --from=build /app/build /usr/share/nginx/html
 
