@@ -141,7 +141,7 @@ export function Booking({ navigation }) {
   const getFilteredData = () => {
     const filterTerms = filter.toLowerCase().split(' ').filter(term => term.length > 0);
     return dataRows.filter(row => {
-      const textData = [row.bookingId.toString(),row.name.toLowerCase(),row.email.toLowerCase()].join(' ');
+      const textData = [row.bookingId.toString() + ".",row.name.toLowerCase(),row.telephone.toString(), row.email.toLowerCase(), row.dateBookingMade.toString()].join(' ');
       return filterTerms.every(term => textData.includes(term));
     });
   };
@@ -210,21 +210,29 @@ export function Booking({ navigation }) {
                       <span>
                         <Typography sx={{
                           fontSize: isMobileScreen ? "14px" : "18px",
-                          maxWidth: isMobileScreen ? "225px" :  "1000px", // Adjust based on the available space
+                          maxWidth: isMobileScreen ? "250px" :  "1000px", // Adjust based on the available space
                           overflow: "hidden",
                           textOverflow: "ellipsis",
                           whiteSpace: "nowrap"
                         }}>
-                          {row.email}
+                          {`Email: ` + row.email}
                         </Typography>
                       </span>
-                        <span>
+                      <span>
+                        <Typography
+                          sx={{fontSize: isMobileScreen ? "14px" : "18px"}}
+                        >
+                          {`Telephone: ${row.telephone}`}
+                        </Typography>
+                      </span>
+                      <span>
                         <Typography
                           sx={{fontSize: isMobileScreen ? "14px" : "18px"}}
                         >
                           {`Booking Made: ${row.dateBookingMade}`}
                         </Typography>
                       </span>
+
                       </div>
 
                       <span>
@@ -257,7 +265,7 @@ export function Booking({ navigation }) {
               ))
             ) : (
               <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%' }}>
-                <Typography fontSize={'12px'}>No Data.</Typography>
+                <Typography fontSize={'14px'}>No Data.</Typography>
               </Box>
             )}
           </div>
