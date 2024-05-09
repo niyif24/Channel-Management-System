@@ -210,14 +210,14 @@ export function Dashboard() {
             fontWeight="bold"
             style={{
               margin: "25px 30px 15px 0px",
-              fontSize: isSmallScreen ? "30px" : "38px",
+              fontSize: isSmallScreen ? "25px" : "38px",
             }}
           >
             Dashboard
           </Typography>
-          <Box sx={{ minWidth: 120, width: isSmallScreen ? "130px" : "240px" }}>
+          <Box sx={{ minWidth: 120, width: isSmallScreen ? "120px" : "240px" }}>
             <FormControl>
-              <InputLabel style={{ fontSize: isSmallScreen ? "14px" : "16px" }}>
+              <InputLabel style={{ fontSize: isSmallScreen ? "12px" : "16px" }}>
                 Month
               </InputLabel>
               <Select
