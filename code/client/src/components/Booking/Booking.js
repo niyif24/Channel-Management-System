@@ -210,12 +210,12 @@ export function Booking({ navigation }) {
                       <span>
                         <Typography sx={{
                           fontSize: isMobileScreen ? "14px" : "18px",
-                          maxWidth: isMobileScreen ? "250px" :  "1000px", // Adjust based on the available space
+                          maxWidth: isMobileScreen ? "225px" :  "1000px", // Adjust based on the available space
                           overflow: "hidden",
                           textOverflow: "ellipsis",
                           whiteSpace: "nowrap"
                         }}>
-                          {`Email: ` + row.email}
+                          {`Email: ${row.email}`}
                         </Typography>
                       </span>
                       <span>
