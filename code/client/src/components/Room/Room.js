@@ -134,7 +134,9 @@ export function Room() {
             <Button onClick={closePopup} variant={"contained"}> No </Button>
           </DialogActions>
         </Dialog>
+      </div>
         {/*<div className="title">*/}
+      <div style={{ margin: "0 20px 20px 20px"}}>
         <Typography
           variant="h4"
           fontWeight="bold"
@@ -155,6 +157,7 @@ export function Room() {
           //onRowSelectionModelChange={}
         />
       </div>
+
     </Layout>
   );
 }

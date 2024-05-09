@@ -33,7 +33,7 @@ export function Dashboard() {
   const [numBookingList, setNumBookingList] = useState([]);
   const [revenueSource, setRevenueSource] = useState([]);
   const { roleSession } = useAuth();
-  const isSmallScreen = useMediaQuery("(max-width:900px)");
+  const isSmallScreen = useMediaQuery("(max-width:550px)");
 
   const handleChange = (event) => {
     setMonth(event.target.value);
@@ -210,14 +210,14 @@ export function Dashboard() {
             fontWeight="bold"
             style={{
               margin: "25px 30px 15px 0px",
-              fontSize: isSmallScreen ? "30px" : "38px",
+              fontSize: isSmallScreen ? "25px" : "38px",
             }}
           >
             Dashboard
           </Typography>
-          <Box sx={{ minWidth: 120, width: isSmallScreen ? "180px" : "240px" }}>
+          <Box sx={{ minWidth: 120, width: isSmallScreen ? "120px" : "240px" }}>
             <FormControl>
-              <InputLabel style={{ fontSize: isSmallScreen ? "14px" : "16px" }}>
+              <InputLabel style={{ fontSize: isSmallScreen ? "12px" : "16px" }}>
                 Month
               </InputLabel>
               <Select
@@ -228,7 +228,7 @@ export function Dashboard() {
                 label="Month"
                 onChange={handleChange}
                 style={{
-                  width: isSmallScreen ? "180px" : "240px",
+                  width: isSmallScreen ? "130px" : "240px",
                   fontSize: isSmallScreen ? "14px" : "16px",
                 }}
                 renderValue={(value) => {
