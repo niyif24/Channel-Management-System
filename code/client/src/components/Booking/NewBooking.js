@@ -1,40 +1,89 @@
 import {Layout} from "../Layout";
 
 import React, {useEffect, useState} from 'react';
-import {Button, Typography} from '@mui/material';
+import {Button, Tab, Tabs, Typography} from '@mui/material';
 import {DataGrid, GridColDef, GridToolbar} from '@mui/x-data-grid';
 import {useNavigate} from "react-router-dom";
 import axios from "axios";
 import serverUrl from "../../config/host";
+import {CreateGuestFrag} from "../Guest/CreateGuest";
+import toast from "react-hot-toast";
 
 export function NewBooking() {
     const navigate = useNavigate();
     const handleNavigation = (path) => {
         navigate(path);
+    }
+    const [tabValue, setTabValue] = useState(0);
+    const handleChange = (event, newValue) => {
+        setTabValue(newValue);
     };
-
+    const [currentGuestInfo,setCurrentGuestInfo] = useState({
+        first_name: "",
+        last_name: "",
+        email: "",
+        telephone: "",
+        notes: "",
+    });
 
     return (
         <Layout>
-            <Typography
-                variant="h4"
-                fontWeight="bold"
-                style={{ margin: "25px 0px 25px 0px" }}
-            >
-                Attach Guest
-            </Typography>
+            <div style={{ margin: "0 20px 20px 20px"}}>
+                <Typography variant="h4" fontWeight="bold" style={{ margin: "25px 0px 10px 0px" }}>
+                    Attach Guest
+                </Typography>
 
-            <GuestList/>
-
-            <Button className="tab" variant="outlined"
-                    onClick={() => handleNavigation('/CreateBooking')}>Attach Guest</Button>
-
-
+                <Tabs value={tabValue} onChange={handleChange} aria-label="guest tabs">
+                    <Tab label="Existing Guest" />
+                    <Tab label="New Guest" />
+                </Tabs>
+                <div style={{ margin: "10px 0px 10px 0px"}}>
+                    {tabValue === 0 && <GuestList />}
+                    {tabValue === 1 && <CreateGuestFrag currentGuestInfo={currentGuestInfo} setCurrentGuestInfo={setCurrentGuestInfo}/>}
+                </div>
+                <Button variant="outlined"
+                        onClick={tabValue === 0 ? () => handleNavigation('/CreateBooking') : ()=>{attachNewGuest(currentGuestInfo, handleNavigation)}}
+                >
+                    {tabValue === 0 ? <div> Attach Existing Guest </div> : <div> Attach New Guest </div>}
+                </Button>
+            </div>
         </Layout>
     )
 }
 
+const attachNewGuest = (currentGuestInfo, handleNavigation) => {
+    // Make a POST request to the backend to create a new booking
+    console.log("Posting...");
 
+    const requiredData = {
+        firstName : currentGuestInfo.first_name,
+        lastName : currentGuestInfo.last_name,
+        emailAddress: currentGuestInfo.email,
+        phoneNumber: currentGuestInfo.telephone,
+        notes : currentGuestInfo.notes,
+    };
+
+    if (requiredData.firstName === "" || requiredData.lastName === "") {
+        toast.error("Please fill in your first name and last name.");
+        return;
+    }
+    if (requiredData.emailAddress === "" && requiredData.phoneNumber === "") {
+        toast.error("Please fill in your email or phone number.");
+        return;
+    }
+    axios
+      .post(serverUrl + "/api/guests/create", requiredData)
+      .then((res) => {
+          // if get successful response from api call
+          localStorage.setItem('attachGuestName', `${res.data.details.first_name} ${res.data.details.last_name}`);
+          localStorage.setItem('guestId', res.data.details.guest_id);
+          handleNavigation('/CreateBooking');
+      })
+      .catch((err) => {
+          console.log(err);
+      });
+
+};
 
 export function GuestList() {
     const updateSelection = (selectionInput) => {

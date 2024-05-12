@@ -8,6 +8,66 @@ import serverUrl from "../../config/host";
 import {useNavigate} from "react-router-dom";
 import toast from "react-hot-toast";
 
+export function CreateGuestFrag({currentGuestInfo, setCurrentGuestInfo}) {
+  const handleUpdateName = (e) => {
+    setCurrentGuestInfo({...currentGuestInfo, first_name: e.target.value});
+  };
+  const handleUpdateLastName = (e) => {
+    setCurrentGuestInfo({...currentGuestInfo, last_name: e.target.value});
+  };
+  const handleUpdateTelephone = (e) => {
+    setCurrentGuestInfo({...currentGuestInfo, telephone: e.target.value});
+  };
+  const handleUpdateEmail = (e) => {
+    setCurrentGuestInfo({...currentGuestInfo, email: e.target.value});
+  };
+  const handleUpdateNotes = (e) => {
+    setCurrentGuestInfo({...currentGuestInfo, notes: e.target.value});
+  };
+  return <Grid container spacing={2} rowSpacing={2}>
+    <Grid item xs={12} lg={4}>
+      <FormControl fullWidth>
+        <FormControl style={{marginBottom: "20px", marginTop: "20px"}}>
+          <InputLabel>First name</InputLabel>
+          <OutlinedInput
+            label="FirstName"
+            onChange={handleUpdateName}
+          />
+        </FormControl>
+        <FormControl style={{marginBottom: "20px"}}>
+          <InputLabel>Surname</InputLabel>
+          <OutlinedInput
+            label="LastName"
+            onChange={handleUpdateLastName}
+          />
+        </FormControl>
+        <FormControl style={{marginBottom: "20px"}}>
+          <InputLabel>Telephone</InputLabel>
+          <OutlinedInput
+            label="Telephone"
+            type="tel"
+            onChange={handleUpdateTelephone}
+          />
+        </FormControl>
+        <FormControl style={{marginBottom: "20px"}}>
+          <InputLabel>Email</InputLabel>
+          <OutlinedInput
+            label="Email"
+            onChange={handleUpdateEmail}
+          />
+        </FormControl>
+        <FormControl style={{marginBottom: "20px"}}>
+          <InputLabel>Notes</InputLabel>
+          <OutlinedInput
+            label="Notes"
+            onChange={handleUpdateNotes}
+          />
+        </FormControl>
+      </FormControl>
+    </Grid>
+  </Grid>;
+}
+
 export function CreateGuest() {
   const [currentGuestInfo,setCurrentGuestInfo] = useState({
     first_name: "",
@@ -53,21 +113,6 @@ export function CreateGuest() {
     navigate(-1);
   };
 
-  const handleUpdateName = (e) => {
-    setCurrentGuestInfo({...currentGuestInfo, first_name: e.target.value});
-  };
-  const handleUpdateLastName = (e) => {
-    setCurrentGuestInfo({...currentGuestInfo, last_name: e.target.value});
-  };
-  const handleUpdateTelephone = (e) => {
-    setCurrentGuestInfo({...currentGuestInfo, telephone: e.target.value});
-  };
-  const handleUpdateEmail = (e) => {
-    setCurrentGuestInfo({...currentGuestInfo, email: e.target.value});
-  };
-  const handleUpdateNotes = (e) => {
-    setCurrentGuestInfo({...currentGuestInfo, notes: e.target.value});
-  };
   return (
     <Layout>
       <div style={{ margin: "0 20px 20px 20px" }}>
@@ -95,48 +140,7 @@ export function CreateGuest() {
         >
           Save
         </Button>
-        <Grid container spacing={2} rowSpacing={2}>
-          <Grid item xs={12} lg={4}>
-            <FormControl fullWidth>
-              <FormControl style={{ marginBottom: "20px", marginTop: "20px" }}>
-                <InputLabel>First name</InputLabel>
-                <OutlinedInput
-                  label="FirstName"
-                  onChange = {handleUpdateName}
-                />
-              </FormControl>
-              <FormControl style={{ marginBottom: "20px"}}>
-                <InputLabel>Surname</InputLabel>
-                <OutlinedInput
-                  label="LastName"
-                  onChange = {handleUpdateLastName}
-                />
-              </FormControl>
-              <FormControl style={{ marginBottom: "20px"}}>
-                <InputLabel>Telephone</InputLabel>
-                <OutlinedInput
-                  label="Telephone"
-                  type = "tel"
-                  onChange = {handleUpdateTelephone}
-                />
-              </FormControl>
-              <FormControl style={{ marginBottom: "20px"}}>
-                <InputLabel>Email</InputLabel>
-                <OutlinedInput
-                  label="Email"
-                  onChange = {handleUpdateEmail}
-                />
-              </FormControl>
-              <FormControl style={{ marginBottom: "20px"}}>
-                <InputLabel>Notes</InputLabel>
-                <OutlinedInput
-                  label="Notes"
-                  onChange = {handleUpdateNotes}
-                />
-              </FormControl>
-            </FormControl>
-          </Grid>
-        </Grid>
+        <CreateGuestFrag currentGuestInfo={currentGuestInfo} setCurrentGuestInfo={setCurrentGuestInfo}/>
       </div>
     </Layout>
   )
